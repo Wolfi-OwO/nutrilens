@@ -8,6 +8,8 @@ first release is cut.
 
 ## [Unreleased]
 
+- moved the container scan into its own workflow and added its badge to the readme ([#292](https://github.com/Wolfi-OwO/nutrilens/pull/292))
+
 - darkened the placeholder text colour to pass contrast ([#291](https://github.com/Wolfi-OwO/nutrilens/pull/291))
 
 - added a getting started checklist to the dashboard ([#290](https://github.com/Wolfi-OwO/nutrilens/pull/290))
