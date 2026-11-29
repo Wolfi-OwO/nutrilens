@@ -721,6 +721,16 @@ const de: Record<MessageKey, string> = {
     'admin.audit.target': 'Betroffen',
     'admin.audit.actor': 'Ausgeführt von',
     'admin.audit.total': '{count, plural, one {# Eintrag} other {# Einträge}}, {page}',
+    'checklist.title': 'Erste Schritte',
+    'checklist.progress': '{done} von {total}',
+    'checklist.hide': 'Checkliste ausblenden',
+    'checklist.done': 'erledigt',
+    'checklist.plan.title': 'Tagesziele festlegen',
+    'checklist.plan.hint': 'Mit einem Plan hat jede Mahlzeit einen Maßstab.',
+    'checklist.meal.title': 'Erste Mahlzeit eintragen',
+    'checklist.meal.hint': 'Etikett scannen oder das Lebensmittel suchen.',
+    'checklist.weight.title': 'Gewicht eintragen',
+    'checklist.weight.hint': 'Ein Eintrag startet dein Fortschrittsdiagramm.',
 };
 
 export default de;

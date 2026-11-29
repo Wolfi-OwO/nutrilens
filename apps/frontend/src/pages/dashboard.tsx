@@ -38,6 +38,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { EdgeTick } from '@/components/ui/chart-ticks';
 import { Skeleton } from '@/components/ui/skeleton';
+import { GettingStartedChecklist } from '@/components/getting-started-checklist';
 import { useAuth } from '@/hooks/use-auth';
 import { useActiveDietPlan } from '@/hooks/use-active-diet-plan';
 import { useDeleteDrink, useLogDrink, useTodaysDrinks } from '@/hooks/use-drink-logs';
@@ -195,6 +196,15 @@ export default function DashboardPage() {
                 </p>
             </div>
 
+            {user && !isLoading && !isError && !weightEntries.isLoading ? (
+                <GettingStartedChecklist
+                    userId={user.id}
+                    hasPlan={Boolean(dietPlan.data)}
+                    hasMeal={(mealLogs.data ?? []).length > 0}
+                    hasWeight={(weightEntries.data ?? []).length > 0}
+                />
+            ) : null}
+
             {/* Skeletons mirroring the bento below: key tile + macro tile,
                 then the four dense stat tiles — the real grid renders only
                 once both queries have data, so no skeleton ever shares the
@@ -298,7 +308,9 @@ export default function DashboardPage() {
                             onRemove={removeGlass}
                             target={8}
                             {...(drinks.data ? { summary: drinks.data.summary } : {})}
-                            onLogDrink={(drinkType, volumeMl) => logDrink.mutate({ drinkType, volumeMl })}
+                            onLogDrink={(drinkType, volumeMl) =>
+                                logDrink.mutate({ drinkType, volumeMl })
+                            }
                         />
                         <StatTile
                             titleId="dashboard.streakTile"
@@ -307,7 +319,10 @@ export default function DashboardPage() {
                         >
                             <span className="font-display text-2xl font-semibold tabular-nums text-foreground">
                                 {streak > 0 ? (
-                                    <FormattedMessage id="dashboard.streakTileValue" values={{ count: streak }} />
+                                    <FormattedMessage
+                                        id="dashboard.streakTileValue"
+                                        values={{ count: streak }}
+                                    />
                                 ) : (
                                     <FormattedMessage id="dashboard.streakTileEmpty" />
                                 )}
@@ -384,7 +399,9 @@ export default function DashboardPage() {
                             {todaysMeals.length > 1 && (
                                 <div
                                     role="group"
-                                    aria-label={intl.formatMessage({ id: 'dashboard.sortTimeLabel' })}
+                                    aria-label={intl.formatMessage({
+                                        id: 'dashboard.sortTimeLabel',
+                                    })}
                                     className="inline-flex gap-1 rounded-full border border-border bg-card p-1"
                                 >
                                     <SortToggle
@@ -431,7 +448,9 @@ export default function DashboardPage() {
                         <div className="flex flex-col gap-4">
                             {MEAL_ORDER.map((type) => {
                                 const meals = sortMeals(
-                                    todaysMeals.filter((meal) => mealTypeOf(meal.loggedAt) === type),
+                                    todaysMeals.filter(
+                                        (meal) => mealTypeOf(meal.loggedAt) === type,
+                                    ),
                                     sortKey,
                                     sortDir,
                                 );
@@ -543,13 +562,21 @@ function KeyTile({
                         <FormattedMessage id="dashboard.todaysIntake" />
                     </p>
                     <p className="mt-0.5 text-sm opacity-90">
-                        <FormattedDate value={new Date()} weekday="long" month="long" day="numeric" />
+                        <FormattedDate
+                            value={new Date()}
+                            weekday="long"
+                            month="long"
+                            day="numeric"
+                        />
                         {' · '}
                         <FormattedMessage id="dashboard.mealCount" values={{ count: mealCount }} />
                     </p>
                 </div>
                 <p className="font-mono text-sm tabular-nums opacity-90">
-                    <FormattedMessage id="dashboard.consumedOfTarget" values={{ consumed, target }} />
+                    <FormattedMessage
+                        id="dashboard.consumedOfTarget"
+                        values={{ consumed, target }}
+                    />
                 </p>
             </div>
 
@@ -560,14 +587,21 @@ function KeyTile({
                         aria-live="polite"
                         aria-atomic="true"
                     >
-                        <FormattedNumber value={Math.round(isOver ? consumed - target : remaining)} />
+                        <FormattedNumber
+                            value={Math.round(isOver ? consumed - target : remaining)}
+                        />
                     </span>
                     <span className="pb-2 text-sm font-semibold tracking-wide text-muted-foreground uppercase">
                         <FormattedMessage id={isOver ? 'calorieRing.over' : 'calorieRing.left'} />
                     </span>
                 </div>
 
-                <CapacityBar kcalByType={kcalByType} drinksKcal={drinksKcal} consumed={consumed} target={target} />
+                <CapacityBar
+                    kcalByType={kcalByType}
+                    drinksKcal={drinksKcal}
+                    consumed={consumed}
+                    target={target}
+                />
 
                 <WeekSparkline trend={trend} target={target} hasAnyLogsEver={hasAnyLogsEver} />
             </div>
@@ -648,7 +682,10 @@ function CapacityBar({
                     />
                 ))}
                 {drinksKcal > 0 && (
-                    <div className="h-full bg-chart-water/60" style={{ width: `${String(drinksPct)}%` }} />
+                    <div
+                        className="h-full bg-chart-water/60"
+                        style={{ width: `${String(drinksPct)}%` }}
+                    />
                 )}
                 {targetMarkerPct !== null && (
                     <div
@@ -661,28 +698,46 @@ function CapacityBar({
             <div className="flex flex-wrap gap-x-4 gap-y-1 text-2xs text-muted-foreground">
                 {segments.map((s) => (
                     <span key={s.type} className="inline-flex items-center gap-1.5">
-                        <span className={cn('h-2 w-2 rounded-full', OPACITY[s.type])} aria-hidden="true" />
+                        <span
+                            className={cn('h-2 w-2 rounded-full', OPACITY[s.type])}
+                            aria-hidden="true"
+                        />
                         <FormattedMessage id={`dashboard.meal.${s.type}`} />
                         <span className="font-mono tabular-nums">
-                            <FormattedMessage id="unit.kcal" values={{ value: Math.round(s.kcal) }} />
+                            <FormattedMessage
+                                id="unit.kcal"
+                                values={{ value: Math.round(s.kcal) }}
+                            />
                         </span>
                     </span>
                 ))}
                 {drinksKcal > 0 && (
                     <span className="inline-flex items-center gap-1.5">
-                        <span className="h-2 w-2 rounded-full bg-chart-water/60" aria-hidden="true" />
+                        <span
+                            className="h-2 w-2 rounded-full bg-chart-water/60"
+                            aria-hidden="true"
+                        />
                         <FormattedMessage id="water.drinksKcal" />
                         <span className="font-mono tabular-nums">
-                            <FormattedMessage id="unit.kcal" values={{ value: Math.round(drinksKcal) }} />
+                            <FormattedMessage
+                                id="unit.kcal"
+                                values={{ value: Math.round(drinksKcal) }}
+                            />
                         </span>
                     </span>
                 )}
                 {remaining > 0 && (
                     <span className="inline-flex items-center gap-1.5">
-                        <span className="h-2 w-2 rounded-full bg-muted-foreground/30" aria-hidden="true" />
+                        <span
+                            className="h-2 w-2 rounded-full bg-muted-foreground/30"
+                            aria-hidden="true"
+                        />
                         <FormattedMessage id="dashboard.remaining" />
                         <span className="font-mono tabular-nums">
-                            <FormattedMessage id="unit.kcal" values={{ value: Math.round(remaining) }} />
+                            <FormattedMessage
+                                id="unit.kcal"
+                                values={{ value: Math.round(remaining) }}
+                            />
                         </span>
                     </span>
                 )}
@@ -803,7 +858,10 @@ function WeekSparkline({
                                 labelStyle={{ color: 'var(--foreground)', fontWeight: 600 }}
                                 itemStyle={{ color: 'var(--accent)' }}
                                 formatter={(value) => [
-                                    intl.formatMessage({ id: 'unit.kcal' }, { value: Number(value) }),
+                                    intl.formatMessage(
+                                        { id: 'unit.kcal' },
+                                        { value: Number(value) },
+                                    ),
                                     intl.formatMessage({ id: 'macro.calories' }),
                                 ]}
                             />
@@ -888,49 +946,53 @@ function MacroTile({
                 </CardTitle>
             </CardHeader>
             <CardContent className="flex flex-1 flex-col">
-            <div className="divide-y divide-border">
-                <MacroBar
-                    labelId="macro.protein"
-                    icon={Beef}
-                    consumed={protein}
-                    target={proteinTarget}
-                    showRemaining
-                    barClassName="bg-chart-protein"
-                    iconClassName="bg-chart-protein/15 text-chart-protein"
-                    className="py-4 first:pt-0 last:pb-0"
-                />
-                <MacroBar
-                    labelId="macro.carbs"
-                    icon={Wheat}
-                    consumed={carb}
-                    target={carbTarget}
-                    showRemaining
-                    barClassName="bg-chart-carb"
-                    iconClassName="bg-chart-carb/15 text-chart-carb"
-                    className="py-4 first:pt-0 last:pb-0"
-                />
-                <MacroBar
-                    labelId="macro.fat"
-                    icon={Droplet}
-                    consumed={fat}
-                    target={fatTarget}
-                    showRemaining
-                    barClassName="bg-chart-fat"
-                    iconClassName="bg-chart-fat/15 text-chart-fat"
-                    className="py-4 first:pt-0 last:pb-0"
-                />
-            </div>
-            <div className="mt-auto flex items-baseline justify-between border-t border-border pt-4">
-                <p className="text-2xs font-medium tracking-wide text-muted-foreground uppercase">
-                    <FormattedMessage id="macro.totalLabel" />
-                </p>
-                <p className="font-mono text-sm font-semibold tabular-nums text-foreground">
-                    <FormattedMessage
-                        id="macro.barValue"
-                        values={{ consumed: Math.round(totalConsumed), target: Math.round(totalTarget), unit: 'g' }}
+                <div className="divide-y divide-border">
+                    <MacroBar
+                        labelId="macro.protein"
+                        icon={Beef}
+                        consumed={protein}
+                        target={proteinTarget}
+                        showRemaining
+                        barClassName="bg-chart-protein"
+                        iconClassName="bg-chart-protein/15 text-chart-protein"
+                        className="py-4 first:pt-0 last:pb-0"
                     />
-                </p>
-            </div>
+                    <MacroBar
+                        labelId="macro.carbs"
+                        icon={Wheat}
+                        consumed={carb}
+                        target={carbTarget}
+                        showRemaining
+                        barClassName="bg-chart-carb"
+                        iconClassName="bg-chart-carb/15 text-chart-carb"
+                        className="py-4 first:pt-0 last:pb-0"
+                    />
+                    <MacroBar
+                        labelId="macro.fat"
+                        icon={Droplet}
+                        consumed={fat}
+                        target={fatTarget}
+                        showRemaining
+                        barClassName="bg-chart-fat"
+                        iconClassName="bg-chart-fat/15 text-chart-fat"
+                        className="py-4 first:pt-0 last:pb-0"
+                    />
+                </div>
+                <div className="mt-auto flex items-baseline justify-between border-t border-border pt-4">
+                    <p className="text-2xs font-medium tracking-wide text-muted-foreground uppercase">
+                        <FormattedMessage id="macro.totalLabel" />
+                    </p>
+                    <p className="font-mono text-sm font-semibold tabular-nums text-foreground">
+                        <FormattedMessage
+                            id="macro.barValue"
+                            values={{
+                                consumed: Math.round(totalConsumed),
+                                target: Math.round(totalTarget),
+                                unit: 'g',
+                            }}
+                        />
+                    </p>
+                </div>
             </CardContent>
         </Card>
     );
@@ -953,7 +1015,12 @@ function StatTile({
     return (
         <Card className="flex h-full flex-col p-4">
             <div className="flex items-center gap-2">
-                <span className={cn('flex h-7 w-7 shrink-0 items-center justify-center rounded-md', iconClassName)}>
+                <span
+                    className={cn(
+                        'flex h-7 w-7 shrink-0 items-center justify-center rounded-md',
+                        iconClassName,
+                    )}
+                >
                     <Icon size={14} strokeWidth={2} />
                 </span>
                 <span className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
@@ -982,7 +1049,9 @@ function MealSection({
     const mealName = intl.formatMessage({ id: `dashboard.meal.${type}` });
 
     return (
-        <section aria-label={intl.formatMessage({ id: 'dashboard.mealSection' }, { meal: mealName })}>
+        <section
+            aria-label={intl.formatMessage({ id: 'dashboard.mealSection' }, { meal: mealName })}
+        >
             <div className="mb-2 flex items-baseline justify-between">
                 <h3 className="text-sm font-semibold text-foreground">{mealName}</h3>
                 <span className="font-mono text-xs tabular-nums text-muted-foreground">
