@@ -8,6 +8,8 @@ first release is cut.
 
 ## [Unreleased]
 
+- added a getting started checklist to the dashboard ([#290](https://github.com/Wolfi-OwO/nutrilens/pull/290))
+
 - Passkeys, and a derived proof instead of the password ([#289](https://github.com/Wolfi-OwO/nutrilens/pull/289))
 
 - Authenticate the gitleaks release lookup ([#288](https://github.com/Wolfi-OwO/nutrilens/pull/288))
