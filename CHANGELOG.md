@@ -8,6 +8,8 @@ first release is cut.
 
 ## [Unreleased]
 
+- wrote the real retention and hosting facts into the privacy policy ([#293](https://github.com/Wolfi-OwO/nutrilens/pull/293))
+
 - moved the container scan into its own workflow and added its badge to the readme ([#292](https://github.com/Wolfi-OwO/nutrilens/pull/292))
 
 - darkened the placeholder text colour to pass contrast ([#291](https://github.com/Wolfi-OwO/nutrilens/pull/291))
