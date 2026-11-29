@@ -6,10 +6,8 @@
 
 ## 1. Data Controller
 
-Phillip Kofler, Villach, Kärnten, Austria
+Phillip Kofler, Oberrainer Straße 53b, 9586 Fürnitz, Kärnten, Austria
 Email: <KoflerPhillip@outlook.com>
-
-**Known gap, already flagged in the code (`TODO_STREET_ADDRESS` in `impressum.tsx`):** § 5 ECG wants a full geographic address capable of receiving service of process. Only the city is currently public. Fill in street + house number once the operator decides to publish it.
 
 ## 2. What We Collect
 

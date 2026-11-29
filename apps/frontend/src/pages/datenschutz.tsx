@@ -12,7 +12,7 @@ export default function DatenschutzPage() {
         >
             <LegalSection id="verantwortlicher" heading="1. Verantwortlicher">
                 <p>
-                    Verantwortlicher im Sinne der DSGVO ist {IMPRESSUM.name}, {IMPRESSUM.city},
+                    Verantwortlicher im Sinne der DSGVO ist {IMPRESSUM.name}, {IMPRESSUM.street}, {IMPRESSUM.city},
                     erreichbar unter{' '}
                     <a
                         href={`mailto:${IMPRESSUM.email}`}

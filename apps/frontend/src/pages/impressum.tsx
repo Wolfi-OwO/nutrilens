@@ -1,29 +1,21 @@
 import { LegalPage, LegalSection } from '@/components/layout/legal-page';
 
-// Single source of truth for every fact this page needs. Values below match
-// the operator's own portfolio site (privacy-policy-page.jsx), which already
-// carries the same § 5 ECG / § 25 MedienG block for the same person — city-
-// level address only, no UID/Firmenbuchnummer, no phone number, because none
-// of those exist for this project. Do not invent them.
-//
-// TODO_STREET_ADDRESS: § 5 Abs 1 Z 1 ECG technically wants a full geographic
-// address (street, house number, postal code, city, country) capable of
-// receiving service of process — a city name alone is a known gap, carried
-// over unchanged from the portfolio site's own Impressum. Fill in the street
-// and house number here in one edit once the operator decides whether to
-// publish it; do not guess it in the meantime.
+// Single source of truth for every fact this page needs. No UID/Firmenbuchnummer and no phone number, because none
+// of those exist for this project. Do not invent them. The full address is the one § 5 Abs 1 Z 1 ECG asks for
+// (street, house number, postal code, town, country), given by the operator on 2026-11-29.
 export const IMPRESSUM = {
     name: 'Phillip Kofler',
     role: 'Software Engineer | Fullstack Developer',
     email: 'KoflerPhillip@outlook.com',
-    city: 'Villach, Kärnten, Österreich',
+    street: 'Oberrainer Straße 53b',
+    city: '9586 Fürnitz, Kärnten, Österreich',
 } as const;
 
 export default function ImpressumPage() {
     return (
         <LegalPage
             title="Impressum"
-            updated="2026-08-16"
+            updated="2026-11-29"
             contentLang="de"
             lede="Offenlegung gemäß § 5 E-Commerce-Gesetz (ECG) und § 25 Mediengesetz (MedienG)."
         >
@@ -32,6 +24,8 @@ export default function ImpressumPage() {
                     {IMPRESSUM.name}
                     <br />
                     {IMPRESSUM.role}
+                    <br />
+                    {IMPRESSUM.street}
                     <br />
                     {IMPRESSUM.city}
                 </p>
