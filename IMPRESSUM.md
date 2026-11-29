@@ -7,9 +7,9 @@ Canonical, user-facing version: `/impressum` inside the app (`apps/frontend/src/
 
 Phillip Kofler
 Software Engineer | Fullstack Developer
-Villach, Kärnten, Österreich
-
-**Known gap (`TODO_STREET_ADDRESS`, already flagged in code):** § 5 Abs 1 Z 1 ECG wants a full street address for service of process; only the city is public today. Do not fill this in by guessing — it is the operator's decision when to publish it.
+Oberrainer Straße 53b
+9586 Fürnitz
+Kärnten, Österreich
 
 ## Kontakt
 

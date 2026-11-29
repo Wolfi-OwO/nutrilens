@@ -8,6 +8,8 @@ first release is cut.
 
 ## [Unreleased]
 
+- added the operator's street address to the Impressum and the privacy policy ([#294](https://github.com/Wolfi-OwO/nutrilens/pull/294))
+
 - wrote the real retention and hosting facts into the privacy policy ([#293](https://github.com/Wolfi-OwO/nutrilens/pull/293))
 
 - moved the container scan into its own workflow and added its badge to the readme ([#292](https://github.com/Wolfi-OwO/nutrilens/pull/292))
