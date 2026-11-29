@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { LegalList, LegalPage, LegalSection, Placeholder } from '@/components/layout/legal-page';
+import { LegalList, LegalPage, LegalSection } from '@/components/layout/legal-page';
 import { IMPRESSUM } from '@/pages/impressum';
 
 export default function DatenschutzPage() {
@@ -117,12 +117,15 @@ export default function DatenschutzPage() {
 
             <LegalSection id="empfaenger" heading="5. Empfänger und Auftragsverarbeitung">
                 <p>
-                    NutriLens wird auf Microsoft Azure (Region West Europe) gehostet; Microsoft
-                    verarbeitet die Daten dabei als Auftragsverarbeiter für uns. Der interne
-                    KI-Server für die Foto-Erkennung ist Teil unserer eigenen Infrastruktur und
-                    nicht öffentlich erreichbar; er erhält Fotos ausschließlich zur Erkennung und
-                    speichert sie nicht dauerhaft. Das Hosting erfolgt ausschließlich in der EU;
-                    eine Übermittlung in ein Drittland zu Hosting-Zwecken findet nicht statt.
+                    NutriLens läuft auf einem Server der Contabo GmbH (Deutschland) in einem
+                    Rechenzentrum in der EU; Contabo verarbeitet die Daten dabei als
+                    Auftragsverarbeiter für uns. Die täglichen Datenbanksicherungen liegen
+                    zusätzlich bei Microsoft Azure (Region West Europe); auch Microsoft ist
+                    insoweit Auftragsverarbeiter. Der interne KI-Server für die Foto-Erkennung ist
+                    Teil unserer eigenen Infrastruktur und nicht öffentlich erreichbar; er erhält
+                    Fotos ausschließlich zur Erkennung und speichert sie nicht dauerhaft. Hosting
+                    und Sicherungen liegen ausschließlich in der EU; eine Übermittlung in ein
+                    Drittland zu diesen Zwecken findet nicht statt.
                 </p>
                 <p>
                     Melden Sie sich über GitHub, Google oder Microsoft an, erhält der jeweils
@@ -147,13 +150,17 @@ export default function DatenschutzPage() {
                     Konto-, Plan- und Protokolldaten werden für die Dauer des Bestehens Ihres Kontos
                     gespeichert.
                 </p>
-                <p className="rounded-md border border-dashed border-destructive bg-destructive/10 p-3 text-base text-destructive-strong">
-                    <Placeholder>TODO_RETENTION</Placeholder> — Zum Zeitpunkt dieser Fassung
-                    existiert im Backend noch keine automatisierte Löschroutine. Sobald
-                    Konto-Löschung und Datenexport verfügbar sind, ist dieser Abschnitt so zu
-                    aktualisieren, dass er die tatsächliche Frist zwischen Löschantrag und
-                    endgültiger Löschung sowie eine etwaige Aufbewahrung in Backups nennt (siehe
-                    Bericht der Umsetzung für die genauen Angaben).
+                <p>
+                    Löschen Sie Ihr Konto in den Profileinstellungen, werden Konto-, Plan-,
+                    Mahlzeiten- und Gewichtsdaten sowie die Verknüpfungen zu Anmeldeanbietern sofort
+                    und vollständig aus der Datenbank gelöscht. Einträge im Admin-Audit-Log, die
+                    sich auf Ihr Konto beziehen, bleiben ohne Bezug zu Ihnen erhalten: Ihre Kennung
+                    wird entfernt.
+                </p>
+                <p>
+                    Von der Datenbank wird täglich eine Sicherung angelegt. Sicherungen werden 14
+                    Tage aufbewahrt und danach automatisch gelöscht; gelöschte Daten können daher
+                    noch bis zu 14 Tage in diesen Sicherungen enthalten sein.
                 </p>
                 <p>
                     Das Admin-Audit-Log wird so lange aufbewahrt, wie es für die Nachvollziehbarkeit

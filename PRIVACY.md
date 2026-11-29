@@ -40,13 +40,14 @@ Search runs against our own, locally seeded PostgreSQL database (public-domain U
 
 ## 6. Recipients
 
-- **Microsoft Azure** (West Europe) — infrastructure host, acting as processor under an Azure DPA.
+- **Contabo GmbH** (Germany, data centre in the EU) — hosts the application and database as a VPS, acting as processor.
+- **Microsoft Azure** (West Europe) — stores the daily database backups, acting as processor under an Azure DPA.
 - **GitHub / Google / Microsoft** — only if you choose that sign-in method; then the relevant provider receives the OAuth handshake. These are US-headquartered providers; confirm each one's current transfer mechanism (DPF certification or SCCs) before relying on it.
 - No other third party receives your data. No third-country transfer for hosting — EU-region only.
 
 ## 7. Retention
 
-**Known gap, already flagged in the code (`TODO_RETENTION` in `datenschutz.tsx`):** account, plan, and log data is kept for the life of the account, but no automated deletion routine exists in the backend yet beyond the self-service export/delete described below — no stated backup-retention window either. Update this section with the real figures once a retention job exists.
+Account, plan, meal and weight data is kept for the life of the account. `DELETE /users/me` removes it from the database immediately and completely (cascade); admin audit log rows that reference the account keep their content but lose the account's id. A daily database dump is kept for 14 days, on the server's disk and in Azure Blob Storage (West Europe), then deleted automatically, so deleted data can remain in backups for up to 14 days.
 
 ## 8. Your Rights — Already Self-Service
 
