@@ -117,7 +117,7 @@
        mint palette hit at 4.29:1. #b82525 measures 4.92:1 there and 5.40:1
        over --card, so it clears AA on every surface this token composites
        over. This is why the triple is not collapsible. */
-    --destructive-strong: #b82525;
+    --destructive-strong: #a82020;
 
     --success: #0f7a4b;
     --success-foreground: #ffffff; /* 5.38:1 on success */
