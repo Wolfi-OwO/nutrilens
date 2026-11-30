@@ -8,6 +8,8 @@ first release is cut.
 
 ## [Unreleased]
 
+- let long German words in the legal page heading wrap on a phone ([#296](https://github.com/Wolfi-OwO/nutrilens/pull/296))
+
 - added a skip link and a main element to the login and register pages ([#295](https://github.com/Wolfi-OwO/nutrilens/pull/295))
 
 - added the operator's street address to the Impressum and the privacy policy ([#294](https://github.com/Wolfi-OwO/nutrilens/pull/294))
