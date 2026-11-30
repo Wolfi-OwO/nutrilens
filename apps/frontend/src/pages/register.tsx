@@ -97,6 +97,12 @@ export default function RegisterPage() {
         // keyboard would otherwise sit under a fixed footer while this form
         // is actually being filled in. Deliberate, not incomplete.
         <div className="flex min-h-dvh flex-col bg-background lg:h-dvh">
+            <a
+                href="#auth-main"
+                className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-primary-foreground"
+            >
+                <FormattedMessage id="common.skipToContent" />
+            </a>
             <div className="flex flex-1 flex-col lg:min-h-0 lg:overflow-y-auto">
                 <div className="flex-1 lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
                     <AuthPanel
@@ -105,7 +111,11 @@ export default function RegisterPage() {
                         tagline={intl.formatMessage({ id: 'register.tagline' })}
                     />
 
-                    <div className="flex flex-col justify-center px-6 py-12 sm:px-10 lg:px-16">
+                    <main
+                        id="auth-main"
+                        tabIndex={-1}
+                        className="flex flex-col justify-center px-6 py-12 outline-none sm:px-10 lg:px-16"
+                    >
                         <div className="mx-auto w-full max-w-sm">
                             {/* The brand mark stays lg:hidden — AuthPanel carries it
                             on desktop — but the language control does not.
@@ -358,7 +368,7 @@ export default function RegisterPage() {
                                 </Link>
                             </p>
                         </div>
-                    </div>
+                    </main>
                 </div>
 
                 <Footer className="lg:hidden" />

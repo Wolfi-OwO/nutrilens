@@ -117,6 +117,12 @@ export default function LoginPage() {
         // This is why the footer stays in normal flow (scrolls away) below
         // lg — that is deliberate, not a gap to "fix" later.
         <div className="flex min-h-dvh flex-col bg-background lg:h-dvh">
+            <a
+                href="#auth-main"
+                className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-primary-foreground"
+            >
+                <FormattedMessage id="common.skipToContent" />
+            </a>
             {/* Only this area scrolls at lg: (lg:min-h-0 lets a flex child
                 shrink below its content size so overflow-y-auto can actually
                 kick in) — the Footer below is a sibling, so it never scrolls
@@ -129,7 +135,11 @@ export default function LoginPage() {
                         tagline={intl.formatMessage({ id: 'login.tagline' })}
                     />
 
-                    <div className="flex flex-col justify-center px-6 py-12 sm:px-10 lg:px-16">
+                    <main
+                        id="auth-main"
+                        tabIndex={-1}
+                        className="flex flex-col justify-center px-6 py-12 outline-none sm:px-10 lg:px-16"
+                    >
                         <div className="mx-auto w-full max-w-sm">
                             {/* The brand mark stays lg:hidden — AuthPanel carries it
                             on desktop — but the language control does not.
@@ -319,7 +329,7 @@ export default function LoginPage() {
                                 </Link>
                             </p>
                         </div>
-                    </div>
+                    </main>
                 </div>
 
                 <Footer className="lg:hidden" />

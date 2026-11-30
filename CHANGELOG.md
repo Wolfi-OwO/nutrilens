@@ -8,6 +8,8 @@ first release is cut.
 
 ## [Unreleased]
 
+- added a skip link and a main element to the login and register pages ([#295](https://github.com/Wolfi-OwO/nutrilens/pull/295))
+
 - added the operator's street address to the Impressum and the privacy policy ([#294](https://github.com/Wolfi-OwO/nutrilens/pull/294))
 
 - wrote the real retention and hosting facts into the privacy policy ([#293](https://github.com/Wolfi-OwO/nutrilens/pull/293))
