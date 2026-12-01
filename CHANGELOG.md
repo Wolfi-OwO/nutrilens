@@ -8,6 +8,8 @@ first release is cut.
 
 ## [Unreleased]
 
+- chore(deps): bump the npm group with 19 updates ([#298](https://github.com/Wolfi-OwO/nutrilens/pull/298))
+
 - let long German words in the legal page heading wrap on a phone ([#296](https://github.com/Wolfi-OwO/nutrilens/pull/296))
 
 - added a skip link and a main element to the login and register pages ([#295](https://github.com/Wolfi-OwO/nutrilens/pull/295))
