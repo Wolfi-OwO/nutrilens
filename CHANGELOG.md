@@ -8,6 +8,8 @@ first release is cut.
 
 ## [Unreleased]
 
+- updated cross-spawn to 7.1.2 to close a critical command injection advisory ([#299](https://github.com/Wolfi-OwO/nutrilens/pull/299))
+
 - let long German words in the legal page heading wrap on a phone ([#296](https://github.com/Wolfi-OwO/nutrilens/pull/296))
 
 - added a skip link and a main element to the login and register pages ([#295](https://github.com/Wolfi-OwO/nutrilens/pull/295))
