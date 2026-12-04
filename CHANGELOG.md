@@ -8,6 +8,8 @@ first release is cut.
 
 ## [Unreleased]
 
+- chore(deps): bump the npm group with 19 updates ([#298](https://github.com/Wolfi-OwO/nutrilens/pull/298))
+
 - kept opentelemetry-api below 1.46 so the AI server health check works with the current fastapi ([#300](https://github.com/Wolfi-OwO/nutrilens/pull/300))
 
 - chore(deps): bump the npm group across 1 directory with 5 updates ([#297](https://github.com/Wolfi-OwO/nutrilens/pull/297))
