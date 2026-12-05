@@ -129,11 +129,6 @@ export default function LoginPage() {
                 out of view once pinned. */}
             <div className="flex flex-1 flex-col lg:min-h-0 lg:overflow-y-auto">
                 <div className="flex-1 lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-                    <AuthPanel
-                        eyebrow={intl.formatMessage({ id: 'auth.panel.eyebrow' })}
-                        headline={intl.formatMessage({ id: 'login.headline' })}
-                        tagline={intl.formatMessage({ id: 'login.tagline' })}
-                    />
 
                     <main
                         id="auth-main"
@@ -330,6 +325,11 @@ export default function LoginPage() {
                             </p>
                         </div>
                     </main>
+                    <AuthPanel
+                        eyebrow={intl.formatMessage({ id: 'auth.panel.eyebrow' })}
+                        headline={intl.formatMessage({ id: 'login.headline' })}
+                        tagline={intl.formatMessage({ id: 'login.tagline' })}
+                    />
                 </div>
 
                 <Footer className="lg:hidden" />

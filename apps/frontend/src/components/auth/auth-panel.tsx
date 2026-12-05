@@ -26,7 +26,7 @@ export function AuthPanel({
     tagline: string;
 }) {
     return (
-        <aside className="relative hidden flex-col justify-between overflow-hidden border-r border-border bg-secondary px-10 py-12 lg:flex">
+        <aside className="relative hidden flex-col lg:order-first justify-between overflow-hidden border-r border-border bg-secondary px-10 py-12 lg:flex">
             <Link to="/" className="relative flex items-center gap-2.5 text-foreground">
                 <span className="flex h-9 w-9 items-center justify-center rounded-md border border-border-key bg-accent text-sm font-semibold text-accent-foreground">
                     N
