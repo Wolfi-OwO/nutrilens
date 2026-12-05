@@ -121,16 +121,16 @@ export default {
     'about.title': 'About NutriLens',
     'about.lede':
         'NutriLens is a lean nutrition and weight-tracking app. Built to log meals as fast as possible, without cutting corners on accuracy or privacy.',
-    'about.photo.title': 'A photo instead of a form',
+    'about.photo.title': 'Photo logging',
     'about.photo.body':
         'Snap a photo of your meal, AI-powered recognition estimates the food and its nutrition, you review and save.',
-    'about.plan.title': 'A plan instead of guesswork',
+    'about.plan.title': 'Diet plans',
     'about.plan.body':
         'Diet plans with clear calorie and macro targets, tailored to your goal. Lose, maintain, or gain weight.',
     'about.database.title': 'Our own food database',
     'about.database.body':
         'Search runs against a database we host ourselves, built on public USDA data. No search query ever leaves our infrastructure to a third-party lookup service.',
-    'about.privacy.title': 'Privacy-minded photo handling',
+    'about.privacy.title': 'Photo privacy',
     'about.privacy.body':
         'Meal photos are stripped of location and camera metadata (EXIF/GPS) before upload, and the recognition service does not keep them.',
     'about.operator.heading': 'Who runs NutriLens',
@@ -233,7 +233,6 @@ export default {
     'dashboard.mealCount': '{count, plural, one {# meal} other {# meals}}',
     'dashboard.consumedOfTarget': '{consumed, number} / {target, number} kcal',
     'dashboard.todaysMeals': 'Today’s meals',
-    'dashboard.nothingLoggedYet': 'Nothing logged yet today.',
     'dashboard.todaySummary':
         '{count, plural, one {# meal} other {# meals}}, {calories, number} kcal total',
     'dashboard.addMeal': 'Add meal',
@@ -461,9 +460,6 @@ export default {
     'plan.loadErrorTitle': 'Could not load your plan',
     'plan.loadErrorBody':
         'Something went wrong fetching your targets. This is usually temporary. Try again.',
-    'plan.emptyTitle': 'Set up your plan',
-    'plan.emptyBody':
-        'Choose a goal and daily targets so NutriLens can track your progress against them.',
     'plan.goal': 'Goal',
     'plan.goal.lose_weight': 'Lose weight',
     'plan.goal.maintain': 'Maintain',
@@ -546,7 +542,6 @@ export default {
     'profile.displayNameRequired': 'Display name is required.',
     'profile.unsavedChanges': 'Unsaved changes',
     'profile.saved': 'Saved',
-    'profile.email': 'Email',
     'profile.role': 'Role',
     'profile.status': 'Status',
     'profile.memberSince': 'Member since',

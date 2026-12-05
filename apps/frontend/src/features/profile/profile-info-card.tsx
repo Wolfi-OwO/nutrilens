@@ -160,12 +160,6 @@ export function ProfileInfoCard({
                 <dl className="grid grid-cols-1 gap-4 border-t border-border pt-5 sm:grid-cols-2">
                     <div>
                         <dt className="text-xs font-medium text-muted-foreground">
-                            <FormattedMessage id="profile.email" />
-                        </dt>
-                        <dd className="mt-1 text-sm text-foreground">{user.email}</dd>
-                    </div>
-                    <div>
-                        <dt className="text-xs font-medium text-muted-foreground">
                             <FormattedMessage id="profile.role" />
                         </dt>
                         <dd className="mt-1">

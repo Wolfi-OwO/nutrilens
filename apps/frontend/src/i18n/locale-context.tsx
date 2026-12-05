@@ -90,7 +90,11 @@ function LocaleProvider({ children }: { children: ReactNode }) {
 
     return (
         <LocaleContext.Provider value={value}>
-            <IntlProvider locale={locale} defaultLocale={DEFAULT_LOCALE} messages={MESSAGES[locale]}>
+            <IntlProvider
+                locale={locale}
+                defaultLocale={DEFAULT_LOCALE}
+                messages={MESSAGES[locale]}
+            >
                 {children}
             </IntlProvider>
         </LocaleContext.Provider>

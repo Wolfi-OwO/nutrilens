@@ -8,6 +8,8 @@ first release is cut.
 
 ## [Unreleased]
 
+- removed repeated empty-state and email text and named the About cards plainly ([#306](https://github.com/Wolfi-OwO/nutrilens/pull/306))
+
 - split the log-meal page into capture stage, prediction card, fallback notice and items card ([#305](https://github.com/Wolfi-OwO/nutrilens/pull/305))
 
 - split the log-meal, dashboard, profile and progress pages into feature folders ([#304](https://github.com/Wolfi-OwO/nutrilens/pull/304))

@@ -115,16 +115,16 @@ const de: Record<MessageKey, string> = {
     'about.title': 'Über NutriLens',
     'about.lede':
         'NutriLens ist eine schlanke App für Ernährung und Gewichtsverlauf. Gebaut, um Mahlzeiten so schnell wie möglich zu erfassen, ohne bei Genauigkeit oder Datenschutz Abstriche zu machen.',
-    'about.photo.title': 'Ein Foto statt eines Formulars',
+    'about.photo.title': 'Fotoerfassung',
     'about.photo.body':
         'Fotografieren Sie Ihre Mahlzeit. Die KI-Erkennung schätzt das Lebensmittel und seine Nährwerte, Sie prüfen und speichern.',
-    'about.plan.title': 'Ein Plan statt Raterei',
+    'about.plan.title': 'Ernährungspläne',
     'about.plan.body':
         'Ernährungspläne mit klaren Kalorien- und Makrozielen, passend zu Ihrem Ziel. Abnehmen, halten oder zunehmen.',
     'about.database.title': 'Unsere eigene Lebensmitteldatenbank',
     'about.database.body':
         'Die Suche läuft gegen eine Datenbank, die wir selbst betreiben und die auf öffentlichen USDA-Daten aufbaut. Keine Suchanfrage verlässt unsere Infrastruktur in Richtung eines fremden Nachschlagedienstes.',
-    'about.privacy.title': 'Datensparsamer Umgang mit Fotos',
+    'about.privacy.title': 'Datenschutz bei Fotos',
     'about.privacy.body':
         'Aus Mahlzeitenfotos werden Standort- und Kameradaten (EXIF/GPS) vor dem Hochladen entfernt, und der Erkennungsdienst speichert sie nicht.',
     'about.operator.heading': 'Wer NutriLens betreibt',
@@ -229,7 +229,6 @@ const de: Record<MessageKey, string> = {
     'dashboard.mealCount': '{count, plural, one {# Mahlzeit} other {# Mahlzeiten}}',
     'dashboard.consumedOfTarget': '{consumed, number} / {target, number} kcal',
     'dashboard.todaysMeals': 'Heutige Mahlzeiten',
-    'dashboard.nothingLoggedYet': 'Heute noch nichts erfasst.',
     'dashboard.todaySummary':
         '{count, plural, one {# Mahlzeit} other {# Mahlzeiten}}, insgesamt {calories, number} kcal',
     'dashboard.addMeal': 'Mahlzeit hinzufügen',
@@ -467,9 +466,6 @@ const de: Record<MessageKey, string> = {
     'plan.loadErrorTitle': 'Ihr Plan konnte nicht geladen werden',
     'plan.loadErrorBody':
         'Beim Abrufen Ihrer Ziele ist etwas schiefgelaufen. Das ist meist vorübergehend. Versuchen Sie es erneut.',
-    'plan.emptyTitle': 'Plan anlegen',
-    'plan.emptyBody':
-        'Wählen Sie ein Ziel und tägliche Vorgaben, damit NutriLens Ihren Fortschritt daran messen kann.',
     'plan.goal': 'Ziel',
     'plan.goal.lose_weight': 'Abnehmen',
     'plan.goal.maintain': 'Halten',
@@ -559,7 +555,6 @@ const de: Record<MessageKey, string> = {
     'profile.displayNameRequired': 'Anzeigename ist erforderlich.',
     'profile.unsavedChanges': 'Nicht gespeicherte Änderungen',
     'profile.saved': 'Gespeichert',
-    'profile.email': 'E-Mail',
     'profile.role': 'Rolle',
     'profile.status': 'Status',
     'profile.memberSince': 'Mitglied seit',

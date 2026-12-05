@@ -321,10 +321,10 @@ export default function DashboardPage() {
                             >
                                 <FormattedMessage id="dashboard.todaysMeals" />
                             </h2>
-                            <p className="mt-0.5 text-base text-muted-foreground">
-                                {todaysMeals.length === 0 ? (
-                                    <FormattedMessage id="dashboard.nothingLoggedYet" />
-                                ) : (
+                            {/* The empty state below already says nothing is logged, so the
+                                subtitle only appears once there is something to sum up. */}
+                            {todaysMeals.length > 0 && (
+                                <p className="mt-0.5 text-base text-muted-foreground">
                                     <FormattedMessage
                                         id="dashboard.todaySummary"
                                         values={{
@@ -332,8 +332,8 @@ export default function DashboardPage() {
                                             calories: totals.calories,
                                         }}
                                     />
-                                )}
-                            </p>
+                                </p>
+                            )}
                         </div>
                         {/* flex-wrap: the sort group plus "Mahlzeit hinzufügen"
                             measured 340px wide against a 320px viewport in
