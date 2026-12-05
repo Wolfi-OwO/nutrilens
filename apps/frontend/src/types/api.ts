@@ -106,6 +106,8 @@ export interface BuildInfo {
   revision: string
   buildDate: string
   repositoryUrl: string
+  /** Set by the server in test mode: nobody signs in, everybody is the test user. */
+  testMode?: boolean
 }
 
 // #100 — GET /users search/filter/pagination.

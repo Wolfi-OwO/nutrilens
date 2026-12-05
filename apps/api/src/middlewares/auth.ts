@@ -1,13 +1,40 @@
 import type { NextFunction, Request, Response } from 'express';
 
+import { config } from '../config/index.ts';
+import { getPool } from '../database/connection.ts';
 import { ForbiddenError, UnauthorizedError } from '../lib/errors.ts';
 import { verifyAccessToken } from '../lib/jwt.ts';
-import type { Role } from '../lib/jwt.ts';
+import type { AccessTokenPayload, Role } from '../lib/jwt.ts';
+import { UserRepository } from '../repository/user.repository.ts';
 import { CSRF_HEADER, CSRF_HEADER_VALUE, SESSION_COOKIE, readCookie } from '../lib/session-cookie.ts';
 
 const BEARER_PREFIX = 'Bearer ';
 
 const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
+
+/** The one account test mode runs as. It has no password, so no sign-in route can ever open it. */
+const TEST_EMAIL = 'test-user@test-mode.invalid';
+let testClaims: Promise<AccessTokenPayload> | undefined;
+
+function testUserClaims(): Promise<AccessTokenPayload> {
+    testClaims ??= (async () => {
+        const users = new UserRepository(getPool());
+        const user =
+            (await users.findByEmail(TEST_EMAIL)) ??
+            (await users.create({ email: TEST_EMAIL, displayName: 'Test user' }));
+        return { sub: user.id, role: 'user' };
+    })();
+    // A failed lookup must not be remembered for the life of the process.
+    testClaims.catch(() => {
+        testClaims = undefined;
+    });
+    return testClaims;
+}
+
+/** Test mode has no accounts to create or sign into: routes that would make or open one answer 403. */
+export function refuseInTestMode(_req: Request, _res: Response, next: NextFunction): void {
+    next(config.testMode ? new ForbiddenError('Sign-in is switched off in test mode.') : undefined);
+}
 
 /**
  * Authenticates the caller from either the `Authorization: Bearer <token>`
@@ -25,6 +52,14 @@ const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
  * @param next - Called with no argument on success, or an {@link UnauthorizedError}.
  */
 export function requireAuth(req: Request, _res: Response, next: NextFunction): void {
+    if (config.testMode) {
+        // Whatever the caller sent, in test mode they are the test user.
+        testUserClaims().then((claims) => {
+            req.user = claims;
+            next();
+        }, next);
+        return;
+    }
     const header = req.header('authorization');
     const bearer = header?.startsWith(BEARER_PREFIX) ? header.slice(BEARER_PREFIX.length) : undefined;
     const cookie = bearer === undefined ? readCookie(req, SESSION_COOKIE) : undefined;

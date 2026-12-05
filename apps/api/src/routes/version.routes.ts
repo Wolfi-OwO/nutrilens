@@ -10,5 +10,5 @@ import { versionLinks, withLinks } from '../lib/hateoas.ts';
 export const versionRouter = Router();
 
 versionRouter.get(['/api/info', '/version'], (_req, res) => {
-    res.status(200).json(withLinks(config.buildInfo, versionLinks()));
+    res.status(200).json(withLinks({ ...config.buildInfo, ...(config.testMode ? { testMode: true } : {}) }, versionLinks()));
 });
