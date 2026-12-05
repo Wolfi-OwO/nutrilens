@@ -56,7 +56,7 @@ export function EmptyState({
             <div className={cn('center-empty-state')} data-testid={testId}>
                 <LensScene
                     fallback={<LensIllustration />}
-                    className="mx-auto h-64 w-full max-w-lg sm:h-80"
+                    className="mx-auto h-64 w-full max-w-xl sm:h-80"
                 />
                 <HeadingTag className="my-4 text-xl font-display font-semibold text-foreground">
                     {title}

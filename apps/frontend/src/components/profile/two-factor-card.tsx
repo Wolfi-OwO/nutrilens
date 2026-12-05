@@ -38,7 +38,11 @@ export function TwoFactorCard() {
         try {
             await action();
         } catch (err) {
-            setError(err instanceof ApiError ? err.message : intl.formatMessage({ id: 'common.genericError' }));
+            setError(
+                err instanceof ApiError
+                    ? err.message
+                    : intl.formatMessage({ id: 'common.genericError' }),
+            );
         } finally {
             setBusy(false);
         }
@@ -46,7 +50,9 @@ export function TwoFactorCard() {
 
     const begin = () =>
         run(async () => {
-            const result = await api.post<{ secret: string; otpauthUri: string }>('/users/me/2fa/setup');
+            const result = await api.post<{ secret: string; otpauthUri: string }>(
+                '/users/me/2fa/setup',
+            );
             setSecret(result.secret);
             setUri(result.otpauthUri);
             setCode('');
@@ -55,7 +61,9 @@ export function TwoFactorCard() {
 
     const enable = () =>
         run(async () => {
-            const result = await api.post<{ recoveryCodes: string[] }>('/users/me/2fa/enable', { code });
+            const result = await api.post<{ recoveryCodes: string[] }>('/users/me/2fa/enable', {
+                code,
+            });
             setRecoveryCodes(result.recoveryCodes);
             setCode('');
             setStep('codes');
@@ -91,7 +99,12 @@ export function TwoFactorCard() {
                         <p className="text-sm text-muted-foreground">
                             <FormattedMessage id="twofactor.off" />
                         </p>
-                        <Button type="button" size="sm" disabled={busy} onClick={() => void begin()}>
+                        <Button
+                            type="button"
+                            size="sm"
+                            disabled={busy}
+                            onClick={() => void begin()}
+                        >
                             <FormattedMessage id="twofactor.setUp" />
                         </Button>
                     </div>
@@ -102,7 +115,9 @@ export function TwoFactorCard() {
                         <p className="text-sm text-muted-foreground">
                             <FormattedMessage id="twofactor.setupBody" />
                         </p>
-                        <code className="break-all rounded-md bg-muted px-3 py-2 text-sm">{secret}</code>
+                        <code className="break-all rounded-md bg-muted px-3 py-2 text-sm">
+                            {secret}
+                        </code>
                         <a className="text-sm underline" href={uri}>
                             <FormattedMessage id="twofactor.openApp" />
                         </a>
@@ -119,7 +134,12 @@ export function TwoFactorCard() {
                             />
                         </div>
                         <div>
-                            <Button type="button" size="sm" disabled={busy || code.trim().length < 6} onClick={() => void enable()}>
+                            <Button
+                                type="button"
+                                size="sm"
+                                disabled={busy || code.trim().length < 6}
+                                onClick={() => void enable()}
+                            >
                                 <FormattedMessage id="twofactor.turnOn" />
                             </Button>
                         </div>
@@ -178,7 +198,13 @@ export function TwoFactorCard() {
                             />
                         </div>
                         <div>
-                            <Button type="button" variant="destructive" size="sm" disabled={busy || code.trim().length < 6} onClick={() => void disable()}>
+                            <Button
+                                type="button"
+                                variant="destructive"
+                                size="sm"
+                                disabled={busy || code.trim().length < 6}
+                                onClick={() => void disable()}
+                            >
                                 <FormattedMessage id="twofactor.turnOff" />
                             </Button>
                         </div>
