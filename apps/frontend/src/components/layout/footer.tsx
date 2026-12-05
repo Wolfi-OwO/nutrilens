@@ -67,14 +67,19 @@ export function Footer({ className }: FooterProps) {
         : '';
 
     const link =
-        'inline-flex min-h-8 items-center gap-2 whitespace-nowrap rounded-lg transition-colors duration-200 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:min-h-0';
+        'inline-flex min-h-7 items-center gap-2 whitespace-nowrap rounded-lg transition-colors duration-200 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:min-h-0';
 
     const chip = (
         <span className="inline-flex items-center gap-2 rounded-lg border border-transparent bg-muted/60 px-2.5 py-1 font-mono text-muted-foreground transition-colors duration-200 group-hover:border-primary">
             <Code2 size={14} strokeWidth={2} className="text-primary" />
             <span className="text-foreground">{label}</span>
             <span className="text-border">&middot;</span>
-            <span>{buildInfo?.version}</span>
+            {/* Releases show their version; a dev build has none worth showing, so it shows the commit instead. */}
+            <span>
+                {buildInfo?.version === 'dev' && buildInfo.revision
+                    ? buildInfo.revision.slice(0, 7)
+                    : buildInfo?.version}
+            </span>
         </span>
     );
 
@@ -85,7 +90,7 @@ export function Footer({ className }: FooterProps) {
                 className,
             )}
         >
-            <div className="grid w-full grid-cols-2 items-center gap-x-4 text-[13px] lg:h-10 lg:grid-cols-[1fr_auto_1fr]">
+            <div className="grid w-full grid-cols-2 items-center gap-x-4 text-[12px] lg:h-9 lg:grid-cols-[1fr_auto_1fr]">
                 <p className="order-last col-span-2 flex flex-wrap items-center justify-center gap-x-2 justify-self-center pb-1.5 pt-0.5 text-center text-muted-foreground sm:col-span-1 sm:justify-self-start sm:text-left lg:order-none lg:py-0">
                     <span className="whitespace-nowrap">
                         <span className="font-mono">&copy; {new Date().getFullYear()}</span>{' '}
@@ -115,7 +120,7 @@ export function Footer({ className }: FooterProps) {
                         ))}
                 </div>
 
-                {/* The legal pages are the §5 ECG/TMG mandated nav; they sit at the same 13px as the rest of the bar. */}
+                {/* The legal pages are the §5 ECG/TMG mandated nav; they sit at the same 12px as the rest of the bar. */}
                 <ul
                     aria-label={intl.formatMessage({ id: 'footer.legalNav' })}
                     className="order-first col-span-2 flex flex-wrap items-center justify-center gap-x-5 justify-self-stretch font-medium text-muted-foreground lg:order-none lg:col-span-1 lg:gap-4 lg:justify-self-end"
