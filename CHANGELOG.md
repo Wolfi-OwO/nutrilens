@@ -8,6 +8,8 @@ first release is cut.
 
 ## [Unreleased]
 
+- split the log-meal page into capture stage, prediction card, fallback notice and items card ([#305](https://github.com/Wolfi-OwO/nutrilens/pull/305))
+
 - split the log-meal, dashboard, profile and progress pages into feature folders ([#304](https://github.com/Wolfi-OwO/nutrilens/pull/304))
 
 - test mode ([#303](https://github.com/Wolfi-OwO/nutrilens/pull/303))
