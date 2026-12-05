@@ -8,6 +8,8 @@ first release is cut.
 
 ## [Unreleased]
 
+- made the whole interface one step smaller, trimmed the footer and showed the commit in the footer pill of dev builds ([#302](https://github.com/Wolfi-OwO/nutrilens/pull/302))
+
 - made the sign-in page form come before the decorative panel in the page order ([#301](https://github.com/Wolfi-OwO/nutrilens/pull/301))
 
 - chore(deps): bump the npm group with 19 updates ([#298](https://github.com/Wolfi-OwO/nutrilens/pull/298))
