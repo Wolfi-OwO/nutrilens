@@ -1,29 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Controller, useFieldArray, useForm } from 'react-hook-form';
+import { useFieldArray, useForm } from 'react-hook-form';
 import { FormattedMessage, useIntl } from 'react-intl';
 import { Link, useNavigate } from 'react-router';
-import {
-    AlertTriangle,
-    Aperture,
-    ArrowLeft,
-    Camera,
-    Check,
-    CheckCircle2,
-    ImageOff,
-    Loader2,
-    Plus,
-    Search,
-    Trash2,
-    ScanBarcode,
-    WifiOff,
-} from 'lucide-react';
+import { Aperture, ArrowLeft, Check, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { Card, CardContent } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { FoodSearchCombobox, type FoodSearchResult } from '@/components/food-search-combobox';
+import { type FoodSearchResult } from '@/components/food-search-combobox';
 import { ShopPicker } from '@/components/shop-picker';
 import { usePhotoPrediction } from '@/hooks/use-photo-prediction';
 import { useActiveDietPlan } from '@/hooks/use-active-diet-plan';
@@ -33,30 +15,21 @@ import { ApiError, api } from '@/lib/api-client';
 import { isToday } from '@/lib/date-utils';
 import { scaleToPortion } from '@/lib/portion-macros';
 import { readShopMemory, rememberShop, type ShopSelection } from '@/lib/shop-memory';
-import { cn } from '@/lib/utils';
 import type { MealLogSource, PerHundredGramMacros, PhotoPrediction } from '@/types/api';
 import {
     EMPTY_ITEM,
     buildFormSchema,
     buildItemFromPrediction,
-    formatLabel,
     type FormInputs,
     type FormValues,
+    type AiFallbackReason,
     type Stage,
 } from '@/features/log-meal/form-model';
-import {
-    ConfidenceBar,
-    FieldError,
-    MealTotals,
-    NutrientStat,
-    StageIndicator,
-} from '@/features/log-meal/parts';
-
-// Two distinct causes land the user on the same manual-entry fallback (ADR-0003),
-// but they are different situations — one means "try again later", the other
-// means "this food isn't in the model's vocabulary" — so they get separate copy
-// and icons rather than one generic "something went wrong" line.
-type AiFallbackReason = 'unreachable' | 'not_recognized';
+import { MealTotals, StageIndicator } from '@/features/log-meal/parts';
+import { AiFallbackNotice } from '@/features/log-meal/ai-fallback-notice';
+import { CaptureStage } from '@/features/log-meal/capture-stage';
+import { MealItemsCard } from '@/features/log-meal/meal-items-card';
+import { PredictionCard } from '@/features/log-meal/prediction-card';
 
 export default function LogMealPage() {
     const intl = useIntl();
@@ -418,132 +391,16 @@ export default function LogMealPage() {
             <StageIndicator stage={stage} />
 
             {stage === 'idle' && (
-                <div className="flex flex-col gap-4">
-                    <input
-                        ref={fileInputRef}
-                        type="file"
-                        accept="image/*"
-                        className="hidden"
-                        onChange={(event) => {
-                            const file = event.target.files?.[0];
-                            if (file) void handlePhotoSelected(file);
-                            event.target.value = '';
-                        }}
-                    />
-                    {/* Separate input carrying capture="environment": on a phone this
-                        opens the camera app directly instead of the gallery picker the
-                        dropzone's plain file input opens. Native platform feature, no
-                        library — harmless no-op on desktop, where it just opens a picker. */}
-                    <input
-                        ref={cameraInputRef}
-                        type="file"
-                        accept="image/*"
-                        capture="environment"
-                        className="hidden"
-                        onChange={(event) => {
-                            const file = event.target.files?.[0];
-                            if (file) void handlePhotoSelected(file);
-                            event.target.value = '';
-                        }}
-                    />
-
-                    <button
-                        type="button"
-                        onClick={() => fileInputRef.current?.click()}
-                        onDragEnter={handleDragOver}
-                        onDragOver={handleDragOver}
-                        onDragLeave={handleDragLeave}
-                        onDrop={handleDrop}
-                        className={cn(
-                            'group relative flex w-full flex-col items-center gap-4 overflow-hidden rounded-2xl border-2 border-dashed p-10 text-center transition-colors sm:p-16',
-                            isDragging
-                                ? 'border-accent bg-accent/5 lens-glow-strong'
-                                : 'border-border bg-card hover:border-accent/50 hover:bg-secondary/40',
-                        )}
-                    >
-                        {/* Viewfinder corner brackets — decorative framing that reads as
-                            a camera instrument rather than a generic file drop rectangle. */}
-                        <span
-                            aria-hidden="true"
-                            className="pointer-events-none absolute top-4 left-4 h-6 w-6 rounded-tl-md border-t-2 border-l-2 border-accent/40"
-                        />
-                        <span
-                            aria-hidden="true"
-                            className="pointer-events-none absolute top-4 right-4 h-6 w-6 rounded-tr-md border-t-2 border-r-2 border-accent/40"
-                        />
-                        <span
-                            aria-hidden="true"
-                            className="pointer-events-none absolute bottom-4 left-4 h-6 w-6 rounded-bl-md border-b-2 border-l-2 border-accent/40"
-                        />
-                        <span
-                            aria-hidden="true"
-                            className="pointer-events-none absolute right-4 bottom-4 h-6 w-6 rounded-br-md border-r-2 border-b-2 border-accent/40"
-                        />
-
-                        <span
-                            className={cn(
-                                'flex h-16 w-16 items-center justify-center rounded-full bg-accent/10 text-accent transition-transform duration-[var(--motion-standard)]',
-                                isDragging && 'scale-110',
-                            )}
-                        >
-                            <Aperture size={28} strokeWidth={1.75} />
-                        </span>
-                        <span className="flex flex-col gap-1">
-                            <span className="font-display text-lg font-semibold text-foreground">
-                                <FormattedMessage
-                                    id={
-                                        isDragging
-                                            ? 'logMeal.dropzone.dragging'
-                                            : 'logMeal.dropzone.idle'
-                                    }
-                                />
-                            </span>
-                            <span className="text-sm text-muted-foreground">
-                                <FormattedMessage id="logMeal.dropzone.hint" />
-                            </span>
-                        </span>
-                    </button>
-
-                    <div className="flex items-center gap-3 text-xs font-medium text-muted-foreground">
-                        <span className="h-px flex-1 bg-border" />
-                        <FormattedMessage id="common.or" />
-                        <span className="h-px flex-1 bg-border" />
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-3">
-                        <Button
-                            type="button"
-                            variant="outline"
-                            onClick={() => cameraInputRef.current?.click()}
-                            className="gap-2"
-                        >
-                            <Camera size={16} strokeWidth={2} />
-                            <FormattedMessage id="logMeal.useCamera" />
-                        </Button>
-                        {/* data-testid on the three buttons that drive this form:
-                            each is reachable only by its label, and #219
-                            translates all of them. The form inputs are not
-                            tagged — they already carry react-hook-form's field
-                            path as their DOM id ("items.0.portionGrams"), a
-                            technical identifier tied to the API payload's own
-                            field names, which no translation touches.
-                            manual-entry in particular is what
-                            accessibility.spec.ts clicks to reach the form state
-                            it scans; if that click silently stops working, axe
-                            scans the empty capture screen and reports a clean
-                            page. */}
-                        <Button
-                            type="button"
-                            variant="outline"
-                            onClick={startManualEntry}
-                            className="gap-2"
-                            data-testid="manual-entry"
-                        >
-                            <Search size={16} strokeWidth={2} />
-                            <FormattedMessage id="logMeal.enterManually" />
-                        </Button>
-                    </div>
-                </div>
+                <CaptureStage
+                    cameraInputRef={cameraInputRef}
+                    fileInputRef={fileInputRef}
+                    handleDragLeave={handleDragLeave}
+                    handleDragOver={handleDragOver}
+                    handleDrop={handleDrop}
+                    handlePhotoSelected={handlePhotoSelected}
+                    isDragging={isDragging}
+                    startManualEntry={startManualEntry}
+                />
             )}
 
             {stage === 'analyzing' && renderAnalyzingStage()}
@@ -594,539 +451,32 @@ export default function LogMealPage() {
                         )}
 
                         {predictions && topPrediction && (
-                            <div
-                                className={cn(
-                                    'rounded-2xl border p-5 sm:p-6',
-                                    predictionsLowConfidence
-                                        ? 'border-destructive/30 bg-destructive/5'
-                                        : 'lens-glow border-accent/30 bg-accent/5',
-                                )}
-                            >
-                                <div className="flex items-center justify-between gap-3">
-                                    <div className="flex items-center gap-2 text-muted-foreground">
-                                        <Aperture size={16} strokeWidth={2} aria-hidden="true" />
-                                        <h2 className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
-                                            <FormattedMessage id="logMeal.aiIdentified" />
-                                        </h2>
-                                    </div>
-                                    <Badge
-                                        variant={predictionsLowConfidence ? 'danger' : 'success'}
-                                        className="shrink-0 text-2xs"
-                                    >
-                                        {predictionsLowConfidence ? (
-                                            <AlertTriangle
-                                                size={12}
-                                                strokeWidth={2.25}
-                                                aria-hidden="true"
-                                            />
-                                        ) : (
-                                            <CheckCircle2
-                                                size={12}
-                                                strokeWidth={2.25}
-                                                aria-hidden="true"
-                                            />
-                                        )}
-                                        <FormattedMessage
-                                            id={
-                                                predictionsLowConfidence
-                                                    ? 'logMeal.confidence'
-                                                    : 'logMeal.confident'
-                                            }
-                                            values={{ percent: topPrediction.confidence }}
-                                        />
-                                    </Badge>
-                                </div>
-
-                                <p className="mt-3 font-display text-xl font-bold text-foreground">
-                                    {formatLabel(topPrediction.label)}
-                                </p>
-
-                                {predictionsLowConfidence ? (
-                                    <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
-                                        <p className="flex items-center gap-1.5 text-sm text-destructive">
-                                            <AlertTriangle
-                                                size={14}
-                                                strokeWidth={2}
-                                                className="shrink-0"
-                                                aria-hidden="true"
-                                            />
-                                            <FormattedMessage id="logMeal.lowConfidence" />
-                                        </p>
-                                        <button
-                                            type="button"
-                                            onClick={() => applyPrediction(topPrediction)}
-                                            className="text-sm font-semibold text-accent underline underline-offset-2 hover:text-accent/80"
-                                        >
-                                            <FormattedMessage id="logMeal.useItAnyway" />
-                                        </button>
-                                    </div>
-                                ) : (
-                                    <p className="mt-1 text-sm text-muted-foreground">
-                                        <FormattedMessage id="logMeal.filledIn" />
-                                    </p>
-                                )}
-
-                                {topMacros && (
-                                    <dl className="mt-4 grid grid-cols-4 gap-2">
-                                        <NutrientStat
-                                            labelId="logMeal.nutrient.cal"
-                                            value={topMacros.calories}
-                                            colorClass="bg-chart-calorie"
-                                        />
-                                        <NutrientStat
-                                            labelId="macro.protein"
-                                            value={topMacros.proteinGrams}
-                                            unit="g"
-                                            colorClass="bg-chart-protein"
-                                        />
-                                        <NutrientStat
-                                            labelId="macro.carbs"
-                                            value={topMacros.carbGrams}
-                                            unit="g"
-                                            colorClass="bg-chart-carb"
-                                        />
-                                        <NutrientStat
-                                            labelId="macro.fat"
-                                            value={topMacros.fatGrams}
-                                            unit="g"
-                                            colorClass="bg-chart-fat"
-                                        />
-                                    </dl>
-                                )}
-
-                                {predictions.length > 1 && (
-                                    <div className="mt-5">
-                                        <p className="mb-2 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
-                                            <FormattedMessage id="logMeal.notQuiteRight" />
-                                        </p>
-                                        <ul className="flex flex-col gap-1.5">
-                                            {predictions.slice(1).map((prediction) => (
-                                                <li key={prediction.label}>
-                                                    <button
-                                                        type="button"
-                                                        onClick={() => applyPrediction(prediction)}
-                                                        className="flex w-full items-center gap-3 rounded-lg border border-border bg-card px-3 py-2.5 text-left text-sm transition-colors hover:border-accent/50"
-                                                    >
-                                                        <span className="min-w-0 flex-1 truncate font-medium text-foreground">
-                                                            {formatLabel(prediction.label)}
-                                                        </span>
-                                                        <ConfidenceBar
-                                                            confidence={prediction.confidence}
-                                                        />
-                                                    </button>
-                                                </li>
-                                            ))}
-                                        </ul>
-                                    </div>
-                                )}
-                            </div>
+                            <PredictionCard
+                                predictions={predictions}
+                                topPrediction={topPrediction}
+                                topMacros={topMacros}
+                                predictionsLowConfidence={predictionsLowConfidence}
+                                applyPrediction={applyPrediction}
+                            />
                         )}
 
                         {aiFallbackReason && (
-                            <div className="flex items-start gap-3 rounded-xl border border-border bg-muted/60 px-4 py-3">
-                                <span
-                                    className="mt-0.5 shrink-0 text-muted-foreground"
-                                    aria-hidden="true"
-                                >
-                                    {aiFallbackReason === 'unreachable' ? (
-                                        <WifiOff size={18} strokeWidth={2} />
-                                    ) : (
-                                        <ImageOff size={18} strokeWidth={2} />
-                                    )}
-                                </span>
-                                <div>
-                                    <p className="text-sm font-medium text-foreground">
-                                        <FormattedMessage
-                                            id={
-                                                aiFallbackReason === 'unreachable'
-                                                    ? 'logMeal.fallback.unreachableTitle'
-                                                    : 'logMeal.fallback.notRecognizedTitle'
-                                            }
-                                        />
-                                    </p>
-                                    <p className="text-sm text-muted-foreground">
-                                        <FormattedMessage
-                                            id={
-                                                aiFallbackReason === 'unreachable'
-                                                    ? 'logMeal.fallback.unreachableBody'
-                                                    : 'logMeal.fallback.notRecognizedBody'
-                                            }
-                                        />
-                                    </p>
-                                </div>
-                            </div>
+                            <AiFallbackNotice aiFallbackReason={aiFallbackReason} />
                         )}
 
-                        <Card>
-                            <CardContent className="flex flex-col gap-5 pt-6">
-                                {fields.map((field, index) => (
-                                    // A fieldset per item, not a bare div: with three
-                                    // items the old markup read out as "Food, Portion,
-                                    // Calories…" three times over with no boundary
-                                    // between them, and no way to tell which row a
-                                    // "Remove item" button belonged to.
-                                    <fieldset
-                                        key={field.id}
-                                        className="relative flex flex-col gap-3 border-b border-border pb-5 last:border-0 last:pb-0"
-                                    >
-                                        <legend
-                                            className={cn(
-                                                'text-xs font-semibold tracking-wide text-muted-foreground uppercase',
-                                                // A legend is not a flex item, so the
-                                                // fieldset's gap does not apply to it —
-                                                // without this it sits flush against the
-                                                // "Food" label below.
-                                                fields.length > 1 && 'mb-1.5',
-                                                // One item needs no numbering on screen; a
-                                                // screen reader still gets the boundary.
-                                                fields.length === 1 && 'sr-only',
-                                            )}
-                                        >
-                                            <FormattedMessage
-                                                id="logMeal.item"
-                                                values={{ number: index + 1 }}
-                                            />
-                                        </legend>
-                                        {fields.length > 1 && (
-                                            <button
-                                                type="button"
-                                                onClick={() => remove(index)}
-                                                className="absolute -top-2.5 right-0 flex h-11 w-11 items-center justify-center rounded-md text-muted-foreground transition-colors hover:text-destructive focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
-                                                aria-label={intl.formatMessage(
-                                                    { id: 'logMeal.removeItem' },
-                                                    { number: index + 1 },
-                                                )}
-                                            >
-                                                <Trash2 size={16} strokeWidth={2} />
-                                            </button>
-                                        )}
-
-                                        <div className="flex flex-col gap-1.5">
-                                            <Label htmlFor={`items.${index}.foodName`}>
-                                                <FormattedMessage id="logMeal.food" />
-                                            </Label>
-                                            <Controller
-                                                control={control}
-                                                name={`items.${index}.foodName`}
-                                                render={({ field: nameField }) => (
-                                                    <FoodSearchCombobox
-                                                        id={`items.${index}.foodName`}
-                                                        value={nameField.value}
-                                                        onChange={nameField.onChange}
-                                                        onBlur={nameField.onBlur}
-                                                        inputRef={nameField.ref}
-                                                        placeholder={intl.formatMessage({
-                                                            id: 'logMeal.foodPlaceholder',
-                                                        })}
-                                                        aria-invalid={
-                                                            !!errors.items?.[index]?.foodName
-                                                        }
-                                                        aria-describedby={
-                                                            errors.items?.[index]?.foodName
-                                                                ? `items.${index}.foodName-error`
-                                                                : undefined
-                                                        }
-                                                        onSelect={(result) =>
-                                                            handleFoodSelect(
-                                                                index,
-                                                                field.id,
-                                                                result,
-                                                            )
-                                                        }
-                                                    />
-                                                )}
-                                            />
-                                            <button
-                                                type="button"
-                                                onClick={() =>
-                                                    setScanTarget({ index, fieldId: field.id })
-                                                }
-                                                className="inline-flex w-fit items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                                            >
-                                                <ScanBarcode size={14} aria-hidden="true" />
-                                                <FormattedMessage id="barcode.scan" />
-                                            </button>
-                                            <FieldError
-                                                id={`items.${index}.foodName-error`}
-                                                message={errors.items?.[index]?.foodName?.message}
-                                            />
-                                        </div>
-
-                                        {/* Two tiers, because the five fields are not five
-                                        equal decisions. Portion and calories are the
-                                        pair that must be right and the only two that
-                                        block the submit; protein/carbs/fat arrive
-                                        pre-filled from the catalogue and are an
-                                        override, not an entry. The old flat
-                                        grid-cols-5 gave all five the same weight and,
-                                        at the sm breakpoint, wrapped "Carbs" under
-                                        "Portion" in a ragged 3+2 block. */}
-                                        <div className="grid grid-cols-2 gap-3">
-                                            <div className="flex flex-col gap-1.5">
-                                                <Label htmlFor={`items.${index}.portionGrams`}>
-                                                    <FormattedMessage id="logMeal.portion" />
-                                                </Label>
-                                                <Input
-                                                    id={`items.${index}.portionGrams`}
-                                                    type="number"
-                                                    inputMode="decimal"
-                                                    min="0"
-                                                    step="any"
-                                                    aria-invalid={
-                                                        !!errors.items?.[index]?.portionGrams
-                                                    }
-                                                    aria-describedby={
-                                                        errors.items?.[index]?.portionGrams
-                                                            ? `items.${index}.portionGrams-error`
-                                                            : undefined
-                                                    }
-                                                    {...register(`items.${index}.portionGrams`, {
-                                                        onChange: (
-                                                            event: React.ChangeEvent<HTMLInputElement>,
-                                                        ) => {
-                                                            // Recompute from the catalog's per-100g figures on a
-                                                            // portion-size edit, but only while this row is still
-                                                            // linked to a catalog pick and the user hasn't since
-                                                            // hand-edited a macro — at that point their number is
-                                                            // deliberate and a portion change shouldn't clobber it.
-                                                            const per100g =
-                                                                catalogLinkRef.current[field.id];
-                                                            if (
-                                                                !per100g ||
-                                                                macrosLockedRef.current[field.id]
-                                                            )
-                                                                return;
-                                                            const grams = Number(
-                                                                event.target.value,
-                                                            );
-                                                            if (
-                                                                !Number.isFinite(grams) ||
-                                                                grams <= 0
-                                                            )
-                                                                return;
-                                                            const scaled = scaleToPortion(
-                                                                per100g,
-                                                                grams,
-                                                            );
-                                                            setMacroField(
-                                                                index,
-                                                                'calories',
-                                                                scaled.calories,
-                                                            );
-                                                            setMacroField(
-                                                                index,
-                                                                'proteinGrams',
-                                                                scaled.proteinGrams,
-                                                            );
-                                                            setMacroField(
-                                                                index,
-                                                                'carbGrams',
-                                                                scaled.carbGrams,
-                                                            );
-                                                            setMacroField(
-                                                                index,
-                                                                'fatGrams',
-                                                                scaled.fatGrams,
-                                                            );
-                                                        },
-                                                    })}
-                                                />
-                                                <FieldError
-                                                    id={`items.${index}.portionGrams-error`}
-                                                    message={
-                                                        errors.items?.[index]?.portionGrams?.message
-                                                    }
-                                                />
-                                            </div>
-                                            <div className="flex flex-col gap-1.5">
-                                                <Label
-                                                    htmlFor={`items.${index}.calories`}
-                                                    className="flex items-center gap-1.5"
-                                                >
-                                                    {/* Decorative colour dot echoing the same chart token used
-                                                    app-wide for calories — always paired with the text label
-                                                    and value, so it's never the sole carrier of meaning. */}
-                                                    <span
-                                                        className="h-1.5 w-1.5 shrink-0 rounded-full bg-chart-calorie"
-                                                        aria-hidden="true"
-                                                    />
-                                                    <FormattedMessage id="macro.calories" />
-                                                </Label>
-                                                <Input
-                                                    id={`items.${index}.calories`}
-                                                    type="number"
-                                                    inputMode="decimal"
-                                                    min="0"
-                                                    step="any"
-                                                    aria-invalid={!!errors.items?.[index]?.calories}
-                                                    aria-describedby={
-                                                        errors.items?.[index]?.calories
-                                                            ? `items.${index}.calories-error`
-                                                            : undefined
-                                                    }
-                                                    {...register(`items.${index}.calories`, {
-                                                        onChange: () => {
-                                                            macrosLockedRef.current[field.id] =
-                                                                true;
-                                                        },
-                                                    })}
-                                                />
-                                                <FieldError
-                                                    id={`items.${index}.calories-error`}
-                                                    message={
-                                                        errors.items?.[index]?.calories?.message
-                                                    }
-                                                />
-                                            </div>
-                                        </div>
-
-                                        <div className="rounded-lg bg-muted/50 p-3">
-                                            <p className="mb-2 text-xs text-muted-foreground">
-                                                <FormattedMessage id="logMeal.macrosHint" />
-                                            </p>
-                                            <div className="grid grid-cols-3 gap-3">
-                                                <div className="flex flex-col gap-1.5">
-                                                    <Label
-                                                        htmlFor={`items.${index}.proteinGrams`}
-                                                        className="flex items-center gap-1.5"
-                                                    >
-                                                        <span
-                                                            className="h-1.5 w-1.5 shrink-0 rounded-full bg-chart-protein"
-                                                            aria-hidden="true"
-                                                        />
-                                                        <FormattedMessage id="macro.proteinGrams" />
-                                                    </Label>
-                                                    <Input
-                                                        id={`items.${index}.proteinGrams`}
-                                                        type="number"
-                                                        inputMode="decimal"
-                                                        min="0"
-                                                        step="any"
-                                                        aria-invalid={
-                                                            !!errors.items?.[index]?.proteinGrams
-                                                        }
-                                                        aria-describedby={
-                                                            errors.items?.[index]?.proteinGrams
-                                                                ? `items.${index}.proteinGrams-error`
-                                                                : undefined
-                                                        }
-                                                        {...register(
-                                                            `items.${index}.proteinGrams`,
-                                                            {
-                                                                onChange: () => {
-                                                                    macrosLockedRef.current[
-                                                                        field.id
-                                                                    ] = true;
-                                                                },
-                                                            },
-                                                        )}
-                                                    />
-                                                    <FieldError
-                                                        id={`items.${index}.proteinGrams-error`}
-                                                        message={
-                                                            errors.items?.[index]?.proteinGrams
-                                                                ?.message
-                                                        }
-                                                    />
-                                                </div>
-                                                <div className="flex flex-col gap-1.5">
-                                                    <Label
-                                                        htmlFor={`items.${index}.carbGrams`}
-                                                        className="flex items-center gap-1.5"
-                                                    >
-                                                        <span
-                                                            className="h-1.5 w-1.5 shrink-0 rounded-full bg-chart-carb"
-                                                            aria-hidden="true"
-                                                        />
-                                                        <FormattedMessage id="macro.carbGrams" />
-                                                    </Label>
-                                                    <Input
-                                                        id={`items.${index}.carbGrams`}
-                                                        type="number"
-                                                        inputMode="decimal"
-                                                        min="0"
-                                                        step="any"
-                                                        aria-invalid={
-                                                            !!errors.items?.[index]?.carbGrams
-                                                        }
-                                                        aria-describedby={
-                                                            errors.items?.[index]?.carbGrams
-                                                                ? `items.${index}.carbGrams-error`
-                                                                : undefined
-                                                        }
-                                                        {...register(`items.${index}.carbGrams`, {
-                                                            onChange: () => {
-                                                                macrosLockedRef.current[field.id] =
-                                                                    true;
-                                                            },
-                                                        })}
-                                                    />
-                                                    <FieldError
-                                                        id={`items.${index}.carbGrams-error`}
-                                                        message={
-                                                            errors.items?.[index]?.carbGrams
-                                                                ?.message
-                                                        }
-                                                    />
-                                                </div>
-                                                <div className="flex flex-col gap-1.5">
-                                                    <Label
-                                                        htmlFor={`items.${index}.fatGrams`}
-                                                        className="flex items-center gap-1.5"
-                                                    >
-                                                        <span
-                                                            className="h-1.5 w-1.5 shrink-0 rounded-full bg-chart-fat"
-                                                            aria-hidden="true"
-                                                        />
-                                                        <FormattedMessage id="macro.fatGrams" />
-                                                    </Label>
-                                                    <Input
-                                                        id={`items.${index}.fatGrams`}
-                                                        type="number"
-                                                        inputMode="decimal"
-                                                        min="0"
-                                                        step="any"
-                                                        aria-invalid={
-                                                            !!errors.items?.[index]?.fatGrams
-                                                        }
-                                                        aria-describedby={
-                                                            errors.items?.[index]?.fatGrams
-                                                                ? `items.${index}.fatGrams-error`
-                                                                : undefined
-                                                        }
-                                                        {...register(`items.${index}.fatGrams`, {
-                                                            onChange: () => {
-                                                                macrosLockedRef.current[field.id] =
-                                                                    true;
-                                                            },
-                                                        })}
-                                                    />
-                                                    <FieldError
-                                                        id={`items.${index}.fatGrams-error`}
-                                                        message={
-                                                            errors.items?.[index]?.fatGrams?.message
-                                                        }
-                                                    />
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </fieldset>
-                                ))}
-
-                                <Button
-                                    type="button"
-                                    variant="ghost"
-                                    className="w-fit gap-2 text-muted-foreground"
-                                    onClick={() => {
-                                        append(EMPTY_ITEM);
-                                    }}
-                                    data-testid="add-item"
-                                >
-                                    <Plus size={16} strokeWidth={2} />
-                                    <FormattedMessage id="logMeal.addAnotherItem" />
-                                </Button>
-                            </CardContent>
-                        </Card>
+                        <MealItemsCard
+                            register={register}
+                            append={append}
+                            remove={remove}
+                            control={control}
+                            errors={errors}
+                            fields={fields}
+                            handleFoodSelect={handleFoodSelect}
+                            catalogLinkRef={catalogLinkRef}
+                            macrosLockedRef={macrosLockedRef}
+                            setMacroField={setMacroField}
+                            setScanTarget={setScanTarget}
+                        />
 
                         {/* Below the items and above the buttons on purpose: the shop
                         is one fact about the whole entry, not per item — he bought

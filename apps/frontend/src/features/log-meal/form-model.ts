@@ -116,3 +116,9 @@ export type FormInputs = {
 };
 
 export type Stage = 'idle' | 'analyzing' | 'reviewing';
+
+// Two distinct causes land the user on the same manual-entry fallback (ADR-0003),
+// but they are different situations — one means "try again later", the other
+// means "this food isn't in the model's vocabulary" — so they get separate copy
+// and icons rather than one generic "something went wrong" line.
+export type AiFallbackReason = 'unreachable' | 'not_recognized';
