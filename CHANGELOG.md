@@ -8,6 +8,8 @@ first release is cut.
 
 ## [Unreleased]
 
+- made the sign-in page form come before the decorative panel in the page order ([#301](https://github.com/Wolfi-OwO/nutrilens/pull/301))
+
 - chore(deps): bump the npm group with 19 updates ([#298](https://github.com/Wolfi-OwO/nutrilens/pull/298))
 
 - kept opentelemetry-api below 1.46 so the AI server health check works with the current fastapi ([#300](https://github.com/Wolfi-OwO/nutrilens/pull/300))
