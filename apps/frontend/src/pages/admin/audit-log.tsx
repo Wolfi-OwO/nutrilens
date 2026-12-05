@@ -178,7 +178,9 @@ export default function AdminAuditLogPage() {
                                 <EmptyState
                                     icon={ClipboardList}
                                     title={intl.formatMessage({ id: 'admin.audit.emptyTitle' })}
-                                    description={intl.formatMessage({ id: 'admin.audit.emptyBody' })}
+                                    description={intl.formatMessage({
+                                        id: 'admin.audit.emptyBody',
+                                    })}
                                     headingLevel={2}
                                 />
                             </CardContent>
@@ -198,11 +200,19 @@ export default function AdminAuditLogPage() {
                                 <Table className="min-w-[720px]">
                                     <TableHeader className="sticky top-0 z-10 bg-card">
                                         <TableRow>
-                                            <TableHead aria-sort={whenSortDir === 'desc' ? 'descending' : 'ascending'}>
+                                            <TableHead
+                                                aria-sort={
+                                                    whenSortDir === 'desc'
+                                                        ? 'descending'
+                                                        : 'ascending'
+                                                }
+                                            >
                                                 <button
                                                     type="button"
                                                     onClick={() =>
-                                                        setWhenSortDir((d) => (d === 'asc' ? 'desc' : 'asc'))
+                                                        setWhenSortDir((d) =>
+                                                            d === 'asc' ? 'desc' : 'asc',
+                                                        )
                                                     }
                                                     className="inline-flex items-center gap-1"
                                                     aria-label={intl.formatMessage(
@@ -253,12 +263,19 @@ export default function AdminAuditLogPage() {
                                                     <FormattedTime value={entry.createdAt} />
                                                 </TableCell>
                                                 <TableCell>
-                                                    <Badge variant={ACTION_BADGE_VARIANT[entry.action] ?? 'neutral'}>
+                                                    <Badge
+                                                        variant={
+                                                            ACTION_BADGE_VARIANT[entry.action] ??
+                                                            'neutral'
+                                                        }
+                                                    >
                                                         {actionLabel(entry.action)}
                                                     </Badge>
                                                 </TableCell>
                                                 <TableCell className="text-sm text-muted-foreground">
-                                                    <span className="font-mono">{entry.previousValue}</span>
+                                                    <span className="font-mono">
+                                                        {entry.previousValue}
+                                                    </span>
                                                     {' → '}
                                                     <span className="font-mono text-foreground">
                                                         {entry.newValue}
@@ -286,7 +303,11 @@ export default function AdminAuditLogPage() {
                                 >
                                     <CardContent className="flex flex-col gap-2 p-4">
                                         <div className="flex items-center justify-between">
-                                            <Badge variant={ACTION_BADGE_VARIANT[entry.action] ?? 'neutral'}>
+                                            <Badge
+                                                variant={
+                                                    ACTION_BADGE_VARIANT[entry.action] ?? 'neutral'
+                                                }
+                                            >
                                                 {actionLabel(entry.action)}
                                             </Badge>
                                             <span className="tabular-nums text-xs whitespace-nowrap text-muted-foreground">

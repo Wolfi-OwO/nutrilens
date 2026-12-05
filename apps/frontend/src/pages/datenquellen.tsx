@@ -134,8 +134,8 @@ export default function DatenquellenPage() {
 
             <LegalSection id="open-food-facts" heading="Open Food Facts — Barcode-Abfrage">
                 <p>
-                    Findet die Barcode-Suche ein Produkt nicht im eigenen Lebensmittelkatalog,
-                    fragt der Server die Barcode-Nummer live bei{' '}
+                    Findet die Barcode-Suche ein Produkt nicht im eigenen Lebensmittelkatalog, fragt
+                    der Server die Barcode-Nummer live bei{' '}
                     <a
                         href="https://openfoodfacts.org"
                         target="_blank"

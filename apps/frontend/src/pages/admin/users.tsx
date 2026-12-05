@@ -257,9 +257,7 @@ export default function AdminUsersPage() {
                 size="sm"
                 disabled={pending || isSelf}
                 title={
-                    isSelf
-                        ? intl.formatMessage({ id: 'admin.users.cannotSuspendSelf' })
-                        : undefined
+                    isSelf ? intl.formatMessage({ id: 'admin.users.cannotSuspendSelf' }) : undefined
                 }
                 onClick={() => {
                     setConfirmingId(target.id);
@@ -505,7 +503,10 @@ export default function AdminUsersPage() {
                                                         )}
                                                     >
                                                         <FormattedMessage id="admin.users.colUser" />
-                                                        <SortIcon active={sortKey === 'name'} dir={sortDir} />
+                                                        <SortIcon
+                                                            active={sortKey === 'name'}
+                                                            dir={sortDir}
+                                                        />
                                                     </button>
                                                 </TableHead>
                                                 <TableHead>
@@ -529,7 +530,10 @@ export default function AdminUsersPage() {
                                                         )}
                                                     >
                                                         <FormattedMessage id="admin.users.colJoined" />
-                                                        <SortIcon active={sortKey === 'joined'} dir={sortDir} />
+                                                        <SortIcon
+                                                            active={sortKey === 'joined'}
+                                                            dir={sortDir}
+                                                        />
                                                     </button>
                                                 </TableHead>
                                                 <TableHead className="text-right">
@@ -539,44 +543,46 @@ export default function AdminUsersPage() {
                                         </TableHeader>
                                         <TableBody>
                                             {sortedUsers.map((target) => (
-                                            <TableRow key={target.id}>
-                                                <TableCell>
-                                                    <div className="flex items-center gap-3">
-                                                        <Avatar
-                                                            name={target.displayName}
-                                                            seed={target.id}
-                                                            src={target.avatarUrl}
-                                                            size="sm"
-                                                        />
-                                                        <div className="min-w-0">
-                                                            <p className="truncate font-medium text-foreground">
-                                                                {target.displayName}
-                                                            </p>
-                                                            <p className="truncate text-xs text-muted-foreground">
-                                                                {target.email}
-                                                            </p>
+                                                <TableRow key={target.id}>
+                                                    <TableCell>
+                                                        <div className="flex items-center gap-3">
+                                                            <Avatar
+                                                                name={target.displayName}
+                                                                seed={target.id}
+                                                                src={target.avatarUrl}
+                                                                size="sm"
+                                                            />
+                                                            <div className="min-w-0">
+                                                                <p className="truncate font-medium text-foreground">
+                                                                    {target.displayName}
+                                                                </p>
+                                                                <p className="truncate text-xs text-muted-foreground">
+                                                                    {target.email}
+                                                                </p>
+                                                            </div>
                                                         </div>
-                                                    </div>
-                                                </TableCell>
-                                                <TableCell>
-                                                    <RoleSelect
-                                                        target={target}
-                                                        disabled={changeRoleStatus.isPending}
-                                                        onChange={(newRole) => {
-                                                            applyChange(target, { role: newRole });
-                                                        }}
-                                                    />
-                                                </TableCell>
-                                                <TableCell>
-                                                    <StatusBadge status={target.status} />
-                                                </TableCell>
-                                                <TableCell className="tabular-nums whitespace-nowrap text-sm text-muted-foreground">
-                                                    <FormattedDate value={target.createdAt} />
-                                                </TableCell>
-                                                <TableCell className="text-right">
-                                                    {renderActions(target)}
-                                                </TableCell>
-                                            </TableRow>
+                                                    </TableCell>
+                                                    <TableCell>
+                                                        <RoleSelect
+                                                            target={target}
+                                                            disabled={changeRoleStatus.isPending}
+                                                            onChange={(newRole) => {
+                                                                applyChange(target, {
+                                                                    role: newRole,
+                                                                });
+                                                            }}
+                                                        />
+                                                    </TableCell>
+                                                    <TableCell>
+                                                        <StatusBadge status={target.status} />
+                                                    </TableCell>
+                                                    <TableCell className="tabular-nums whitespace-nowrap text-sm text-muted-foreground">
+                                                        <FormattedDate value={target.createdAt} />
+                                                    </TableCell>
+                                                    <TableCell className="text-right">
+                                                        {renderActions(target)}
+                                                    </TableCell>
+                                                </TableRow>
                                             ))}
                                         </TableBody>
                                     </Table>
@@ -622,7 +628,9 @@ export default function AdminUsersPage() {
                                                 }}
                                             />
                                         </div>
-                                        <div className="flex justify-end">{renderActions(target)}</div>
+                                        <div className="flex justify-end">
+                                            {renderActions(target)}
+                                        </div>
                                     </CardContent>
                                 </Card>
                             ))}

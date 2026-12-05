@@ -119,12 +119,32 @@ const MACRO_CHART: {
     barClassName: string;
     dotClassName: string;
 }[] = [
-    { key: 'proteinTargetGrams', labelId: 'macro.protein', kcalPerGram: 4, barClassName: 'bg-chart-protein', dotClassName: 'bg-chart-protein' },
-    { key: 'carbTargetGrams', labelId: 'macro.carbs', kcalPerGram: 4, barClassName: 'bg-chart-carb', dotClassName: 'bg-chart-carb' },
-    { key: 'fatTargetGrams', labelId: 'macro.fat', kcalPerGram: 9, barClassName: 'bg-chart-fat', dotClassName: 'bg-chart-fat' },
+    {
+        key: 'proteinTargetGrams',
+        labelId: 'macro.protein',
+        kcalPerGram: 4,
+        barClassName: 'bg-chart-protein',
+        dotClassName: 'bg-chart-protein',
+    },
+    {
+        key: 'carbTargetGrams',
+        labelId: 'macro.carbs',
+        kcalPerGram: 4,
+        barClassName: 'bg-chart-carb',
+        dotClassName: 'bg-chart-carb',
+    },
+    {
+        key: 'fatTargetGrams',
+        labelId: 'macro.fat',
+        kcalPerGram: 9,
+        barClassName: 'bg-chart-fat',
+        dotClassName: 'bg-chart-fat',
+    },
 ];
 
-function macroSplit(values: TargetsForm): Record<(typeof MACRO_CHART)[number]['key'], number> | null {
+function macroSplit(
+    values: TargetsForm,
+): Record<(typeof MACRO_CHART)[number]['key'], number> | null {
     const kcal = MACRO_CHART.map((m) => (values[m.key] || 0) * m.kcalPerGram);
     const total = kcal.reduce((a, b) => a + b, 0);
     if (total <= 0) return null;
@@ -167,8 +187,14 @@ function MacroSplitBar({ values }: { values: TargetsForm }) {
             </div>
             <div className="flex flex-wrap gap-x-4 gap-y-1">
                 {MACRO_CHART.map((m) => (
-                    <span key={m.key} className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                        <span className={cn('h-2 w-2 shrink-0 rounded-full', m.dotClassName)} aria-hidden="true" />
+                    <span
+                        key={m.key}
+                        className="flex items-center gap-1.5 text-xs text-muted-foreground"
+                    >
+                        <span
+                            className={cn('h-2 w-2 shrink-0 rounded-full', m.dotClassName)}
+                            aria-hidden="true"
+                        />
                         <FormattedMessage id={m.labelId} />{' '}
                         <span className="font-medium text-foreground">
                             {/* ICU's percent skeleton takes a fraction, so the
@@ -419,10 +445,15 @@ function ExistingPlanCard({
                             step="any"
                             className="font-display text-2xl tabular-nums sm:max-w-56"
                             aria-invalid={!!errors.dailyCalorieTarget}
-                            aria-describedby={errors.dailyCalorieTarget ? 'dailyCalorieTarget-error' : undefined}
+                            aria-describedby={
+                                errors.dailyCalorieTarget ? 'dailyCalorieTarget-error' : undefined
+                            }
                             {...register(CALORIE_STAT.key)}
                         />
-                        <FieldError id="dailyCalorieTarget-error" message={errors.dailyCalorieTarget?.message} />
+                        <FieldError
+                            id="dailyCalorieTarget-error"
+                            message={errors.dailyCalorieTarget?.message}
+                        />
                     </div>
 
                     <div className="grid grid-cols-1 gap-3 border-t border-border pt-5 min-[420px]:grid-cols-3">
@@ -449,10 +480,15 @@ function ExistingPlanCard({
                                     min={0}
                                     step="any"
                                     aria-invalid={!!errors[stat.key]}
-                                    aria-describedby={errors[stat.key] ? `${stat.key}-error` : undefined}
+                                    aria-describedby={
+                                        errors[stat.key] ? `${stat.key}-error` : undefined
+                                    }
                                     {...register(stat.key)}
                                 />
-                                <FieldError id={`${stat.key}-error`} message={errors[stat.key]?.message} />
+                                <FieldError
+                                    id={`${stat.key}-error`}
+                                    message={errors[stat.key]?.message}
+                                />
                             </div>
                         ))}
                     </div>
@@ -486,8 +522,17 @@ function ExistingPlanCard({
                         className="w-fit gap-2"
                         data-testid="plan-save"
                     >
-                        {isSubmitting && <Loader2 size={16} strokeWidth={2.5} className="animate-spin" aria-hidden="true" />}
-                        <FormattedMessage id={isSubmitting ? 'common.saving' : 'common.saveChanges'} />
+                        {isSubmitting && (
+                            <Loader2
+                                size={16}
+                                strokeWidth={2.5}
+                                className="animate-spin"
+                                aria-hidden="true"
+                            />
+                        )}
+                        <FormattedMessage
+                            id={isSubmitting ? 'common.saving' : 'common.saveChanges'}
+                        />
                     </Button>
                 </form>
             </CardContent>
@@ -600,10 +645,15 @@ function CreatePlanCard({ onCancel }: { onCancel?: () => void }) {
                             step="any"
                             className="font-display text-2xl tabular-nums sm:max-w-56"
                             aria-invalid={!!errors.dailyCalorieTarget}
-                            aria-describedby={errors.dailyCalorieTarget ? 'dailyCalorieTarget-error' : undefined}
+                            aria-describedby={
+                                errors.dailyCalorieTarget ? 'dailyCalorieTarget-error' : undefined
+                            }
                             {...register('dailyCalorieTarget')}
                         />
-                        <FieldError id="dailyCalorieTarget-error" message={errors.dailyCalorieTarget?.message} />
+                        <FieldError
+                            id="dailyCalorieTarget-error"
+                            message={errors.dailyCalorieTarget?.message}
+                        />
                     </div>
 
                     <div className="grid grid-cols-1 gap-3 border-t border-border pt-5 min-[420px]:grid-cols-3">
@@ -618,10 +668,17 @@ function CreatePlanCard({ onCancel }: { onCancel?: () => void }) {
                                 min={0}
                                 step="any"
                                 aria-invalid={!!errors.proteinTargetGrams}
-                                aria-describedby={errors.proteinTargetGrams ? 'proteinTargetGrams-error' : undefined}
+                                aria-describedby={
+                                    errors.proteinTargetGrams
+                                        ? 'proteinTargetGrams-error'
+                                        : undefined
+                                }
                                 {...register('proteinTargetGrams')}
                             />
-                            <FieldError id="proteinTargetGrams-error" message={errors.proteinTargetGrams?.message} />
+                            <FieldError
+                                id="proteinTargetGrams-error"
+                                message={errors.proteinTargetGrams?.message}
+                            />
                         </div>
                         <div className="flex flex-col gap-1.5">
                             <Label htmlFor="carbTargetGrams">
@@ -634,10 +691,15 @@ function CreatePlanCard({ onCancel }: { onCancel?: () => void }) {
                                 min={0}
                                 step="any"
                                 aria-invalid={!!errors.carbTargetGrams}
-                                aria-describedby={errors.carbTargetGrams ? 'carbTargetGrams-error' : undefined}
+                                aria-describedby={
+                                    errors.carbTargetGrams ? 'carbTargetGrams-error' : undefined
+                                }
                                 {...register('carbTargetGrams')}
                             />
-                            <FieldError id="carbTargetGrams-error" message={errors.carbTargetGrams?.message} />
+                            <FieldError
+                                id="carbTargetGrams-error"
+                                message={errors.carbTargetGrams?.message}
+                            />
                         </div>
                         <div className="flex flex-col gap-1.5">
                             <Label htmlFor="fatTargetGrams">
@@ -650,10 +712,15 @@ function CreatePlanCard({ onCancel }: { onCancel?: () => void }) {
                                 min={0}
                                 step="any"
                                 aria-invalid={!!errors.fatTargetGrams}
-                                aria-describedby={errors.fatTargetGrams ? 'fatTargetGrams-error' : undefined}
+                                aria-describedby={
+                                    errors.fatTargetGrams ? 'fatTargetGrams-error' : undefined
+                                }
                                 {...register('fatTargetGrams')}
                             />
-                            <FieldError id="fatTargetGrams-error" message={errors.fatTargetGrams?.message} />
+                            <FieldError
+                                id="fatTargetGrams-error"
+                                message={errors.fatTargetGrams?.message}
+                            />
                         </div>
                     </div>
 
@@ -678,7 +745,12 @@ function CreatePlanCard({ onCancel }: { onCancel?: () => void }) {
                             data-testid="plan-create"
                         >
                             {isSubmitting && (
-                                <Loader2 size={16} strokeWidth={2.5} className="animate-spin" aria-hidden="true" />
+                                <Loader2
+                                    size={16}
+                                    strokeWidth={2.5}
+                                    className="animate-spin"
+                                    aria-hidden="true"
+                                />
                             )}
                             <FormattedMessage
                                 id={

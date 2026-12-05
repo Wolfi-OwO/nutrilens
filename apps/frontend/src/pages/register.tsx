@@ -105,7 +105,6 @@ export default function RegisterPage() {
             </a>
             <div className="flex flex-1 flex-col lg:min-h-0 lg:overflow-y-auto">
                 <div className="flex-1 lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-
                     <main
                         id="auth-main"
                         tabIndex={-1}

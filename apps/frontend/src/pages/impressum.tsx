@@ -30,9 +30,8 @@ export default function ImpressumPage() {
                     {IMPRESSUM.city}
                 </p>
                 <p>
-                    Geschäftstätigkeit: Softwareentwicklung, Webentwicklung und digitale
-                    Lösungen — moderne Web-Anwendungen, REST-APIs, Dashboards und
-                    Cloud-basierte Systeme.
+                    Geschäftstätigkeit: Softwareentwicklung, Webentwicklung und digitale Lösungen —
+                    moderne Web-Anwendungen, REST-APIs, Dashboards und Cloud-basierte Systeme.
                 </p>
                 <p>Für den Inhalt verantwortlich: {IMPRESSUM.name}.</p>
             </LegalSection>
