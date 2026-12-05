@@ -49,7 +49,11 @@ function StatStrip({
                         <div className="flex items-center gap-1.5 text-muted-foreground">
                             {item.primary ? (
                                 <span className="flex h-6 w-6 items-center justify-center rounded-full bg-accent/10">
-                                    <item.icon size={13} strokeWidth={2.25} className="text-accent" />
+                                    <item.icon
+                                        size={13}
+                                        strokeWidth={2.25}
+                                        className="text-accent"
+                                    />
                                 </span>
                             ) : (
                                 <item.icon size={14} strokeWidth={2} />

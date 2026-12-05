@@ -119,11 +119,17 @@ export default function AgbPage() {
                     internationalen Privatrechts und des UN-Kaufrechts. Verbraucherinnen und
                     Verbraucher behalten den Schutz zwingender Bestimmungen ihres gewöhnlichen
                     Aufenthaltsstaats. Zur Datenverarbeitung siehe die{' '}
-                    <Link to="/datenschutz" className="font-medium text-primary-strong hover:underline">
+                    <Link
+                        to="/datenschutz"
+                        className="font-medium text-primary-strong hover:underline"
+                    >
                         Datenschutzerklärung
                     </Link>
                     , zu den Anbieterangaben das{' '}
-                    <Link to="/impressum" className="font-medium text-primary-strong hover:underline">
+                    <Link
+                        to="/impressum"
+                        className="font-medium text-primary-strong hover:underline"
+                    >
                         Impressum
                     </Link>
                     .

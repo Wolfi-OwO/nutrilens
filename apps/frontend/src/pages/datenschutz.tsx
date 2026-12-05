@@ -12,8 +12,8 @@ export default function DatenschutzPage() {
         >
             <LegalSection id="verantwortlicher" heading="1. Verantwortlicher">
                 <p>
-                    Verantwortlicher im Sinne der DSGVO ist {IMPRESSUM.name}, {IMPRESSUM.street}, {IMPRESSUM.city},
-                    erreichbar unter{' '}
+                    Verantwortlicher im Sinne der DSGVO ist {IMPRESSUM.name}, {IMPRESSUM.street},{' '}
+                    {IMPRESSUM.city}, erreichbar unter{' '}
                     <a
                         href={`mailto:${IMPRESSUM.email}`}
                         className="font-medium text-primary-strong hover:underline"
@@ -21,7 +21,10 @@ export default function DatenschutzPage() {
                         {IMPRESSUM.email}
                     </a>{' '}
                     (siehe auch das{' '}
-                    <Link to="/impressum" className="font-medium text-primary-strong hover:underline">
+                    <Link
+                        to="/impressum"
+                        className="font-medium text-primary-strong hover:underline"
+                    >
                         Impressum
                     </Link>
                     ).
@@ -120,12 +123,12 @@ export default function DatenschutzPage() {
                     NutriLens läuft auf einem Server der Contabo GmbH (Deutschland) in einem
                     Rechenzentrum in der EU; Contabo verarbeitet die Daten dabei als
                     Auftragsverarbeiter für uns. Die täglichen Datenbanksicherungen liegen
-                    zusätzlich bei Microsoft Azure (Region West Europe); auch Microsoft ist
-                    insoweit Auftragsverarbeiter. Der interne KI-Server für die Foto-Erkennung ist
-                    Teil unserer eigenen Infrastruktur und nicht öffentlich erreichbar; er erhält
-                    Fotos ausschließlich zur Erkennung und speichert sie nicht dauerhaft. Hosting
-                    und Sicherungen liegen ausschließlich in der EU; eine Übermittlung in ein
-                    Drittland zu diesen Zwecken findet nicht statt.
+                    zusätzlich bei Microsoft Azure (Region West Europe); auch Microsoft ist insoweit
+                    Auftragsverarbeiter. Der interne KI-Server für die Foto-Erkennung ist Teil
+                    unserer eigenen Infrastruktur und nicht öffentlich erreichbar; er erhält Fotos
+                    ausschließlich zur Erkennung und speichert sie nicht dauerhaft. Hosting und
+                    Sicherungen liegen ausschließlich in der EU; eine Übermittlung in ein Drittland
+                    zu diesen Zwecken findet nicht statt.
                 </p>
                 <p>
                     Melden Sie sich über GitHub, Google oder Microsoft an, erhält der jeweils
@@ -138,8 +141,8 @@ export default function DatenschutzPage() {
                 <p>
                     Suchen Sie ein Produkt per Barcode, das nicht in unserem Lebensmittelkatalog
                     steht, fragt unser Server ausschließlich die Barcode-Nummer bei Open Food Facts
-                    ab (gemeinnütziger Verein mit Sitz in Frankreich). Ihr Browser kontaktiert
-                    Open Food Facts nicht, es werden weder Ihre Kontodaten noch Ihre IP-Adresse
+                    ab (gemeinnütziger Verein mit Sitz in Frankreich). Ihr Browser kontaktiert Open
+                    Food Facts nicht, es werden weder Ihre Kontodaten noch Ihre IP-Adresse
                     übermittelt, und das Ergebnis wird nicht gespeichert. An weitere Dritte werden
                     keine Daten übermittelt.
                 </p>
@@ -193,8 +196,8 @@ export default function DatenschutzPage() {
                     Daten-Export-Download und eine Konto-Löschung, die Ihre Daten löscht bzw.
                     unwiderruflich entfernt — administrative Protokolleinträge, die Ihr Konto
                     betreffen, werden dabei anonymisiert statt gelöscht, damit das Audit-Log
-                    weiterhin nachvollziehbar bleibt. Für alle anderen Rechte genügt eine
-                    formlose Nachricht an{' '}
+                    weiterhin nachvollziehbar bleibt. Für alle anderen Rechte genügt eine formlose
+                    Nachricht an{' '}
                     <a
                         href={`mailto:${IMPRESSUM.email}`}
                         className="font-medium text-primary-strong hover:underline"
