@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
-import { AlertTriangle, Beef, Droplet, Flame, Loader2, Target, Wheat } from 'lucide-react';
+import { AlertTriangle, Beef, Droplet, Flame, Loader2, Wheat } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { FormattedDate, FormattedMessage, useIntl } from 'react-intl';
 import type { IntlShape } from 'react-intl';
@@ -293,17 +293,7 @@ export default function PlanPage() {
                 </Card>
             )}
 
-            {!dietPlan.isLoading && !dietPlan.isError && !dietPlan.data && (
-                <div className="flex flex-col gap-6">
-                    <EmptyState
-                        icon={Target}
-                        title={intl.formatMessage({ id: 'plan.emptyTitle' })}
-                        description={intl.formatMessage({ id: 'plan.emptyBody' })}
-                        headingLevel={2}
-                    />
-                    <CreatePlanCard />
-                </div>
-            )}
+            {!dietPlan.isLoading && !dietPlan.isError && !dietPlan.data && <CreatePlanCard />}
 
             {!dietPlan.isLoading && !dietPlan.isError && dietPlan.data && (
                 <ExistingPlanCard plan={dietPlan.data} />
