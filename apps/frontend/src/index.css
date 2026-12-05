@@ -30,6 +30,12 @@
    each run. A stale ratio next to a changed hex is a defect, so never edit a
    colour here without re-running it. */
 
+/* One step below the browser default: the whole UI (spacing, controls, type) read too large next to the sibling apps,
+   whose body copy is 13px. The --font-* tokens below are written for this 14px root. */
+html {
+    font-size: 87.5%;
+}
+
 :root {
     color-scheme: light;
 
@@ -186,17 +192,17 @@
        order of magnitude from a heading, not the next step up from it.
        Each token keeps the clamp() fluid form: min at mobile, max at
        desktop, interpolated on viewport width. */
-    --font-2xs: clamp(0.625rem, 0.5625rem + 0.1563vw, 0.6875rem); /* 10 -> 11px */
-    --font-xs: clamp(0.6875rem, 0.625rem + 0.1563vw, 0.75rem); /* 11 -> 12px */
-    --font-sm: clamp(0.75rem, 0.6875rem + 0.1563vw, 0.8125rem); /* 12 -> 13px */
-    --font-md: clamp(0.875rem, 0.8125rem + 0.1563vw, 0.9375rem); /* 14 -> 15px */
-    --font-lg: clamp(1rem, 0.9375rem + 0.1563vw, 1.0625rem); /* 16 -> 17px */
-    --font-xl: clamp(1.25rem, 1.125rem + 0.3125vw, 1.375rem); /* 20 -> 22px */
-    --font-2xl: clamp(1.625rem, 1.4375rem + 0.4688vw, 1.875rem); /* 26 -> 30px */
-    --font-3xl: clamp(2.25rem, 1.875rem + 0.9375vw, 2.75rem); /* 36 -> 44px */
-    --font-4xl: clamp(2.75rem, 2.25rem + 1.25vw, 3.5rem); /* 44 -> 56px */
-    --font-5xl: clamp(3.25rem, 2.5rem + 1.875vw, 4.5rem); /* 52 -> 72px */
-    --font-6xl: clamp(4rem, 2.875rem + 2.8125vw, 5.75rem); /* 64 -> 92px */
+    --font-2xs: clamp(0.7143rem, 0.7005rem + 0.0481vw, 0.75rem); /* 10 -> 10.5px at a 14px root */
+    --font-xs: clamp(0.7857rem, 0.772rem + 0.0481vw, 0.8214rem); /* 11 -> 11.5px at a 14px root */
+    --font-sm: clamp(0.8571rem, 0.8434rem + 0.0481vw, 0.8929rem); /* 12 -> 12.5px at a 14px root */
+    --font-md: clamp(0.9286rem, 0.9148rem + 0.0481vw, 0.9643rem); /* 13 -> 13.5px at a 14px root */
+    --font-lg: clamp(1.0714rem, 1.044rem + 0.0962vw, 1.1429rem); /* 15 -> 16px at a 14px root */
+    --font-xl: clamp(1.2857rem, 1.2308rem + 0.1923vw, 1.4286rem); /* 18 -> 20px at a 14px root */
+    --font-2xl: clamp(1.5714rem, 1.4615rem + 0.3846vw, 1.8571rem); /* 22 -> 26px at a 14px root */
+    --font-3xl: clamp(2rem, 1.8352rem + 0.5769vw, 2.4286rem); /* 28 -> 34px at a 14px root */
+    --font-4xl: clamp(2.4286rem, 2.2088rem + 0.7692vw, 3rem); /* 34 -> 42px at a 14px root */
+    --font-5xl: clamp(2.8571rem, 2.5275rem + 1.1538vw, 3.7143rem); /* 40 -> 52px at a 14px root */
+    --font-6xl: clamp(3.4286rem, 2.989rem + 1.5385vw, 4.5714rem); /* 48 -> 64px at a 14px root */
 
     /* Outfit carries display type and every numeral (a geometric sans is
        what makes a 92px tabular figure read as an instrument reading);

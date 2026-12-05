@@ -68,7 +68,7 @@ export function LegalPage({ title, lede, updated, contentLang, children }: Legal
 
             <main id="legal-content" className="flex-1">
                 <div className="mx-auto w-full max-w-3xl px-6 py-12 sm:px-8 lg:py-16" lang={contentLang}>
-                    <h1 className="font-display text-3xl font-bold tracking-tight break-words hyphens-auto text-foreground sm:text-4xl">
+                    <h1 className="font-display text-3xl font-bold tracking-tight break-words hyphens-auto text-foreground sm:text-3xl">
                         {title}
                     </h1>
                     {/* The revision date and the note below are chrome, not

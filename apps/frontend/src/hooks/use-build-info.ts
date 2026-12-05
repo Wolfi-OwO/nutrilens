@@ -7,7 +7,7 @@ import type { BuildInfo } from '@/types/api'
 // so the footer doesn't silently lose its version chip.
 const FALLBACK_BUILD_INFO: BuildInfo = {
   version: 'dev',
-  revision: '',
+  revision: import.meta.env.VITE_APP_REVISION ?? '',
   buildDate: '',
   repositoryUrl: 'https://github.com/Wolfi-OwO/nutrilens',
 }
