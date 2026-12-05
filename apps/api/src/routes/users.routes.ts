@@ -15,7 +15,7 @@ import {
     uploadAvatarHandler,
 } from '../handlers/users.handlers.ts';
 import { asyncHandler } from '../lib/errors.ts';
-import { requireAuth, requireRole } from '../middlewares/auth.ts';
+import { refuseInTestMode, requireAuth, requireRole } from '../middlewares/auth.ts';
 import { validateBody, validateIdParam, validateQuery } from '../middlewares/validate.ts';
 import { UserRepository } from '../repository/user.repository.ts';
 import {
@@ -40,7 +40,7 @@ const avatarUpload = multer({ storage: multer.memoryStorage(), limits: { fileSiz
 /** The `/users` endpoints. */
 export const usersRouter = Router();
 
-usersRouter.post('/users', validateBody(registerBodySchema), asyncHandler(registerHandler(userService)));
+usersRouter.post('/users', refuseInTestMode, validateBody(registerBodySchema), asyncHandler(registerHandler(userService)));
 usersRouter.get('/users/me', requireAuth, asyncHandler(getCurrentUserHandler(userService)));
 // Must be registered BEFORE `PATCH /users/:id`, below — Express matches
 // routes in registration order, and `/users/:id` (admin-only) would

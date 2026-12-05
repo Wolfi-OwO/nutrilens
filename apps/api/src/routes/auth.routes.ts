@@ -17,7 +17,7 @@ import {
     twoFactorStatusHandler,
 } from '../handlers/two-factor.handlers.ts';
 import { asyncHandler } from '../lib/errors.ts';
-import { requireAuth } from '../middlewares/auth.ts';
+import { refuseInTestMode, requireAuth } from '../middlewares/auth.ts';
 import { loginRateLimiter } from '../middlewares/rate-limit.ts';
 import { validateBody } from '../middlewares/validate.ts';
 import { PasskeyRepository } from '../repository/passkey.repository.ts';
@@ -45,6 +45,7 @@ export const authRouter = Router();
 
 authRouter.post(
     '/auth/login',
+    refuseInTestMode,
     loginRateLimiter,
     validateBody(loginBodySchema),
     asyncHandler(loginHandler(userService, totpService)),
@@ -58,6 +59,7 @@ authRouter.post(
 );
 authRouter.post(
     '/auth/passkey/login',
+    refuseInTestMode,
     loginRateLimiter,
     validateBody(passkeyLoginBodySchema),
     asyncHandler(passkeyLoginHandler(passkeyService)),

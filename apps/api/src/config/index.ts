@@ -8,6 +8,11 @@ export const config = {
     port: Number(process.env.PORT) || 8080,
     /** Runtime environment. */
     nodeEnv: process.env.NODE_ENV ?? 'development',
+    /**
+     * Test mode: nobody signs in, every request is the one fixed test user. For trying the app on a laptop or in a
+     * preview without accounts; validateConfig refuses it in production, so it can never open a real deployment.
+     */
+    testMode: process.env.TEST_MODE === 'true',
     /** pino's level names: trace/debug/info/warn/error/fatal/silent. Issue #61. */
     logLevel: process.env.LOG_LEVEL ?? 'info',
     /** Issue #64: gates GET /metrics. Optional, mirroring internalServiceToken below. */
@@ -123,6 +128,9 @@ const MIN_JWT_SECRET_LENGTH = 32;
 
 /** Fail fast on missing required configuration, before server.ts does anything else. */
 export function validateConfig(): void {
+    if (config.testMode && config.nodeEnv === 'production') {
+        throw new Error('TEST_MODE=true is not allowed in production: it switches sign-in off.');
+    }
     if (!config.databaseUrl) {
         throw new Error('DATABASE_URL is not set.');
     }

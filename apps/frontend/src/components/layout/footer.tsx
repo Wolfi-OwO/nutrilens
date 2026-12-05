@@ -105,6 +105,14 @@ export function Footer({ className }: FooterProps) {
                     title={tooltip || undefined}
                     className="order-last hidden justify-self-end py-3 sm:block lg:order-none lg:justify-self-center lg:py-0"
                 >
+                    {buildInfo?.testMode && (
+                        <span
+                            title="Sign-in is off: everyone is the test user."
+                            className="mr-2 inline-flex items-center rounded-lg border border-primary px-2.5 py-1 font-mono text-[12px] font-semibold tracking-wide text-primary uppercase"
+                        >
+                            Test mode
+                        </span>
+                    )}
                     {buildInfo &&
                         (buildInfo.repositoryUrl ? (
                             <a
