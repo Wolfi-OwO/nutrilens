@@ -105,11 +105,6 @@ export default function RegisterPage() {
             </a>
             <div className="flex flex-1 flex-col lg:min-h-0 lg:overflow-y-auto">
                 <div className="flex-1 lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-                    <AuthPanel
-                        eyebrow={intl.formatMessage({ id: 'auth.panel.eyebrow' })}
-                        headline={intl.formatMessage({ id: 'register.headline' })}
-                        tagline={intl.formatMessage({ id: 'register.tagline' })}
-                    />
 
                     <main
                         id="auth-main"
@@ -369,6 +364,11 @@ export default function RegisterPage() {
                             </p>
                         </div>
                     </main>
+                    <AuthPanel
+                        eyebrow={intl.formatMessage({ id: 'auth.panel.eyebrow' })}
+                        headline={intl.formatMessage({ id: 'register.headline' })}
+                        tagline={intl.formatMessage({ id: 'register.tagline' })}
+                    />
                 </div>
 
                 <Footer className="lg:hidden" />
