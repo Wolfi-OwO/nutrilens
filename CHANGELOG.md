@@ -8,6 +8,8 @@ first release is cut.
 
 ## [Unreleased]
 
+- split the log-meal, dashboard, profile and progress pages into feature folders ([#304](https://github.com/Wolfi-OwO/nutrilens/pull/304))
+
 - test mode ([#303](https://github.com/Wolfi-OwO/nutrilens/pull/303))
 
 - made the whole interface one step smaller, trimmed the footer and showed the commit in the footer pill of dev builds ([#302](https://github.com/Wolfi-OwO/nutrilens/pull/302))
