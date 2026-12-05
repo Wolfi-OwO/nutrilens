@@ -22,7 +22,9 @@ export type SceneBuilder = (ctx: {
 const PIXEL_BUDGET = 3840 * 2160;
 
 function pixelRatioFor(width: number, height: number): number {
-    const wanted = Math.min(window.devicePixelRatio || 1, 3);
+    // At least 2: on a 1x screen the canvas is rendered at double size and the browser downsamples it,
+    // which smooths edges better than the 4x MSAA alone.
+    const wanted = Math.min(Math.max(window.devicePixelRatio || 1, 2), 3);
     const affordable = Math.sqrt(PIXEL_BUDGET / Math.max(1, width * height));
     return Math.max(1, Math.min(wanted, affordable));
 }
