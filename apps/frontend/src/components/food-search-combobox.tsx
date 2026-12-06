@@ -79,7 +79,8 @@ export function FoodSearchCombobox({
         refetch,
     } = useFoodCatalog(debouncedQuery, RESULT_LIMIT, searchEnabled);
 
-    const showHint = hasFocus && !dismissed && trimmed.length > 0 && trimmed.length < MIN_QUERY_LENGTH;
+    const showHint =
+        hasFocus && !dismissed && trimmed.length > 0 && trimmed.length < MIN_QUERY_LENGTH;
     const open = showHint || searchEnabled;
     const options = searchEnabled && results ? results : [];
 
@@ -135,7 +136,9 @@ export function FoodSearchCombobox({
     };
 
     const activeOptionId =
-        activeIndex >= 0 && options[activeIndex] ? `${listboxId}-option-${options[activeIndex].fdcId}` : undefined;
+        activeIndex >= 0 && options[activeIndex]
+            ? `${listboxId}-option-${options[activeIndex].fdcId}`
+            : undefined;
 
     const liveMessage = !searchEnabled
         ? ''
@@ -212,8 +215,15 @@ export function FoodSearchCombobox({
 
                     {searchEnabled && !isFetching && isError && (
                         <div className="flex flex-col gap-2 px-3.5 py-2.5 text-sm">
-                            <p role="alert" className="flex items-center gap-2 text-muted-foreground">
-                                <AlertCircle size={14} strokeWidth={2} className="shrink-0 text-destructive" />
+                            <p
+                                role="alert"
+                                className="flex items-center gap-2 text-muted-foreground"
+                            >
+                                <AlertCircle
+                                    size={14}
+                                    strokeWidth={2}
+                                    className="shrink-0 text-destructive"
+                                />
                                 <FormattedMessage id="foodSearch.failedBody" />
                             </p>
                             <button
@@ -248,7 +258,9 @@ export function FoodSearchCombobox({
                                         aria-selected={index === activeIndex}
                                         className={cn(
                                             'flex min-h-11 w-full flex-col justify-center gap-0.5 px-3.5 py-2 text-left text-sm transition-colors',
-                                            index === activeIndex ? 'bg-secondary' : 'hover:bg-muted',
+                                            index === activeIndex
+                                                ? 'bg-secondary'
+                                                : 'hover:bg-muted',
                                         )}
                                         // mousedown fires before the input's blur, so selection
                                         // survives the timeout above instead of racing it.
@@ -256,7 +268,9 @@ export function FoodSearchCombobox({
                                         onClick={() => selectOption(item)}
                                         onMouseEnter={() => setActiveIndex(index)}
                                     >
-                                        <span className="font-medium text-foreground">{item.description}</span>
+                                        <span className="font-medium text-foreground">
+                                            {item.description}
+                                        </span>
                                         <span className="text-xs text-muted-foreground">
                                             <FormattedMessage
                                                 id="foodSearch.per100g"
@@ -280,7 +294,9 @@ export function FoodSearchCombobox({
 function formatMacroPreview(item: FoodSearchResult, intl: IntlShape): string {
     const parts: string[] = [];
     if (item.caloriesKcal !== null)
-        parts.push(intl.formatMessage({ id: 'foodSearch.macroKcal' }, { value: item.caloriesKcal }));
+        parts.push(
+            intl.formatMessage({ id: 'foodSearch.macroKcal' }, { value: item.caloriesKcal }),
+        );
     if (item.proteinGrams !== null)
         parts.push(
             intl.formatMessage({ id: 'foodSearch.macroProtein' }, { value: item.proteinGrams }),

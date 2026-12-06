@@ -272,7 +272,10 @@ export function AppLayout() {
                                                     isActive && 'bg-primary/15',
                                                 )}
                                             >
-                                                <item.icon size={20} strokeWidth={isActive ? 2.25 : 1.9} />
+                                                <item.icon
+                                                    size={20}
+                                                    strokeWidth={isActive ? 2.25 : 1.9}
+                                                />
                                             </span>
                                             <FormattedMessage id={item.labelId} />
                                         </>
@@ -298,7 +301,8 @@ export function AppLayout() {
                                     <span
                                         className={cn(
                                             'flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg shadow-primary/30 fab-glow transition-transform group-active:scale-95',
-                                            isActive && 'ring-2 ring-accent ring-offset-2 ring-offset-background',
+                                            isActive &&
+                                                'ring-2 ring-accent ring-offset-2 ring-offset-background',
                                         )}
                                     >
                                         <Camera size={24} strokeWidth={2.25} />

@@ -185,7 +185,10 @@ export function AdminLayout() {
                                                 isActive && 'bg-primary/15',
                                             )}
                                         >
-                                            <item.icon size={20} strokeWidth={isActive ? 2.25 : 1.9} />
+                                            <item.icon
+                                                size={20}
+                                                strokeWidth={isActive ? 2.25 : 1.9}
+                                            />
                                         </span>
                                         <FormattedMessage id={item.labelId} />
                                     </>

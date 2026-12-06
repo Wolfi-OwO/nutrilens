@@ -14,23 +14,24 @@ export function ThemeToggle({ className }: { className?: string }) {
     // it showed the wrong icon and a click landed on 'dark' with no visible
     // change (already dark via the OS). Resolve system through matchMedia,
     // same source lib/theme.ts uses to decide the document class.
-    const isDark = theme === 'dark'
-        || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    const isDark =
+        theme === 'dark' ||
+        (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
 
-    const systemIndicator = theme === 'system'
-        ? (
+    const systemIndicator =
+        theme === 'system' ? (
             <span className="absolute -top-0.5 -right-0.5 flex size-3 items-center justify-center rounded-full bg-background ring-1 ring-border">
                 <Monitor size={8} strokeWidth={2.5} className="text-muted-foreground" />
             </span>
-        )
-        : null;
+        ) : null;
 
     const label = intl.formatMessage({
-        id: theme === 'system'
-            ? 'theme.followingSystem'
-            : isDark
-                ? 'theme.switchToLight'
-                : 'theme.switchToDark',
+        id:
+            theme === 'system'
+                ? 'theme.followingSystem'
+                : isDark
+                  ? 'theme.switchToLight'
+                  : 'theme.switchToDark',
     });
 
     return (

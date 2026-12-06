@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { LensScene } from '@/components/lens-scene';
 
 // Re-decided against Werkbank, not carried over by inertia: the asymmetric
 // 2fr/3fr SPLIT itself survives — "unequal bento spans" is Werkbank's own
@@ -26,38 +27,27 @@ export function AuthPanel({
     tagline: string;
 }) {
     return (
-        <aside className="relative hidden flex-col lg:order-first justify-between overflow-hidden border-r border-border bg-secondary px-10 py-12 lg:flex">
-            <Link to="/" className="relative flex items-center gap-2.5 text-foreground">
-                <span className="flex h-9 w-9 items-center justify-center rounded-md border border-border-key bg-accent text-sm font-semibold text-accent-foreground">
+        <aside className="relative hidden flex-col justify-between overflow-hidden bg-[radial-gradient(120%_90%_at_50%_38%,#1d2f9e_0%,#0b1038_55%,#05071a_100%)] px-10 py-12 text-white lg:order-first lg:flex">
+            {/* The lens fills the panel; the copy sits over a gradient that keeps it readable. */}
+            <LensScene fallback={<ReticleMark />} className="absolute inset-0" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#05071a]/80 via-transparent to-[#05071a]/90" />
+
+            <Link to="/" className="relative flex items-center gap-2.5 text-white">
+                <span className="flex h-9 w-9 items-center justify-center rounded-md bg-accent text-sm font-semibold text-accent-foreground">
                     N
                 </span>
-                <span className="font-display text-xl font-semibold tracking-tight">
-                    nutrilens
-                </span>
+                <span className="font-display text-xl font-semibold tracking-tight">nutrilens</span>
             </Link>
 
-            <div className="relative flex flex-col items-start gap-8">
-                <ReticleMark />
-                <div className="max-w-sm">
-                    <p className="text-xs font-semibold tracking-wide text-foreground uppercase">
-                        {eyebrow}
-                    </p>
-                    {/* leading-[1.05], not leading-tight: text-4xl resolves to 54px at
-                        1440px and Tailwind's leading-tight is 1.25, which put 67.5px
-                        between the baselines of a two-line display headline — measured
-                        on the rendered page, and it read as two unrelated lines rather
-                        than one headline. Display type wants its leading near 1. */}
-                    <h2 className="mt-3 font-display text-4xl leading-[1.05] font-bold text-foreground">
-                        {headline}
-                    </h2>
-                </div>
+            <div className="relative max-w-sm">
+                <p className="text-xs font-semibold tracking-wide text-white/80 uppercase">
+                    {eyebrow}
+                </p>
+                <h2 className="mt-3 font-display text-4xl leading-[1.05] font-bold text-white">
+                    {headline}
+                </h2>
+                <p className="mt-4 max-w-xs text-base text-white/80">{tagline}</p>
             </div>
-
-            {/* text-base: genuine prose (a full sentence), same call as the
-            page-level subtitles in login.tsx/register.tsx. */}
-            <p className="relative max-w-xs border-t border-border pt-4 text-base text-muted-foreground">
-                {tagline}
-            </p>
         </aside>
     );
 }
