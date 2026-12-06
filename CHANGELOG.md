@@ -8,6 +8,8 @@ first release is cut.
 
 ## [Unreleased]
 
+- added a 3D glass sphere with macro rings to the empty dashboard and the sign-in panel ([#307](https://github.com/Wolfi-OwO/nutrilens/pull/307))
+
 - removed repeated empty-state and email text and named the About cards plainly ([#306](https://github.com/Wolfi-OwO/nutrilens/pull/306))
 
 - split the log-meal page into capture stage, prediction card, fallback notice and items card ([#305](https://github.com/Wolfi-OwO/nutrilens/pull/305))
