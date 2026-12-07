@@ -30,6 +30,10 @@ function pixelRatioFor(width: number, height: number): number {
 }
 
 function hasWebGl(): boolean {
+    // Automated browsers (the Playwright e2e run in CI) render WebGL in software. Building the context and the
+    // environment map there blocks the main thread for seconds on every page load, so buttons never become stable
+    // and each test runs into its 60s timeout. The scene is decoration; the fallback is what the tests should see.
+    if (navigator.webdriver) return false;
     try {
         const canvas = document.createElement('canvas');
         return Boolean(canvas.getContext('webgl2') ?? canvas.getContext('webgl'));
