@@ -250,7 +250,10 @@ export function ShopPicker({ value, onChange, recentChains, fromMemory }: ShopPi
             // border-border-key once a shop is recorded: the same key-tile edge
             // MealTotals uses, marking this as a fact now attached to the log
             // rather than a still-empty optional block.
-            className={cn('rounded-xl border bg-card', value ? 'border-border-key' : 'border-border')}
+            className={cn(
+                'rounded-xl border bg-card',
+                value ? 'border-border-key' : 'border-border',
+            )}
         >
             <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3">
                 <div className="min-w-0">
@@ -308,7 +311,9 @@ export function ShopPicker({ value, onChange, recentChains, fromMemory }: ShopPi
                         className="gap-2 text-muted-foreground"
                     >
                         <StoreIcon size={16} strokeWidth={2} aria-hidden="true" />
-                        <FormattedMessage id={open ? 'shop.close' : value ? 'shop.change' : 'shop.add'} />
+                        <FormattedMessage
+                            id={open ? 'shop.close' : value ? 'shop.change' : 'shop.add'}
+                        />
                     </Button>
                     {value && (
                         <button
@@ -832,10 +837,7 @@ function NearbyList({
     if (!coords) {
         return (
             <p className="py-2 text-sm text-muted-foreground">
-                <FormattedMessage
-                    id="shop.locationOnce"
-                    values={{ km: NEARBY_RADIUS_M / 1000 }}
-                />
+                <FormattedMessage id="shop.locationOnce" values={{ km: NEARBY_RADIUS_M / 1000 }} />
             </p>
         );
     }

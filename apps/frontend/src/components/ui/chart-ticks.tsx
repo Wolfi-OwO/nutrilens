@@ -16,19 +16,19 @@
 // does NOT type them on the element you hand to `tick=`, hence the optional
 // props. `dy` matches recharts' own default tick offset for a bottom axis.
 export function EdgeTick(props: {
-    x?: number
-    y?: number
-    index?: number
-    visibleTicksCount?: number
-    payload?: { value?: string | number }
+    x?: number;
+    y?: number;
+    index?: number;
+    visibleTicksCount?: number;
+    payload?: { value?: string | number };
 }) {
-    const { x = 0, y = 0, index = 0, visibleTicksCount = 0, payload } = props
-    const isFirst = index === 0
-    const isLast = visibleTicksCount > 0 && index === visibleTicksCount - 1
-    const anchor = isFirst ? 'start' : isLast ? 'end' : 'middle'
+    const { x = 0, y = 0, index = 0, visibleTicksCount = 0, payload } = props;
+    const isFirst = index === 0;
+    const isLast = visibleTicksCount > 0 && index === visibleTicksCount - 1;
+    const anchor = isFirst ? 'start' : isLast ? 'end' : 'middle';
     // Nudge the clamped labels off the very edge so they do not sit on the
     // tile's own border line.
-    const dx = isFirst ? 2 : isLast ? -2 : 0
+    const dx = isFirst ? 2 : isLast ? -2 : 0;
 
     return (
         <text
@@ -42,5 +42,5 @@ export function EdgeTick(props: {
         >
             {payload?.value}
         </text>
-    )
+    );
 }

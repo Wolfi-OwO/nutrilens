@@ -56,7 +56,10 @@ export function BarcodeScanner({ onCode, onClose }: BarcodeScannerProps) {
                 const { Html5Qrcode, Html5QrcodeSupportedFormats } = await import('html5-qrcode');
                 if (cancelled) return;
                 const scanner = new Html5Qrcode(viewfinderId, {
-                    formatsToSupport: [Html5QrcodeSupportedFormats.EAN_13, Html5QrcodeSupportedFormats.UPC_A],
+                    formatsToSupport: [
+                        Html5QrcodeSupportedFormats.EAN_13,
+                        Html5QrcodeSupportedFormats.UPC_A,
+                    ],
                     verbose: false,
                 });
                 stopRef.current = async () => {
@@ -105,7 +108,10 @@ export function BarcodeScanner({ onCode, onClose }: BarcodeScannerProps) {
                 className="w-full max-w-md rounded-lg border border-border bg-background p-5 shadow-lg"
             >
                 <div className="flex items-start justify-between gap-3">
-                    <h2 id="barcode-title" className="font-display text-lg font-semibold text-foreground">
+                    <h2
+                        id="barcode-title"
+                        className="font-display text-lg font-semibold text-foreground"
+                    >
                         <FormattedMessage id="barcode.title" />
                     </h2>
                     <button
@@ -151,7 +157,11 @@ export function BarcodeScanner({ onCode, onClose }: BarcodeScannerProps) {
                             value={manual}
                             onChange={(e) => setManual(e.target.value)}
                         />
-                        <Button type="submit" size="sm" disabled={busy || manual.trim().length === 0}>
+                        <Button
+                            type="submit"
+                            size="sm"
+                            disabled={busy || manual.trim().length === 0}
+                        >
                             <FormattedMessage id="barcode.lookup" />
                         </Button>
                     </div>
