@@ -46,7 +46,7 @@ export function KeyTile({
         <Card className="flex flex-col overflow-hidden border-border-key lg:col-span-7">
             <div className="flex items-baseline justify-between gap-4 bg-primary px-5 py-4 text-primary-foreground">
                 <div>
-                    <p className="text-2xs font-semibold tracking-wide uppercase opacity-80">
+                    <p className="text-2xs font-semibold opacity-80">
                         <FormattedMessage id="dashboard.todaysIntake" />
                     </p>
                     <p className="mt-0.5 text-sm opacity-90">
@@ -79,7 +79,7 @@ export function KeyTile({
                             value={Math.round(isOver ? consumed - target : remaining)}
                         />
                     </span>
-                    <span className="pb-2 text-sm font-semibold tracking-wide text-muted-foreground uppercase">
+                    <span className="pb-2 text-sm font-semibold text-muted-foreground">
                         <FormattedMessage id={isOver ? 'calorieRing.over' : 'calorieRing.left'} />
                     </span>
                 </div>
@@ -267,7 +267,7 @@ export function WeekSparkline({
 
     return (
         <div className="mt-auto flex flex-col gap-3 border-t border-border pt-4">
-            <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+            <p className="text-xs font-semibold text-muted-foreground">
                 <FormattedMessage id="dashboard.thisWeek" />
             </p>
             {!hasAnyLogsEver ? (
@@ -467,7 +467,7 @@ export function MacroTile({
                     />
                 </div>
                 <div className="mt-auto flex items-baseline justify-between border-t border-border pt-4">
-                    <p className="text-2xs font-medium tracking-wide text-muted-foreground uppercase">
+                    <p className="text-2xs font-medium text-muted-foreground">
                         <FormattedMessage id="macro.totalLabel" />
                     </p>
                     <p className="font-mono text-sm font-semibold tabular-nums text-foreground">
@@ -511,7 +511,7 @@ export function StatTile({
                 >
                     <Icon size={14} strokeWidth={2} />
                 </span>
-                <span className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+                <span className="text-xs font-semibold text-muted-foreground">
                     <FormattedMessage id={titleId} />
                 </span>
             </div>

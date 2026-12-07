@@ -128,7 +128,7 @@ export function OnboardingTutorial({ open, onOpenChange, userId }: OnboardingTut
                 onClick={(e) => e.stopPropagation()}
             >
                 <div className="flex items-start justify-between border-b border-border px-6 py-4">
-                    <span className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+                    <span className="text-xs font-semibold text-muted-foreground">
                         <FormattedMessage
                             id="onboarding.step"
                             values={{ step: step + 1, total: STEPS.length }}
@@ -179,16 +179,18 @@ export function OnboardingTutorial({ open, onOpenChange, userId }: OnboardingTut
                                     // which reflows every frame. Only the colour is
                                     // transitioned now; the width change lands instantly.
                                     'h-1.5 rounded-full transition-colors',
-                                    i === step
-                                        ? 'w-6 bg-primary'
-                                        : 'w-1.5 bg-muted-foreground/30',
+                                    i === step ? 'w-6 bg-primary' : 'w-1.5 bg-muted-foreground/30',
                                 )}
                             />
                         ))}
                     </div>
 
                     <div className="flex justify-between gap-3">
-                        <Button variant="ghost" onClick={complete} className="text-muted-foreground">
+                        <Button
+                            variant="ghost"
+                            onClick={complete}
+                            className="text-muted-foreground"
+                        >
                             <FormattedMessage id="onboarding.skip" />
                         </Button>
                         <div className="flex gap-2">

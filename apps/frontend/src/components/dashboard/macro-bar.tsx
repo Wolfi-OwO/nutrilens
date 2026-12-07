@@ -92,14 +92,7 @@ export function MacroBar({
             )}
             style={{ width: `${String(pct)}%` }}
             aria-hidden="true"
-          >
-            {/* Shine is a child of the fill, not the track, so it is clipped
-                to the filled width instead of washing out the empty track. */}
-            <div
-              className="absolute inset-0 pointer-events-none opacity-60"
-              style={{ background: 'linear-gradient(to right, rgba(255, 255, 255, 0.3), transparent)' }}
-            />
-          </div>
+          />
         </div>
         {/* The actionable number, which the "X g von Y g" line above does not
             give you: how much is LEFT (or how far over). Same "über Ziel"

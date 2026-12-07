@@ -1,4 +1,4 @@
-import { Camera, ClipboardCheck, ShieldCheck, Sparkles, Target } from 'lucide-react';
+import { ShieldCheck, Sparkles } from 'lucide-react';
 import { useEffect } from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
 import { Link } from 'react-router';
@@ -11,9 +11,9 @@ import { Button } from '@/components/ui/button';
 // land on for the product, so it says in plain words what NutriLens does and shows the entry the app produces. The
 // figures in the sample card are an invented example and labelled as one; nothing here claims users or results.
 const STEPS = [
-    { icon: Camera, id: 'photo' },
-    { icon: ClipboardCheck, id: 'review' },
-    { icon: Target, id: 'plan' },
+    { id: 'photo' },
+    { id: 'review' },
+    { id: 'plan' },
 ] as const;
 
 // --primary-strong, not --primary, for small text: the measured contrast is in index.css and about.tsx.
@@ -29,7 +29,7 @@ function ExampleCard() {
     return (
         <div className="rounded-lg border border-border bg-card p-5 shadow-sm">
             <div className="flex items-center justify-between">
-                <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+                <p className="text-xs font-semibold text-muted-foreground">
                     <FormattedMessage id="landing.example.label" />
                 </p>
                 <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
@@ -129,10 +129,7 @@ export default function LandingPage() {
             <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-5 sm:px-8">
                 <section className="grid items-center gap-10 py-10 lg:grid-cols-[3fr_2fr] lg:gap-16 lg:py-16">
                     <div>
-                        <p className="text-xs font-semibold tracking-wide text-foreground uppercase">
-                            <FormattedMessage id="landing.eyebrow" />
-                        </p>
-                        <h1 className="mt-3 max-w-2xl font-display text-4xl leading-[1.05] font-bold text-foreground sm:text-5xl">
+                        <h1 className="max-w-2xl font-display text-4xl leading-[1.05] font-bold text-foreground sm:text-5xl">
                             <FormattedMessage id="landing.h1" />
                         </h1>
                         <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
@@ -164,16 +161,13 @@ export default function LandingPage() {
                     >
                         <FormattedMessage id="landing.steps.heading" />
                     </h2>
-                    <ol className="mt-6 grid gap-5 md:grid-cols-3">
-                        {STEPS.map(({ icon: Icon, id }, i) => (
-                            <li key={id} className="rounded-lg border border-border bg-card p-5">
-                                <div className="flex items-center gap-3">
-                                    <span className="font-display text-sm font-semibold text-muted-foreground tabular-nums">
-                                        {String(i + 1).padStart(2, '0')}
-                                    </span>
-                                    <Icon size={20} strokeWidth={2} className="text-accent" />
-                                </div>
-                                <h3 className="mt-3 font-display text-lg font-semibold tracking-tight text-foreground">
+                    <ol className="mt-8 grid gap-x-10 gap-y-8 md:grid-cols-3">
+                        {STEPS.map(({ id }, i) => (
+                            <li key={id} className="border-t-2 border-foreground pt-4">
+                                <span className="font-display text-4xl font-bold text-accent tabular-nums">
+                                    {i + 1}
+                                </span>
+                                <h3 className="mt-2 font-display text-lg font-semibold tracking-tight text-foreground">
                                     <FormattedMessage id={`landing.step.${id}.title`} />
                                 </h3>
                                 <p className="mt-1.5 text-base leading-relaxed text-muted-foreground">

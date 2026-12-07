@@ -132,7 +132,7 @@ export function AvatarCard({
                         </h2>
                         <p className="mt-0.5 text-sm text-muted-foreground">{user.email}</p>
                         {captionId && (
-                            <p className="mt-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+                            <p className="mt-1 text-xs font-semibold text-muted-foreground">
                                 <FormattedMessage id={captionId} />
                             </p>
                         )}

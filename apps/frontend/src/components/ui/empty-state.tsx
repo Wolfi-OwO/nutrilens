@@ -1,6 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router';
 import { cn } from '@/lib/utils';
+import { LensScene } from '@/components/lens-scene';
 import { Button } from './button';
 
 export interface EmptyStateAction {
@@ -52,13 +53,11 @@ export function EmptyState({
 
     if (variant === 'illustrated') {
         return (
-            <div
-                className={cn('center-empty-state')}
-                data-testid={testId}
-            >
-                <div className="illustration-wrapper">
-                    <LensIllustration />
-                </div>
+            <div className={cn('center-empty-state')} data-testid={testId}>
+                <LensScene
+                    fallback={<LensIllustration />}
+                    className="mx-auto h-64 w-full max-w-xl sm:h-80"
+                />
                 <HeadingTag className="my-4 text-xl font-display font-semibold text-foreground">
                     {title}
                 </HeadingTag>
@@ -73,7 +72,12 @@ export function EmptyState({
                     <Button onClick={handleAction}>
                         {action.href && (
                             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                                <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth={2}
+                                    d="M17 8l4 4m0 0l-4 4m4-4H3"
+                                />
                             </svg>
                         )}
                         {action.label}
@@ -85,13 +89,14 @@ export function EmptyState({
 
     // default variant
     return (
-        <div
-            className={cn('center-empty-state')}
-            data-testid={testId}
-        >
+        <div className={cn('center-empty-state')} data-testid={testId}>
             <div className="icon-wrapper">
                 <div className="icon-circle bg-accent/10">
-                    {React.createElement(icon, { size: 48, strokeWidth: 2, className: 'text-accent' })}
+                    {React.createElement(icon, {
+                        size: 48,
+                        strokeWidth: 2,
+                        className: 'text-accent',
+                    })}
                 </div>
             </div>
             <HeadingTag className="my-4 text-xl font-display font-semibold text-foreground">
@@ -113,12 +118,7 @@ export function EmptyState({
 // replaced-element size, ~300x150, and looked broken here).
 function LensIllustration() {
     return (
-        <svg
-            viewBox="0 0 120 120"
-            width={120}
-            height={120}
-            aria-hidden="true"
-        >
+        <svg viewBox="0 0 120 120" width={120} height={120} aria-hidden="true">
             <circle cx="60" cy="60" r="50" fill="var(--muted)" />
 
             <circle cx="60" cy="60" r="38" fill="none" stroke="var(--accent)" strokeWidth={8} />

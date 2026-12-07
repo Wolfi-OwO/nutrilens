@@ -250,13 +250,16 @@ export function ShopPicker({ value, onChange, recentChains, fromMemory }: ShopPi
             // border-border-key once a shop is recorded: the same key-tile edge
             // MealTotals uses, marking this as a fact now attached to the log
             // rather than a still-empty optional block.
-            className={cn('rounded-xl border bg-card', value ? 'border-border-key' : 'border-border')}
+            className={cn(
+                'rounded-xl border bg-card',
+                value ? 'border-border-key' : 'border-border',
+            )}
         >
             <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3">
                 <div className="min-w-0">
                     <h2
                         id={`${panelId}-heading`}
-                        className="text-xs font-semibold tracking-wide text-muted-foreground uppercase"
+                        className="text-xs font-semibold text-muted-foreground"
                     >
                         <FormattedMessage id="shop.heading" />
                         {/* Spelled out, not implied by a lighter shade: this whole block is
@@ -308,7 +311,9 @@ export function ShopPicker({ value, onChange, recentChains, fromMemory }: ShopPi
                         className="gap-2 text-muted-foreground"
                     >
                         <StoreIcon size={16} strokeWidth={2} aria-hidden="true" />
-                        <FormattedMessage id={open ? 'shop.close' : value ? 'shop.change' : 'shop.add'} />
+                        <FormattedMessage
+                            id={open ? 'shop.close' : value ? 'shop.change' : 'shop.add'}
+                        />
                     </Button>
                     {value && (
                         <button
@@ -399,7 +404,7 @@ export function ShopPicker({ value, onChange, recentChains, fromMemory }: ShopPi
 
                             {mode === 'nearby' && (
                                 <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-3">
-                                    <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+                                    <p className="text-xs font-semibold text-muted-foreground">
                                         <FormattedMessage
                                             id="shop.withinRadius"
                                             values={{ km: NEARBY_RADIUS_M / 1000 }}
@@ -586,7 +591,7 @@ function ChainGroup({
 }) {
     return (
         <div>
-            <p className="mb-1.5 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+            <p className="mb-1.5 text-xs font-semibold text-muted-foreground">
                 {title}
             </p>
             <ul className="max-h-64 overflow-y-auto rounded-lg border border-border">
@@ -832,10 +837,7 @@ function NearbyList({
     if (!coords) {
         return (
             <p className="py-2 text-sm text-muted-foreground">
-                <FormattedMessage
-                    id="shop.locationOnce"
-                    values={{ km: NEARBY_RADIUS_M / 1000 }}
-                />
+                <FormattedMessage id="shop.locationOnce" values={{ km: NEARBY_RADIUS_M / 1000 }} />
             </p>
         );
     }

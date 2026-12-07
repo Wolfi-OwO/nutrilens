@@ -1,5 +1,5 @@
-import { Navigate, Outlet } from 'react-router'
-import { useAuth } from '@/hooks/use-auth'
+import { Navigate, Outlet } from 'react-router';
+import { useAuth } from '@/hooks/use-auth';
 
 // #105 — mounted inside ProtectedRoute, so `user` is already guaranteed
 // non-null here; this only adds the role check. `user` comes from
@@ -7,9 +7,9 @@ import { useAuth } from '@/hooks/use-auth'
 // flag decoded out of the JWT — so this is checking the server's own
 // answer to "who is this," not trusting anything the client could forge.
 export function AdminRoute() {
-  const { user } = useAuth()
+    const { user } = useAuth();
 
-  if (user?.role !== 'admin') return <Navigate to="/" replace />
+    if (user?.role !== 'admin') return <Navigate to="/" replace />;
 
-  return <Outlet />
+    return <Outlet />;
 }

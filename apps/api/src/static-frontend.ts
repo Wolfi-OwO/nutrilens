@@ -17,6 +17,34 @@ const REVALIDATE = 'no-cache';
 const ASSETS_DIR = join(FRONTEND_DIST, 'assets') + sep;
 
 /**
+ * Every path apps/frontend/src/App.tsx answers. index.html is the reply for any URL, but only these are a 200: a
+ * made-up address gets the same shell with a 404 status, so crawlers drop it and the client renders its not-found
+ * page. A route added to App.tsx has to be added here too (tests/lib/known-routes.test.ts checks the two agree).
+ */
+export const KNOWN_ROUTES: ReadonlySet<string> = new Set([
+    '/',
+    '/login',
+    '/register',
+    '/oauth/callback',
+    '/about',
+    '/impressum',
+    '/datenschutz',
+    '/agb',
+    '/datenquellen',
+    '/log-meal',
+    '/plan',
+    '/progress',
+    '/profile',
+    '/admin',
+    '/admin/users',
+    '/admin/audit',
+]);
+
+export function isKnownRoute(pathname: string): boolean {
+    return KNOWN_ROUTES.has(pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname);
+}
+
+/**
  * Serves apps/frontend's built assets and falls back to index.html for
  * client-side routes, mirroring portfolio-webpage's Express + client/dist
  * pattern. A no-op if the built assets aren't present (local `npm run dev`
@@ -42,11 +70,24 @@ export function mountFrontend(app: Express): void {
         }),
     );
 
+    // RFC 9116. express.static skips dot-directories, so this one file is served by hand.
+    app.get('/.well-known/security.txt', (_req, res, next) => {
+        res.type('text/plain').sendFile(
+            join(FRONTEND_DIST, '.well-known', 'security.txt'),
+            { dotfiles: 'allow' },
+            (error) => {
+                if (error) next();
+            },
+        );
+    });
+
     app.get(/.*/, (req, res, next) => {
         if (isApiPath(req.path)) {
             next();
             return;
         }
-        res.set('Cache-Control', REVALIDATE).sendFile(join(FRONTEND_DIST, 'index.html'));
+        res.status(isKnownRoute(req.path) ? 200 : 404)
+            .set('Cache-Control', REVALIDATE)
+            .sendFile(join(FRONTEND_DIST, 'index.html'));
     });
 }

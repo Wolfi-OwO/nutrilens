@@ -31,7 +31,7 @@ export function PredictionCard({
             <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2 text-muted-foreground">
                     <Aperture size={16} strokeWidth={2} aria-hidden="true" />
-                    <h2 className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+                    <h2 className="text-xs font-semibold text-muted-foreground">
                         <FormattedMessage id="logMeal.aiIdentified" />
                     </h2>
                 </div>
@@ -110,7 +110,7 @@ export function PredictionCard({
 
             {predictions.length > 1 && (
                 <div className="mt-5">
-                    <p className="mb-2 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+                    <p className="mb-2 text-xs font-semibold text-muted-foreground">
                         <FormattedMessage id="logMeal.notQuiteRight" />
                     </p>
                     <ul className="flex flex-col gap-1.5">

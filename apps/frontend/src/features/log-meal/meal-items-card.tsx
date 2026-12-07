@@ -67,7 +67,7 @@ export function MealItemsCard({
                     >
                         <legend
                             className={cn(
-                                'text-xs font-semibold tracking-wide text-muted-foreground uppercase',
+                                'text-xs font-semibold text-muted-foreground',
                                 // A legend is not a flex item, so the
                                 // fieldset's gap does not apply to it —
                                 // without this it sits flush against the

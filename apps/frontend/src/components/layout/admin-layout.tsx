@@ -73,7 +73,7 @@ export function AdminLayout() {
                     >
                         N
                     </Link>
-                    <span className="mb-4 text-2xs font-semibold tracking-wide text-muted-foreground uppercase">
+                    <span className="mb-4 text-2xs font-semibold text-muted-foreground">
                         <FormattedMessage id="nav.adminSection" />
                     </span>
 
@@ -185,7 +185,10 @@ export function AdminLayout() {
                                                 isActive && 'bg-primary/15',
                                             )}
                                         >
-                                            <item.icon size={20} strokeWidth={isActive ? 2.25 : 1.9} />
+                                            <item.icon
+                                                size={20}
+                                                strokeWidth={isActive ? 2.25 : 1.9}
+                                            />
                                         </span>
                                         <FormattedMessage id={item.labelId} />
                                     </>

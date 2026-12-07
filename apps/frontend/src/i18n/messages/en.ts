@@ -86,7 +86,6 @@ export default {
     'landing.title': 'NutriLens: Log meals from a photo, track calories and macros',
     'landing.description':
         'Photograph your meal, check the AI estimate and track calories and macros against a diet plan. Own food database on USDA data, meal photos stripped of location data.',
-    'landing.eyebrow': 'Calorie & macro tracking',
     'landing.h1': 'Log a meal from a photo. Stay on your plan.',
     'landing.lede':
         'NutriLens estimates the food and its nutrition from a picture. You check the numbers and save, and your diet plan shows what is left for the day.',
@@ -116,6 +115,12 @@ export default {
         'The numbers are automatically generated estimates, not medical or nutritional advice.',
     'landing.limits.link': 'More about NutriLens',
     'landing.skip': 'Skip to content',
+
+    // --- not found ---
+    'notFound.title': 'Page not found',
+    'notFound.lede':
+        'There is no page at this address. The link may be mistyped, or the page may have moved.',
+    'notFound.home': 'Back to the start',
 
     // --- about ---
     'about.title': 'About NutriLens',

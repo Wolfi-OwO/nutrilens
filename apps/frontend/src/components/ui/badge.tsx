@@ -10,7 +10,7 @@ import { cn } from '@/lib/utils'
 // speculative: every variant here already has a real, named consumer or a
 // roadmap issue that will.
 const badgeVariants = cva(
-  'inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-2xs font-semibold tracking-wide uppercase whitespace-nowrap',
+  'inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-2xs font-semibold whitespace-nowrap',
   {
     variants: {
       variant: {

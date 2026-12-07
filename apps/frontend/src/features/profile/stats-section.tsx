@@ -32,7 +32,7 @@ export function StatStrip({
                     <div key={item.key} className="flex-1 px-5 py-5">
                         <div className="flex items-center gap-1.5 text-muted-foreground">
                             <item.icon size={14} strokeWidth={2} />
-                            <p className="text-xs font-semibold tracking-wide uppercase">
+                            <p className="text-xs font-semibold">
                                 {item.label}
                             </p>
                         </div>

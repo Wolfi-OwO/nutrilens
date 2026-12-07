@@ -8,6 +8,22 @@ first release is cut.
 
 ## [Unreleased]
 
+- 404 rings: room for the number ([#315](https://github.com/Wolfi-OwO/nutrilens/pull/315))
+
+- Not-found page with open macro rings ([#314](https://github.com/Wolfi-OwO/nutrilens/pull/314))
+
+- A real 404 page, security.txt and favicon.ico ([#313](https://github.com/Wolfi-OwO/nutrilens/pull/313))
+
+- Sentence-case section labels ([#312](https://github.com/Wolfi-OwO/nutrilens/pull/312))
+
+- Removed the white shine on the progress bars ([#311](https://github.com/Wolfi-OwO/nutrilens/pull/311))
+
+- Page head: social preview image, canonical link, twitter card and theme colour to the page head ([#310](https://github.com/Wolfi-OwO/nutrilens/pull/310))
+
+- Plainer landing page ([#308](https://github.com/Wolfi-OwO/nutrilens/pull/308))
+
+- added a 3D glass sphere with macro rings to the empty dashboard and the sign-in panel ([#307](https://github.com/Wolfi-OwO/nutrilens/pull/307))
+
 - chore(deps-dev): bump minimatch from 11.0.9 to 11.0.10 ([#309](https://github.com/Wolfi-OwO/nutrilens/pull/309))
 
 - removed repeated empty-state and email text and named the About cards plainly ([#306](https://github.com/Wolfi-OwO/nutrilens/pull/306))

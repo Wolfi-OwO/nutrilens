@@ -613,7 +613,7 @@ export default function AdminUsersPage() {
                                         </div>
                                         <div className="flex items-center justify-between border-t border-border pt-3">
                                             <div className="flex flex-col gap-1">
-                                                <span className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+                                                <span className="text-xs font-semibold text-muted-foreground">
                                                     <FormattedMessage id="admin.users.colJoined" />
                                                 </span>
                                                 <span className="text-sm tabular-nums text-foreground">
