@@ -256,7 +256,7 @@ export function ShopPicker({ value, onChange, recentChains, fromMemory }: ShopPi
                 <div className="min-w-0">
                     <h2
                         id={`${panelId}-heading`}
-                        className="text-xs font-semibold tracking-wide text-muted-foreground uppercase"
+                        className="text-xs font-semibold text-muted-foreground"
                     >
                         <FormattedMessage id="shop.heading" />
                         {/* Spelled out, not implied by a lighter shade: this whole block is
@@ -399,7 +399,7 @@ export function ShopPicker({ value, onChange, recentChains, fromMemory }: ShopPi
 
                             {mode === 'nearby' && (
                                 <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-3">
-                                    <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+                                    <p className="text-xs font-semibold text-muted-foreground">
                                         <FormattedMessage
                                             id="shop.withinRadius"
                                             values={{ km: NEARBY_RADIUS_M / 1000 }}
@@ -586,7 +586,7 @@ function ChainGroup({
 }) {
     return (
         <div>
-            <p className="mb-1.5 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+            <p className="mb-1.5 text-xs font-semibold text-muted-foreground">
                 {title}
             </p>
             <ul className="max-h-64 overflow-y-auto rounded-lg border border-border">

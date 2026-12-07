@@ -36,7 +36,7 @@ export function LocaleToggle({ className }: { className?: string }) {
             {/* aria-hidden: the accessible name above already says the whole
                 thing, and letting a screen reader also read "DE" would announce
                 the control twice, once as an abbreviation. */}
-            <span aria-hidden="true" className="text-xs font-semibold tracking-wide uppercase">
+            <span aria-hidden="true" className="text-xs font-semibold">
                 {next}
             </span>
         </button>

@@ -29,7 +29,7 @@ function ExampleCard() {
     return (
         <div className="rounded-lg border border-border bg-card p-5 shadow-sm">
             <div className="flex items-center justify-between">
-                <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+                <p className="text-xs font-semibold text-muted-foreground">
                     <FormattedMessage id="landing.example.label" />
                 </p>
                 <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
