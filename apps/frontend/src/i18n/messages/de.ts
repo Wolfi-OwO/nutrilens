@@ -80,7 +80,6 @@ const de: Record<MessageKey, string> = {
     'landing.title': 'NutriLens: Mahlzeiten per Foto erfassen, Kalorien und Makros tracken',
     'landing.description':
         'Mahlzeit fotografieren, KI-Schätzung prüfen und Kalorien und Makros gegen einen Ernährungsplan tracken. Eigene Lebensmitteldatenbank auf USDA-Daten, Fotos ohne Standortdaten.',
-    'landing.eyebrow': 'Kalorien- und Makro-Tracking',
     'landing.h1': 'Mahlzeit fotografieren. Beim Plan bleiben.',
     'landing.lede':
         'NutriLens schätzt Essen und Nährwerte aus einem Foto. Du prüfst die Zahlen und speicherst, und dein Ernährungsplan zeigt, was für den Tag noch übrig ist.',
