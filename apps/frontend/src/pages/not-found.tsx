@@ -5,9 +5,9 @@ import { LegalPage } from '@/components/layout/legal-page';
 // Three macro rings, each stopping short of closing: the same protein, carb and fat colours the dashboard rings use,
 // so the page reads as NutriLens even though the address leads nowhere. Lengths are arc fractions of each circle.
 const RINGS = [
-    { r: 62, colour: 'var(--chart-protein)', fill: 0.72 },
-    { r: 46, colour: 'var(--chart-carb)', fill: 0.56 },
-    { r: 30, colour: 'var(--chart-fat)', fill: 0.38 },
+    { r: 64, colour: 'var(--chart-protein)', fill: 0.72 },
+    { r: 50, colour: 'var(--chart-carb)', fill: 0.56 },
+    { r: 36, colour: 'var(--chart-fat)', fill: 0.38 },
 ];
 
 function OpenRings() {
@@ -21,7 +21,7 @@ function OpenRings() {
             {RINGS.map(({ r, colour, fill }) => {
                 const circumference = 2 * Math.PI * r;
                 return (
-                    <g key={r} fill="none" strokeWidth="10" transform="rotate(-90 72 72)">
+                    <g key={r} fill="none" strokeWidth="9" transform="rotate(-90 72 72)">
                         <circle cx="72" cy="72" r={r} stroke="var(--muted)" />
                         <circle
                             cx="72"
@@ -39,7 +39,7 @@ function OpenRings() {
                 y="72"
                 textAnchor="middle"
                 dominantBaseline="central"
-                className="fill-foreground font-display text-2xl font-semibold"
+                className="fill-foreground font-display text-lg font-semibold"
             >
                 404
             </text>
