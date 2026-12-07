@@ -160,7 +160,7 @@ export function AdminLayout() {
 
             <nav
                 aria-label={intl.formatMessage({ id: 'nav.adminSection' })}
-                className="fixed inset-x-0 bottom-0 z-10 border-t border-border bg-card/95 backdrop-blur-sm lg:hidden"
+                className="fixed inset-x-0 bottom-0 z-10 border-t border-border bg-card lg:hidden"
             >
                 <ul className="mx-auto flex max-w-3xl justify-around px-2 py-1.5">
                     {ADMIN_NAV_ITEMS.map((item) => (

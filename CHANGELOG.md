@@ -8,6 +8,8 @@ first release is cut.
 
 ## [Unreleased]
 
+- Solid header, footer and banner surfaces ([#316](https://github.com/Wolfi-OwO/nutrilens/pull/316))
+
 - 404 rings: room for the number ([#315](https://github.com/Wolfi-OwO/nutrilens/pull/315))
 
 - Not-found page with open macro rings ([#314](https://github.com/Wolfi-OwO/nutrilens/pull/314))

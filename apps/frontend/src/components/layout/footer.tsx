@@ -86,7 +86,7 @@ export function Footer({ className }: FooterProps) {
     return (
         <footer
             className={cn(
-                'relative z-20 shrink-0 border-t border-border bg-card/80 px-4 pb-[env(safe-area-inset-bottom)] backdrop-blur-sm sm:px-6 lg:px-8',
+                'relative z-20 shrink-0 border-t border-border bg-card px-4 pb-[env(safe-area-inset-bottom)] sm:px-6 lg:px-8',
                 className,
             )}
         >
