@@ -8,6 +8,8 @@ first release is cut.
 
 ## [Unreleased]
 
+- Sentence-case section labels ([#312](https://github.com/Wolfi-OwO/nutrilens/pull/312))
+
 - Removed the white shine on the progress bars ([#311](https://github.com/Wolfi-OwO/nutrilens/pull/311))
 
 - Page head: social preview image, canonical link, twitter card and theme colour to the page head ([#310](https://github.com/Wolfi-OwO/nutrilens/pull/310))
