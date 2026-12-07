@@ -108,7 +108,7 @@ export function Footer({ className }: FooterProps) {
                     {buildInfo?.testMode && (
                         <span
                             title="Sign-in is off: everyone is the test user."
-                            className="mr-2 inline-flex items-center rounded-lg border border-primary px-2.5 py-1 font-mono text-[12px] font-semibold tracking-wide text-primary uppercase"
+                            className="mr-2 inline-flex items-center rounded-lg border border-primary px-2.5 py-1 font-mono text-[12px] font-semibold text-primary"
                         >
                             Test mode
                         </span>

@@ -40,7 +40,7 @@ export function AuthPanel({
             </Link>
 
             <div className="relative max-w-sm">
-                <p className="text-xs font-semibold tracking-wide text-white/80 uppercase">
+                <p className="text-xs font-semibold text-white/80">
                     {eyebrow}
                 </p>
                 <h2 className="mt-3 font-display text-4xl leading-[1.05] font-bold text-white">

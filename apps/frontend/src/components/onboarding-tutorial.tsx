@@ -128,7 +128,7 @@ export function OnboardingTutorial({ open, onOpenChange, userId }: OnboardingTut
                 onClick={(e) => e.stopPropagation()}
             >
                 <div className="flex items-start justify-between border-b border-border px-6 py-4">
-                    <span className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+                    <span className="text-xs font-semibold text-muted-foreground">
                         <FormattedMessage
                             id="onboarding.step"
                             values={{ step: step + 1, total: STEPS.length }}

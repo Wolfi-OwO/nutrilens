@@ -17,8 +17,8 @@ import { cn } from '@/lib/utils';
 interface LegalPageProps {
     title: string;
     lede?: string;
-    /** ISO date shown as "Stand: …" — legal text needs a visible revision date. */
-    updated: string;
+    /** ISO date shown as "Stand: …" — legal text needs a visible revision date. Omitted on the not-found page. */
+    updated?: string;
     /**
      * BCP-47 language of `title`, `lede` and `children`.
      *
@@ -77,21 +77,23 @@ export function LegalPage({ title, lede, updated, contentLang, children }: Legal
                     {/* The revision date and the note below are chrome, not
                         clause text, so they follow the UI locale and are marked
                         as such — nested lang wins over the German wrapper. */}
-                    <p className="mt-3 text-sm text-muted-foreground" lang={locale}>
-                        <FormattedMessage
-                            id="legal.updated"
-                            values={{
-                                date: (
-                                    <FormattedDate
-                                        value={updated}
-                                        year="numeric"
-                                        month="long"
-                                        day="numeric"
-                                    />
-                                ),
-                            }}
-                        />
-                    </p>
+                    {updated && (
+                        <p className="mt-3 text-sm text-muted-foreground" lang={locale}>
+                            <FormattedMessage
+                                id="legal.updated"
+                                values={{
+                                    date: (
+                                        <FormattedDate
+                                            value={updated}
+                                            year="numeric"
+                                            month="long"
+                                            day="numeric"
+                                        />
+                                    ),
+                                }}
+                            />
+                        </p>
+                    )}
                     {lede && (
                         <p className="mt-6 max-w-prose text-base leading-relaxed text-muted-foreground">
                             {lede}
