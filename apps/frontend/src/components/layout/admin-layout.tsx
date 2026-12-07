@@ -73,7 +73,7 @@ export function AdminLayout() {
                     >
                         N
                     </Link>
-                    <span className="mb-4 text-2xs font-semibold tracking-wide text-muted-foreground uppercase">
+                    <span className="mb-4 text-2xs font-semibold text-muted-foreground">
                         <FormattedMessage id="nav.adminSection" />
                     </span>
 

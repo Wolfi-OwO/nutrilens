@@ -58,7 +58,7 @@ function StatStrip({
                             ) : (
                                 <item.icon size={14} strokeWidth={2} />
                             )}
-                            <p className="text-xs font-semibold tracking-wide uppercase">
+                            <p className="text-xs font-semibold">
                                 {item.label}
                             </p>
                         </div>

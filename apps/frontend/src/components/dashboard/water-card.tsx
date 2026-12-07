@@ -74,7 +74,7 @@ export function WaterCard({ glasses, onAdd, onRemove, target = 8, summary, onLog
             style={{ transform: `scale(${String(scale)})` }}
           />
         </span>
-        <CardTitle className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+        <CardTitle className="text-xs font-semibold text-muted-foreground">
           <FormattedMessage id="water.title" />
         </CardTitle>
       </CardHeader>

@@ -39,7 +39,7 @@ export function AuthPanel({
             <div className="relative flex flex-col items-start gap-8">
                 <ReticleMark />
                 <div className="max-w-sm">
-                    <p className="text-xs font-semibold tracking-wide text-foreground uppercase">
+                    <p className="text-xs font-semibold text-foreground">
                         {eyebrow}
                     </p>
                     {/* leading-[1.05], not leading-tight: text-4xl resolves to 54px at

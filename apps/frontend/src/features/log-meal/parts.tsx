@@ -57,7 +57,7 @@ export function StageIndicator({ stage }: { stage: Stage }) {
                     <li key={step} className="flex-1" aria-current={isActive ? 'step' : undefined}>
                         <div
                             className={cn(
-                                'flex items-center justify-center gap-1.5 px-2 py-2 text-2xs font-semibold tracking-wide uppercase transition-colors',
+                                'flex items-center justify-center gap-1.5 px-2 py-2 text-2xs font-semibold transition-colors',
                                 isActive
                                     ? 'bg-primary text-primary-foreground'
                                     : isDone
@@ -120,7 +120,7 @@ export function MealTotals({
         // stays on screen and carries the number the whole page is for.
         <div className="overflow-hidden rounded-xl border border-border-key bg-card shadow-elev-2">
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 bg-primary/10 px-4 py-3">
-                <h2 className="text-xs font-semibold tracking-wide text-primary-strong uppercase">
+                <h2 className="text-xs font-semibold text-primary-strong">
                     <FormattedMessage id="logMeal.thisMeal" />
                 </h2>
                 <p className="font-display text-2xl font-bold tabular-nums text-foreground">
@@ -256,7 +256,7 @@ export function NutrientStat({
     return (
         <div className="flex flex-col items-center gap-1 rounded-lg bg-card/70 py-2">
             <span className={cn('h-1.5 w-5 rounded-full', colorClass)} aria-hidden="true" />
-            <dt className="text-[10px] font-semibold tracking-wide text-muted-foreground uppercase">
+            <dt className="text-[10px] font-semibold text-muted-foreground">
                 <FormattedMessage id={labelId} />
             </dt>
             <dd className="font-mono text-sm font-semibold tabular-nums text-foreground">

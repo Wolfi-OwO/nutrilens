@@ -38,7 +38,7 @@ export function SortToggle({
             aria-pressed={active}
             aria-label={intl.formatMessage({ id: active && dir === 'desc' ? descId : ascId })}
             className={cn(
-                'inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold tracking-wide uppercase transition-colors',
+                'inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold transition-colors',
                 active
                     ? 'bg-primary text-primary-foreground'
                     : 'text-muted-foreground hover:bg-muted hover:text-foreground',
