@@ -35,10 +35,19 @@ interface LegalPageProps {
      * is fully bilingual.
      */
     contentLang?: 'de';
+    /** Decorative graphic above the heading; only the not-found page uses it. */
+    visual?: ReactNode;
     children: ReactNode;
 }
 
-export function LegalPage({ title, lede, updated, contentLang, children }: LegalPageProps) {
+export function LegalPage({
+    title,
+    lede,
+    updated,
+    contentLang,
+    visual,
+    children,
+}: LegalPageProps) {
     const { locale } = useLocale();
     return (
         <div className="flex min-h-dvh flex-col bg-background">
@@ -71,6 +80,7 @@ export function LegalPage({ title, lede, updated, contentLang, children }: Legal
                     className="mx-auto w-full max-w-3xl px-6 py-12 sm:px-8 lg:py-16"
                     lang={contentLang}
                 >
+                    {visual}
                     <h1 className="font-display text-3xl font-bold tracking-tight break-words hyphens-auto text-foreground sm:text-3xl">
                         {title}
                     </h1>
