@@ -10,6 +10,7 @@ const LoginPage = lazy(() => import('@/pages/login'));
 const RegisterPage = lazy(() => import('@/pages/register'));
 const OAuthCallbackPage = lazy(() => import('@/pages/oauth-callback'));
 const AboutPage = lazy(() => import('@/pages/about'));
+const NotFoundPage = lazy(() => import('@/pages/not-found'));
 const ImpressumPage = lazy(() => import('@/pages/impressum'));
 const DatenschutzPage = lazy(() => import('@/pages/datenschutz'));
 const AgbPage = lazy(() => import('@/pages/agb'));
@@ -77,6 +78,8 @@ function App() {
                         </Route>
                     </Route>
                 </Route>
+
+                <Route path="*" element={<NotFoundPage />} />
             </Routes>
         </Suspense>
     );

@@ -110,6 +110,12 @@ const de: Record<MessageKey, string> = {
     'landing.limits.link': 'Mehr über NutriLens',
     'landing.skip': 'Zum Inhalt springen',
 
+    // --- not found ---
+    'notFound.title': 'Seite nicht gefunden',
+    'notFound.lede':
+        'Unter dieser Adresse gibt es keine Seite. Der Link ist vielleicht falsch geschrieben, oder die Seite wurde verschoben.',
+    'notFound.home': 'Zur Startseite',
+
     // --- about ---
     'about.title': 'Über NutriLens',
     'about.lede':

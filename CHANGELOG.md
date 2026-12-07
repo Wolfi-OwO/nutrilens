@@ -8,6 +8,8 @@ first release is cut.
 
 ## [Unreleased]
 
+- A real 404 page, security.txt and favicon.ico ([#313](https://github.com/Wolfi-OwO/nutrilens/pull/313))
+
 - Sentence-case section labels ([#312](https://github.com/Wolfi-OwO/nutrilens/pull/312))
 
 - Removed the white shine on the progress bars ([#311](https://github.com/Wolfi-OwO/nutrilens/pull/311))
