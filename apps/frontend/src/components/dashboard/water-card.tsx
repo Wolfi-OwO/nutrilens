@@ -96,14 +96,7 @@ export function WaterCard({ glasses, onAdd, onRemove, target = 8, summary, onLog
             className="relative h-full overflow-hidden rounded-full bg-chart-water transition-[width] duration-[var(--motion-standard)] ease-out"
             style={{ width: `${String(pct)}%` }}
             aria-hidden="true"
-          >
-            {/* Sheen is a child of the fill, not the track, so it is clipped
-                to the filled width instead of washing out the empty track. */}
-            <div
-              className="absolute inset-0 pointer-events-none opacity-60"
-              style={{ background: 'linear-gradient(to right, rgba(255, 255, 255, 0.3), transparent)' }}
-            />
-          </div>
+          />
         </div>
 
         {/* The quality line is text, never colour alone, and the rule behind it sits in the

@@ -8,6 +8,8 @@ first release is cut.
 
 ## [Unreleased]
 
+- Removed the white shine on the progress bars ([#311](https://github.com/Wolfi-OwO/nutrilens/pull/311))
+
 - Page head: social preview image, canonical link, twitter card and theme colour to the page head ([#310](https://github.com/Wolfi-OwO/nutrilens/pull/310))
 
 - Plainer landing page ([#308](https://github.com/Wolfi-OwO/nutrilens/pull/308))
