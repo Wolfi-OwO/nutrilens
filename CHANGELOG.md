@@ -8,6 +8,8 @@ first release is cut.
 
 ## [Unreleased]
 
+- Page head: social preview image, canonical link, twitter card and theme colour to the page head ([#310](https://github.com/Wolfi-OwO/nutrilens/pull/310))
+
 - Plainer landing page ([#308](https://github.com/Wolfi-OwO/nutrilens/pull/308))
 
 - removed repeated empty-state and email text and named the About cards plainly ([#306](https://github.com/Wolfi-OwO/nutrilens/pull/306))
