@@ -116,6 +116,12 @@ export default {
     'landing.limits.link': 'More about NutriLens',
     'landing.skip': 'Skip to content',
 
+    // --- not found ---
+    'notFound.title': 'Page not found',
+    'notFound.lede':
+        'There is no page at this address. The link may be mistyped, or the page may have moved.',
+    'notFound.home': 'Back to the start',
+
     // --- about ---
     'about.title': 'About NutriLens',
     'about.lede':
