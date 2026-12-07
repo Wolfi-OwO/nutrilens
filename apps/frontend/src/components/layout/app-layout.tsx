@@ -77,7 +77,7 @@ export function AppLayout() {
              (not just border-b) is what separates the bar from scrolled
              content on the dark ground, where a 1px border alone reads
              almost flat — same reasoning as Card's shadow-elev-1 use. */}
-            <header className="sticky top-0 z-40 border-b border-border bg-card/90 shadow-elev-1 backdrop-blur">
+            <header className="sticky top-0 z-40 border-b border-border bg-card shadow-elev-1">
                 <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8">
                     <Link to="/" className="flex shrink-0 items-center gap-2.5">
                         <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-sm font-bold text-primary-foreground">
@@ -237,7 +237,7 @@ export function AppLayout() {
 
             <nav
                 aria-label={intl.formatMessage({ id: 'nav.primary' })}
-                className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 backdrop-blur-sm lg:hidden"
+                className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card lg:hidden"
             >
                 <ul className="relative mx-auto flex max-w-3xl justify-around px-2 py-1.5">
                     {MOBILE_NAV.map((item) =>

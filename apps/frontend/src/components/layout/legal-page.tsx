@@ -40,14 +40,7 @@ interface LegalPageProps {
     children: ReactNode;
 }
 
-export function LegalPage({
-    title,
-    lede,
-    updated,
-    contentLang,
-    visual,
-    children,
-}: LegalPageProps) {
+export function LegalPage({ title, lede, updated, contentLang, visual, children }: LegalPageProps) {
     const { locale } = useLocale();
     return (
         <div className="flex min-h-dvh flex-col bg-background">
@@ -58,7 +51,7 @@ export function LegalPage({
                 <FormattedMessage id="common.skipToContent" />
             </a>
 
-            <header className="border-b border-border bg-card/80 shadow-elev-1 backdrop-blur-sm">
+            <header className="border-b border-border bg-card shadow-elev-1">
                 <div className="mx-auto flex h-16 max-w-3xl items-center justify-between px-6 sm:px-8">
                     <Link to="/" className="flex shrink-0 items-center gap-2.5">
                         <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-sm font-bold text-primary-foreground">
