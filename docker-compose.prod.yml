@@ -92,7 +92,7 @@ x-nutrilens: &nutrilens-base
   # for why only this service has two.
   mem_limit: 256m
   memswap_limit: 256m
-  cpus: 0.3
+  cpus: 1.0
   networks:
     - edge-net
     - ai-net
