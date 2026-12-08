@@ -8,6 +8,8 @@ first release is cut.
 
 ## [Unreleased]
 
+- Raise the nutrilens container memory to 256 MB ([#320](https://github.com/Wolfi-OwO/nutrilens/pull/320))
+
 - Refreshed screenshots and data docs ([#319](https://github.com/Wolfi-OwO/nutrilens/pull/319))
 
 - overhaul flat screens ([#318](https://github.com/Wolfi-OwO/nutrilens/pull/318))
