@@ -1,7 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router';
 import { cn } from '@/lib/utils';
-import { LensScene } from '@/components/lens-scene';
+import { Basket } from '@lucasmarkes/hairline/react';
 import { Button } from './button';
 
 export interface EmptyStateAction {
@@ -54,10 +54,9 @@ export function EmptyState({
     if (variant === 'illustrated') {
         return (
             <div className={cn('center-empty-state')} data-testid={testId}>
-                <LensScene
-                    fallback={<LensIllustration />}
-                    className="mx-auto h-64 w-full max-w-xl sm:h-80"
-                />
+                <div className="mx-auto w-full max-w-[240px] rounded-lg border border-border bg-background p-3" aria-hidden="true">
+                    <Basket />
+                </div>
                 <HeadingTag className="my-4 text-xl font-display font-semibold text-foreground">
                     {title}
                 </HeadingTag>
@@ -106,35 +105,6 @@ export function EmptyState({
 
             {action && <Button onClick={handleAction}>{action.label}</Button>}
         </div>
-    );
-}
-
-// Lens illustration SVG component, colored from --accent (Werkbank's lime;
-// previously the old mint palette's brand green — the token, not a literal
-// hex, is what this reads, so it followed the palette switch automatically).
-// Decorative only — title/description already carry the meaning — so it is
-// hidden from assistive tech and given an explicit size (an SVG with neither
-// a width/height attribute nor CSS sizing collapses to the browser's default
-// replaced-element size, ~300x150, and looked broken here).
-function LensIllustration() {
-    return (
-        <svg viewBox="0 0 120 120" width={120} height={120} aria-hidden="true">
-            <circle cx="60" cy="60" r="50" fill="var(--muted)" />
-
-            <circle cx="60" cy="60" r="38" fill="none" stroke="var(--accent)" strokeWidth={8} />
-            <circle cx="60" cy="60" r="26" fill="none" stroke="var(--accent)" strokeWidth={4} />
-            <circle cx="60" cy="60" r="14" fill="none" stroke="var(--accent)" strokeWidth={4} />
-
-            <polygon
-                points="60,10 70,30 100,30 100,90 70,90 60,110"
-                fill="none"
-                stroke="var(--accent)"
-                strokeWidth={2}
-                opacity={0.6}
-            />
-
-            <circle cx="60" cy="60" r="4" fill="var(--accent)" />
-        </svg>
     );
 }
 

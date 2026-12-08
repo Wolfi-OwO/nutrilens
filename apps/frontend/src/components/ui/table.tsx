@@ -48,7 +48,7 @@ export const TableHead = React.forwardRef<
         // brightens to text-foreground so it reads at a glance in a dense
         // table without a second icon-only indicator.
         className={cn(
-            'h-11 px-3 text-left align-middle text-xs font-semibold tracking-wide text-muted-foreground uppercase transition-colors [&[aria-sort]]:cursor-pointer [&[aria-sort]]:select-none [&[aria-sort]]:hover:text-foreground aria-[sort=ascending]:text-foreground aria-[sort=descending]:text-foreground',
+            'h-11 px-3 text-left align-middle text-xs font-semibold text-muted-foreground transition-colors [&[aria-sort]]:cursor-pointer [&[aria-sort]]:select-none [&[aria-sort]]:hover:text-foreground aria-[sort=ascending]:text-foreground aria-[sort=descending]:text-foreground',
             className,
         )}
         {...props}

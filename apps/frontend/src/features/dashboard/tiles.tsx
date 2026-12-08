@@ -44,12 +44,12 @@ export function KeyTile({
 
     return (
         <Card className="flex flex-col overflow-hidden border-border-key lg:col-span-7">
-            <div className="flex items-baseline justify-between gap-4 bg-primary px-5 py-4 text-primary-foreground">
+            <div className="flex items-baseline justify-between gap-4 border-b border-border px-5 py-4">
                 <div>
-                    <p className="text-2xs font-semibold opacity-80">
+                    <p className="text-sm font-semibold text-foreground">
                         <FormattedMessage id="dashboard.todaysIntake" />
                     </p>
-                    <p className="mt-0.5 text-sm opacity-90">
+                    <p className="mt-0.5 text-sm text-muted-foreground">
                         <FormattedDate
                             value={new Date()}
                             weekday="long"
@@ -60,7 +60,7 @@ export function KeyTile({
                         <FormattedMessage id="dashboard.mealCount" values={{ count: mealCount }} />
                     </p>
                 </div>
-                <p className="font-mono text-sm tabular-nums opacity-90">
+                <p className="font-mono text-sm tabular-nums text-muted-foreground">
                     <FormattedMessage
                         id="dashboard.consumedOfTarget"
                         values={{ consumed, target }}
@@ -359,6 +359,8 @@ export function WeekSparkline({
                                 stroke="var(--accent)"
                                 strokeWidth={2}
                                 fill="url(#dashWeekArea)"
+                                // A single logged day is one point: an area/line draws nothing for it.
+                                dot={{ r: 3, fill: 'var(--accent)', stroke: 'var(--accent)' }}
                             />
                         </AreaChart>
                     </ResponsiveContainer>
@@ -501,7 +503,7 @@ export function StatTile({
     children: React.ReactNode;
 }) {
     return (
-        <Card className="flex h-full flex-col p-4">
+        <Card className="flex flex-col p-4">
             <div className="flex items-center gap-2">
                 <span
                     className={cn(

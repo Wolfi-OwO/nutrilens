@@ -15,8 +15,7 @@ export const Label = React.forwardRef<
             // names, not a decorative element competing for attention, so it
             // drops to sentence case. text-sm (13px) still separates it from the
             // 15px input value above it without the print-caption styling.
-            // TableHead keeps uppercase deliberately: dense column headers are a
-            // different, still-current convention in this direction.
+            // TableHead is sentence case too: tracked capitals read as a template tell.
             'text-sm font-medium text-muted-foreground peer-disabled:cursor-not-allowed peer-disabled:opacity-70',
             className,
         )}
