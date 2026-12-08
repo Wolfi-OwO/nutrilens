@@ -19,10 +19,11 @@ export function LocaleToggle({ className }: { className?: string }) {
     const intl = useIntl();
 
     const next = locale === 'de' ? 'en' : 'de';
-    const label = intl.formatMessage(
+    // The name starts with the visible code (WCAG 2.5.3 label in name): speech-control users say what they see.
+    const label = `${next}: ${intl.formatMessage(
         { id: 'locale.switchTo' },
         { language: intl.formatMessage({ id: `locale.${next}` }) },
-    );
+    )}`;
 
     return (
         <button
