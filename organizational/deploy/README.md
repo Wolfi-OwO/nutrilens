@@ -25,6 +25,7 @@ flowchart LR
 
 ## Guides
 
+- **[data-and-storage.md](./data-and-storage.md)** — where the database lives, disk budget, weekly image trim, previews.
 - **[azure-container-apps.md](./azure-container-apps.md)** — the full
   technical runbook: what's provisioned, GitHub repo configuration, and
   every `az` command for operating the apps directly.

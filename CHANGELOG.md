@@ -8,6 +8,8 @@ first release is cut.
 
 ## [Unreleased]
 
+- Refreshed screenshots and data docs ([#319](https://github.com/Wolfi-OwO/nutrilens/pull/319))
+
 - overhaul flat screens ([#318](https://github.com/Wolfi-OwO/nutrilens/pull/318))
 
 - Language switch name starts with its visible code ([#317](https://github.com/Wolfi-OwO/nutrilens/pull/317))
