@@ -8,6 +8,8 @@ first release is cut.
 
 ## [Unreleased]
 
+- overhaul flat screens ([#318](https://github.com/Wolfi-OwO/nutrilens/pull/318))
+
 - Language switch name starts with its visible code ([#317](https://github.com/Wolfi-OwO/nutrilens/pull/317))
 
 - Solid header, footer and banner surfaces ([#316](https://github.com/Wolfi-OwO/nutrilens/pull/316))
