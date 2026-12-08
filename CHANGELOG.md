@@ -8,6 +8,8 @@ first release is cut.
 
 ## [Unreleased]
 
+- Give the nutrilens container one CPU core ([#321](https://github.com/Wolfi-OwO/nutrilens/pull/321))
+
 - Raise the nutrilens container memory to 256 MB ([#320](https://github.com/Wolfi-OwO/nutrilens/pull/320))
 
 - Refreshed screenshots and data docs ([#319](https://github.com/Wolfi-OwO/nutrilens/pull/319))
