@@ -17,6 +17,7 @@ database.
 [![Release](https://img.shields.io/github/v/release/Wolfi-OwO/nutrilens?label=release&color=blue)](https://github.com/Wolfi-OwO/nutrilens/releases/latest)
 [![Contributors](https://img.shields.io/github/contributors/Wolfi-OwO/nutrilens)](https://github.com/Wolfi-OwO/nutrilens/graphs/contributors)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
+![Views](https://hits.sh/github.com/Wolfi-OwO/nutrilens.svg?label=views&color=2f6f9f)
 
 [![apps/api coverage](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Wolfi-OwO/nutrilens/main/.github/badges/api-coverage.json)](./apps/api)
 [![apps/ai-server coverage](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Wolfi-OwO/nutrilens/main/.github/badges/ai-server-coverage.json)](./apps/ai-server)
