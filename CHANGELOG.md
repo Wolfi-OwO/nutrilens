@@ -8,6 +8,8 @@ first release is cut.
 
 ## [Unreleased]
 
+- switched the views badge to the visitor count that leaves me out ([#324](https://github.com/Wolfi-OwO/nutrilens/pull/324))
+
 - added an anonymous views counter badge ([#322](https://github.com/Wolfi-OwO/nutrilens/pull/322))
 
 - Give the nutrilens container one CPU core ([#321](https://github.com/Wolfi-OwO/nutrilens/pull/321))
