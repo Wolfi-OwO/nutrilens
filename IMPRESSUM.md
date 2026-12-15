@@ -19,7 +19,7 @@ Telefon: [N/A — none published]
 ## Unternehmensangaben
 
 - Rechtsform: [NATURAL_PERSON — no Firmenbuchnummer, no UID-Nummer exist for this project per the source Impressum; do not invent them]
-- Gewerbe: [N/A_UNLESS_HELD]
+- Gewerbe: keine Gewerbeberechtigung
 - WKO-Mitgliedschaft: [N/A]
 
 ## Aufsichtsbehörde
