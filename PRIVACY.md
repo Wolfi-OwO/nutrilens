@@ -1,6 +1,6 @@
 # Privacy Policy — NutriLens
 
-**Last updated:** [DATE] · **Canonical, user-facing version:** `/datenschutz` inside the running app (German, `apps/frontend/src/pages/datenschutz.tsx`) — this file is the English, repository-level companion for reviewers and contributors. If the two ever disagree, the in-app page is the one users actually saw and is the one that governs; update this file to match, not the other way round.
+**Last updated:** 2026-12-10 · **Canonical, user-facing version:** `/datenschutz` inside the running app (German, `apps/frontend/src/pages/datenschutz.tsx`) — this file is the English, repository-level companion for reviewers and contributors. If the two ever disagree, the in-app page is the one users actually saw and is the one that governs; update this file to match, not the other way round.
 
 > Compliance draft, not legal advice. Not reviewed by a Rechtsanwalt.
 

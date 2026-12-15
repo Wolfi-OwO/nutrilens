@@ -1,6 +1,6 @@
 # Terms of Use — NutriLens
 
-**Last updated:** [DATE] · Canonical, user-facing version: `/agb` inside the app (`apps/frontend/src/pages/agb.tsx`), in German as "Allgemeine Geschäftsbedingungen". This file mirrors it for the repository.
+**Last updated:** 2026-12-10 · Canonical, user-facing version: `/agb` inside the app (`apps/frontend/src/pages/agb.tsx`), in German as "Allgemeine Geschäftsbedingungen". This file mirrors it for the repository.
 
 > Compliance draft, not legal advice.
 
