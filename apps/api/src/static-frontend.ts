@@ -1,9 +1,11 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import type { Express } from 'express';
 import { isApiPath } from './lib/api-path-segments.ts';
+import { PAGES } from './seo/pages.ts';
+import { renderIndex } from './seo/render.ts';
 
 // The Dockerfile copies apps/frontend's built dist/ here (see apps/api/Dockerfile) —
 // a sibling of dist/ (compiled) or src/ (typecheck-only), one level up from either.
@@ -81,13 +83,29 @@ export function mountFrontend(app: Express): void {
         );
     });
 
+    // Read once: index.html only changes with a deploy, and a failed read falls back to sending the file untouched.
+    let template: string | undefined;
+    try {
+        template = readFileSync(join(FRONTEND_DIST, 'index.html'), 'utf8');
+    } catch {
+        template = undefined;
+    }
+
     app.get(/.*/, (req, res, next) => {
         if (isApiPath(req.path)) {
             next();
             return;
         }
-        res.status(isKnownRoute(req.path) ? 200 : 404)
-            .set('Cache-Control', REVALIDATE)
-            .sendFile(join(FRONTEND_DIST, 'index.html'));
+        const known = isKnownRoute(req.path);
+        res.status(known ? 200 : 404).set('Cache-Control', REVALIDATE);
+        // The app itself (dashboard, plan, admin, sign-in) is not content. The client adds the same noindex, but a
+        // header is read on the first fetch, before any script runs.
+        const normalised = req.path.length > 1 ? req.path.replace(/\/+$/, '') : req.path;
+        if (known && PAGES[normalised] === undefined) res.set('X-Robots-Tag', 'noindex, nofollow');
+        if (template === undefined) {
+            res.sendFile(join(FRONTEND_DIST, 'index.html'));
+            return;
+        }
+        res.type('html').send(renderIndex(template, req.path));
     });
 }
