@@ -8,6 +8,8 @@ first release is cut.
 
 ## [Unreleased]
 
+- Add llms.txt ([#329](https://github.com/Wolfi-OwO/nutrilens/pull/329))
+
 - One styled tooltip ([#328](https://github.com/Wolfi-OwO/nutrilens/pull/328))
 
 - README badges and screenshots ([#327](https://github.com/Wolfi-OwO/nutrilens/pull/327))
