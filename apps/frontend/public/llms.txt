@@ -1,0 +1,8 @@
+# NutriLens
+
+> NutriLens logs meals from a photo: you check the AI estimate and track calories and macros against a diet plan. It uses its own food database built on USDA data and strips location data from meal photos. Made by Woofi Developments, a one-person software studio in Villach, Austria.
+
+## Links
+- [Home](https://nutrilens.woofi-developments.at/): sign in and start logging
+- Source: https://github.com/Wolfi-OwO/nutrilens
+- Author site: https://www.woofi-developments.at/
