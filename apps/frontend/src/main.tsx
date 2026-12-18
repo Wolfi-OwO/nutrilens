@@ -8,8 +8,10 @@ import { ConsentBanner } from './components/layout/consent-banner.tsx'
 import { AuthProvider } from './context/auth-provider.tsx'
 import { LocaleProvider, applyDocumentLocale, resolveLocale } from './i18n/locale-context.tsx'
 import { initTheme } from './lib/theme.ts'
+import { installTooltips } from './lib/tooltip.ts'
 
 initTheme()
+installTooltips()
 // Before the first render, not in the provider's effect: index.html can only
 // ship one literal `lang`, and an effect runs after paint, so a German UI would
 // spend its first frame announcing itself as English. LocaleProvider re-applies
