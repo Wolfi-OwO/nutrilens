@@ -8,6 +8,8 @@ first release is cut.
 
 ## [Unreleased]
 
+- One styled tooltip ([#328](https://github.com/Wolfi-OwO/nutrilens/pull/328))
+
 - README badges and screenshots ([#327](https://github.com/Wolfi-OwO/nutrilens/pull/327))
 
 - Per-route SEO head in the first HTML response ([#325](https://github.com/Wolfi-OwO/nutrilens/pull/325))
