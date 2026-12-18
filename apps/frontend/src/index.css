@@ -764,3 +764,8 @@ button:not(:disabled):not([aria-disabled='true']):active {
         animation: none;
     }
 }
+
+/* One tooltip for every title attribute (lib/tooltip.ts). Native title boxes differ per browser and cannot be themed. */
+.tip { position: fixed; z-index: 100; max-width: 260px; padding: 5px 9px; border: 1px solid var(--border); border-radius: 6px; background: var(--popover); color: var(--popover-foreground); font: 500 12px/1.4 var(--font-sans); box-shadow: 0 6px 18px rgb(0 0 0 / .22); pointer-events: none; opacity: 0; transform: translateY(2px); transition: opacity .12s ease-out, transform .12s ease-out; }
+.tip.on { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .tip { transition: none; transform: none; } }
