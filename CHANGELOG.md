@@ -8,6 +8,8 @@ first release is cut.
 
 ## [Unreleased]
 
+- README badges and screenshots ([#327](https://github.com/Wolfi-OwO/nutrilens/pull/327))
+
 - Per-route SEO head in the first HTML response ([#325](https://github.com/Wolfi-OwO/nutrilens/pull/325))
 
 - switched the views badge to the visitor count that leaves me out ([#324](https://github.com/Wolfi-OwO/nutrilens/pull/324))

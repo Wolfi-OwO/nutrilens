@@ -14,10 +14,16 @@ database.
 [![CI](https://github.com/Wolfi-OwO/nutrilens/actions/workflows/ci.yml/badge.svg)](https://github.com/Wolfi-OwO/nutrilens/actions/workflows/ci.yml)
 [![Security](https://github.com/Wolfi-OwO/nutrilens/actions/workflows/security.yml/badge.svg)](https://github.com/Wolfi-OwO/nutrilens/actions/workflows/security.yml)
 [![Container scan (Trivy)](https://github.com/Wolfi-OwO/nutrilens/actions/workflows/container-scan.yml/badge.svg)](https://github.com/Wolfi-OwO/nutrilens/actions/workflows/container-scan.yml)
+[![Lint](https://github.com/Wolfi-OwO/nutrilens/actions/workflows/lint.yml/badge.svg)](https://github.com/Wolfi-OwO/nutrilens/actions/workflows/lint.yml)
 [![Release](https://img.shields.io/github/v/release/Wolfi-OwO/nutrilens?label=release&color=blue)](https://github.com/Wolfi-OwO/nutrilens/releases/latest)
 [![Contributors](https://img.shields.io/github/contributors/Wolfi-OwO/nutrilens)](https://github.com/Wolfi-OwO/nutrilens/graphs/contributors)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 ![Visitors](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Wolfi-OwO/Wolfi-OwO/main/traffic/badges/nutrilens.json)
+
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+[![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg)](CODE_OF_CONDUCT.md)
+[![Open issues](https://img.shields.io/github/issues/Wolfi-OwO/nutrilens)](https://github.com/Wolfi-OwO/nutrilens/issues)
+[![Last commit](https://img.shields.io/github/last-commit/Wolfi-OwO/nutrilens)](https://github.com/Wolfi-OwO/nutrilens/commits/main)
 
 [![apps/api coverage](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Wolfi-OwO/nutrilens/main/.github/badges/api-coverage.json)](./apps/api)
 [![apps/ai-server coverage](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Wolfi-OwO/nutrilens/main/.github/badges/ai-server-coverage.json)](./apps/ai-server)
@@ -41,7 +47,7 @@ database.
 
 ![Landing page: log a meal from a photo, how it works, and what it is built with](docs/screenshots/landing.png)
 
-![About page](docs/screenshots/about.png)
+![About page: what the project is, what it is not, and where the nutrition data comes from](docs/screenshots/about.png)
 
 ![Sign in with Google, Microsoft or e-mail](docs/screenshots/login.png)
 
