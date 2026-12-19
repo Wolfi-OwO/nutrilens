@@ -8,6 +8,8 @@ first release is cut.
 
 ## [Unreleased]
 
+- Pull base images from the public ECR mirror ([#330](https://github.com/Wolfi-OwO/nutrilens/pull/330))
+
 - Add llms.txt ([#329](https://github.com/Wolfi-OwO/nutrilens/pull/329))
 
 - One styled tooltip ([#328](https://github.com/Wolfi-OwO/nutrilens/pull/328))
