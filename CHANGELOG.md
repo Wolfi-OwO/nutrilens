@@ -10,6 +10,14 @@ first release is cut.
 
 - Added the shared VPS deploy lock to the deploy script ([#326](https://github.com/Wolfi-OwO/nutrilens/pull/326))
 
+- Pull base images from the public ECR mirror ([#330](https://github.com/Wolfi-OwO/nutrilens/pull/330))
+
+- Add llms.txt ([#329](https://github.com/Wolfi-OwO/nutrilens/pull/329))
+
+- One styled tooltip ([#328](https://github.com/Wolfi-OwO/nutrilens/pull/328))
+
+- README badges and screenshots ([#327](https://github.com/Wolfi-OwO/nutrilens/pull/327))
+
 - Per-route SEO head in the first HTML response ([#325](https://github.com/Wolfi-OwO/nutrilens/pull/325))
 
 - switched the views badge to the visitor count that leaves me out ([#324](https://github.com/Wolfi-OwO/nutrilens/pull/324))

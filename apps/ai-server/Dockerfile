@@ -6,7 +6,7 @@
 # runtime just to become ready, and it removes the cold-start download from
 # the request path entirely.
 
-FROM python:3.11-slim AS builder
+FROM public.ecr.aws/docker/library/python:3.11-slim AS builder
 WORKDIR /app
 
 COPY pyproject.toml README.md ./
@@ -15,7 +15,7 @@ RUN pip install --no-cache-dir .
 
 RUN python -c "from ai_server.model import get_classifier; get_classifier()"
 
-FROM python:3.11-slim AS runtime
+FROM public.ecr.aws/docker/library/python:3.11-slim AS runtime
 WORKDIR /app
 
 # OS packages and the packaging tools that ship in the base image are upgraded so the image scan only reports what the app itself adds.
