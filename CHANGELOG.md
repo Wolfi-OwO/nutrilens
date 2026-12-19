@@ -8,6 +8,8 @@ first release is cut.
 
 ## [Unreleased]
 
+- Added the shared VPS deploy lock to the deploy script ([#326](https://github.com/Wolfi-OwO/nutrilens/pull/326))
+
 - Pull base images from the public ECR mirror ([#330](https://github.com/Wolfi-OwO/nutrilens/pull/330))
 
 - Add llms.txt ([#329](https://github.com/Wolfi-OwO/nutrilens/pull/329))
