@@ -108,9 +108,37 @@ jobs:
           cache-from: type=gha,scope=ai-server
           cache-to: type=gha,mode=max,scope=ai-server
 
+  notes:
+    name: Release notes
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Generate notes when the description was left empty
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.event.release.tag_name }}
+          BODY: ${{ github.event.release.body }}
+        run: |
+          if [ -z "${BODY//[[:space:]]/}" ]; then
+            gh api -X POST "repos/${{ github.repository }}/releases/generate-notes" -f tag_name="$TAG" --jq .body > notes.md
+            gh release edit "$TAG" --repo "${{ github.repository }}" --notes-file notes.md
+          fi
+
+  # Rehearsal behind its own approval; production is only asked once it passed.
+  staging:
+    name: Staging
+    needs: resolve-metadata
+    uses: ./.github/workflows/staging-check.yml
+    with:
+      ref: ${{ needs.resolve-metadata.outputs.tag }}
+    permissions:
+      contents: read
+
   deploy-to-vps:
     name: Deploy to the Contabo VPS
-    needs: [resolve-metadata, push-image]
+    needs: [resolve-metadata, push-image, staging]
     uses: ./.github/workflows/deploy.yml
     with:
       tag: ${{ needs.resolve-metadata.outputs.tag }}
