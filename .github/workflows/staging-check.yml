@@ -1,0 +1,70 @@
+name: Staging check
+# The gate between "tagged" and "production". Approving the `staging` environment starts a rehearsal on the runner itself:
+# the API image is built from the release ref, booted against a fresh PostGIS database (the entrypoint applies every migration)
+# and smoke-tested. Nothing here touches the VPS, Azure or the live database. A failed rehearsal stops the release before
+# production is asked. Also startable by hand to try a branch or tag: Actions > Staging check > Run workflow.
+on:
+  workflow_call:
+    inputs:
+      ref: { type: string, required: true }
+  workflow_dispatch:
+    inputs:
+      ref: { description: 'Tag or branch to rehearse', required: true }
+
+permissions:
+  contents: read
+
+concurrency:
+  group: staging-check-${{ inputs.ref }}
+  cancel-in-progress: false
+
+jobs:
+  rehearse:
+    name: Rehearse ${{ inputs.ref }}
+    runs-on: ubuntu-latest
+    environment: staging
+    timeout-minutes: 25
+    services:
+      db:
+        image: postgis/postgis:16-3.4-alpine
+        env: { POSTGRES_USER: nutrilens, POSTGRES_PASSWORD: staging_only, POSTGRES_DB: nutrilens }
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U nutrilens -d nutrilens" --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: '${{ inputs.ref }}' }
+      - name: Build the API image the way the release does
+        run: |
+          docker build -f apps/api/Dockerfile \
+            --build-arg APP_VERSION="${{ inputs.ref }}" --build-arg APP_REVISION="${GITHUB_SHA}" \
+            --build-arg APP_BUILD_DATE="$(date -u +%Y-%m-%dT%H:%M:%SZ)" -t staging-api .
+      - name: Boot it and smoke-test it
+        run: |
+          set -euo pipefail
+          # Host networking: the database service is published on the runner's localhost.
+          docker run -d --name staging-api --network host \
+            -e NODE_ENV=production -e PORT=8080 \
+            -e DATABASE_URL=postgres://nutrilens:staging_only@127.0.0.1:5432/nutrilens \
+            -e JWT_SECRET=staging-only-staging-only-staging-only-0000 \
+            -e METRICS_TOKEN=staging-only-metrics \
+            -e CORS_ALLOWED_ORIGINS=https://staging.invalid \
+            -e OAUTH_FRONTEND_BASE_URL=https://staging.invalid \
+            -e AI_SERVER_URL=http://127.0.0.1:9 \
+            staging-api
+          fail=0
+          check() { # name url expected-status
+            code=$(curl -s -o /tmp/body -w '%{http_code}' --max-time 5 "$2" || true)
+            if [ "$code" = "$3" ]; then echo "ok   $1 ($code)"; else echo "FAIL $1: wanted $3, got $code"; fail=1; fi
+          }
+          for i in $(seq 1 45); do curl -sf http://127.0.0.1:8080/readyz >/dev/null && break; sleep 2; done
+          check "readyz (database round trip)" http://127.0.0.1:8080/readyz 200
+          check "livez" http://127.0.0.1:8080/livez 200
+          check "app shell" http://127.0.0.1:8080/ 200
+          check "robots.txt" http://127.0.0.1:8080/robots.txt 200
+          check "sitemap.xml" http://127.0.0.1:8080/sitemap.xml 200
+          check "anonymous meal log list is refused" http://127.0.0.1:8080/meal-logs 401
+          got=$(curl -s --max-time 5 http://127.0.0.1:8080/api/info | node -pe "JSON.parse(require('fs').readFileSync(0,'utf8')).version" || true)
+          if [ "$got" = "${{ inputs.ref }}" ]; then echo "ok   reports $got"; else echo "FAIL reports '$got', the release is ${{ inputs.ref }}"; fail=1; fi
+          if [ "$fail" != 0 ]; then docker logs staging-api 2>&1 | tail -40; exit 1; fi
+          echo "STAGING OK"
