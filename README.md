@@ -105,7 +105,7 @@ requirements, and ADRs.
 | Frontend   | React, Vite, TypeScript, Tailwind CSS, React Router, TanStack Query                              |
 | API server | Node.js, TypeScript, Express, PostgreSQL, zod                                                    |
 | AI server  | Python, FastAPI, ONNX Runtime (food-recognition model)                                           |
-| Infra      | Docker per service, Contabo VPS (Caddy + `docker-compose.prod.yml`), private GHCR for images |
+| Infra      | Docker per service, Contabo VPS (Caddy + `docker-compose.prod.yml`), private GHCR for images     |
 
 `apps/api`'s HTTP API is RESTful at Richardson Maturity Model level 3 —
 correct verbs/status codes, `_links` (HATEOAS) on every JSON representation,
