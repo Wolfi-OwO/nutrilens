@@ -8,6 +8,8 @@ first release is cut.
 
 ## [Unreleased]
 
+- No text below 12px ([#335](https://github.com/Wolfi-OwO/nutrilens/pull/335))
+
 - Deploy and backup docs describe the VPS setup ([#334](https://github.com/Wolfi-OwO/nutrilens/pull/334))
 
 - Set the OCI image labels on every image build ([#333](https://github.com/Wolfi-OwO/nutrilens/pull/333))
