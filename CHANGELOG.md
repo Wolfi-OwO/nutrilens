@@ -8,6 +8,8 @@ first release is cut.
 
 ## [Unreleased]
 
+- Push nutrilens images to the private GitHub registry ([#332](https://github.com/Wolfi-OwO/nutrilens/pull/332))
+
 - Added the shared VPS deploy lock to the deploy script ([#326](https://github.com/Wolfi-OwO/nutrilens/pull/326))
 
 - Pull base images from the public ECR mirror ([#330](https://github.com/Wolfi-OwO/nutrilens/pull/330))

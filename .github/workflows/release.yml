@@ -1,11 +1,8 @@
 name: Release
 
 # Publishing a GitHub Release builds apps/api's and apps/ai-server's images
-# and pushes them to the shared Azure Container Registry (globalcr01).
-#
-# The image push uses a scoped ACR token (no Azure AD identity needed) —
-# ACR itself lives in the separate, always-kept `global-utils` resource
-# group, not `nutrilens-rg`.
+# and pushes them to the private GitHub Container Registry (ghcr.io). The
+# workflow's own GITHUB_TOKEN is enough for the push, no stored credential.
 #
 # This workflow used to also roll a new Container App revision on Azure
 # and shift 100% of ITS OWN traffic to it — real production traffic had
@@ -28,6 +25,7 @@ on:
 
 permissions:
   contents: read
+  packages: write
 
 jobs:
   resolve-metadata:
@@ -46,7 +44,7 @@ jobs:
             echo "::error::Could not resolve an image tag from the triggering event."
             exit 1
           fi
-          IMAGE="${{ vars.ACR_NAME }}.azurecr.io/${{ vars.IMAGE_NAME }}"
+          IMAGE="ghcr.io/wolfi-owo/nutrilens"
 
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
           echo "image=${IMAGE}" >> "$GITHUB_OUTPUT"
@@ -54,20 +52,18 @@ jobs:
           echo "Resolved ${IMAGE}:${TAG}"
 
   push-image:
-    name: Push images to ACR
+    name: Push images to GHCR
     runs-on: ubuntu-latest
     needs: resolve-metadata
     steps:
       - uses: actions/checkout@v7
 
-      # Scoped ACR token (push-only, revocable, shared across projects on
-      # globalcr01) — no Azure AD identity or OIDC login needed for this job.
-      - name: Log in to ACR
+      - name: Log in to GHCR
         uses: docker/login-action@v4
         with:
-          registry: ${{ vars.ACR_NAME }}.azurecr.io
-          username: ${{ secrets.ACR_PUSH_USERNAME }}
-          password: ${{ secrets.ACR_PUSH_PASSWORD }}
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
@@ -79,7 +75,7 @@ jobs:
           file: apps/api/Dockerfile
           push: true
           # Plain single-platform manifest, not an OCI index — see
-          # portfolio-webpage's release.yml for why (an ACR cleanup that
+          # portfolio-webpage's release.yml for why (a registry cleanup that
           # reaps untagged children took production down there once).
           provenance: false
           sbom: false
@@ -103,8 +99,8 @@ jobs:
           provenance: false
           sbom: false
           tags: |
-            ${{ vars.ACR_NAME }}.azurecr.io/${{ vars.AI_SERVER_IMAGE_NAME }}:${{ needs.resolve-metadata.outputs.tag }}
-            ${{ vars.ACR_NAME }}.azurecr.io/${{ vars.AI_SERVER_IMAGE_NAME }}:latest
+            ghcr.io/wolfi-owo/nutrilens-ai-server:${{ needs.resolve-metadata.outputs.tag }}
+            ghcr.io/wolfi-owo/nutrilens-ai-server:latest
           cache-from: type=gha,scope=ai-server
           cache-to: type=gha,mode=max,scope=ai-server
 
