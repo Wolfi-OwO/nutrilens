@@ -84,8 +84,8 @@ user.
 `apps/api` (serving the built `apps/frontend` from the same container) and
 `apps/ai-server` run behind Caddy on a Contabo VPS, via
 `docker-compose.prod.yml` at `/opt/nutrilens`. That replaced the original
-Azure PaaS hosting in the 2026-09 migration; only the image push to the
-shared Azure Container Registry (globalcr01) survives from that pipeline
+Azure PaaS hosting in the 2026-09 migration. Images are built in CI and pushed
+to the private GitHub Container Registry
 (see [`.github/workflows/release.yml`](.github/workflows/release.yml)).
 
 [`ui-prototype/`](ui-prototype/) is retired — a static, hardcoded-data
@@ -105,7 +105,7 @@ requirements, and ADRs.
 | Frontend   | React, Vite, TypeScript, Tailwind CSS, React Router, TanStack Query                              |
 | API server | Node.js, TypeScript, Express, PostgreSQL, zod                                                    |
 | AI server  | Python, FastAPI, ONNX Runtime (food-recognition model)                                           |
-| Infra      | Docker per service, Contabo VPS (Caddy + `docker-compose.prod.yml`), shared ACR for image pushes |
+| Infra      | Docker per service, Contabo VPS (Caddy + `docker-compose.prod.yml`), private GHCR for images     |
 
 `apps/api`'s HTTP API is RESTful at Richardson Maturity Model level 3 —
 correct verbs/status codes, `_links` (HATEOAS) on every JSON representation,

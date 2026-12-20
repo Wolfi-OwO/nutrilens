@@ -29,18 +29,15 @@ one:
 - **p95/p99 latency** (same metric, "Latency" panel) — a regression here
   usually means a new N+1 query or a slow migration that didn't show up
   against the smaller local/test dataset.
-- **Azure Container Apps revision health** — both `nutrilens` and
-  `nutrilens-ai-server`:
+- **Blue/green slots** on the VPS: after the roll-out exactly one slot per
+  service should be running, and it should carry the new image tag:
 
   ```bash
-  az containerapp revision list -g nutrilens-rg -n nutrilens \
-    --query "[].{name:name, active:properties.active, traffic:properties.trafficWeight, replicas:properties.replicas}" -o table
+  ssh deploy@<vps> 'docker ps --format "{{.Names}}\t{{.Image}}" | grep nutrilens'
   ```
 
-  The new revision should be the only one at 100% traffic; the previous one
-  should sit at 0% traffic / 0 replicas (a free rollback point, not cost —
-  see `azure-container-apps.md`), not accumulate as a third or fourth
-  still-serving revision.
+  A leftover second slot means the switch did not finish; the deploy job log
+  says why.
 
 - **Dependabot / CodeQL / Trivy** — check the Security tab for anything new
   that a release's dependency bump might have introduced.

@@ -8,8 +8,8 @@ Accepted
 
 `apps/ai-server` needs a model that takes a food photo and returns one or
 more food-item predictions with a confidence score, cheaply enough to run on
-a CPU-only, scale-to-zero Azure Container App (see
-`organizational/deploy/azure-container-apps.md` and issue #111) — a GPU
+a CPU-only, scale-to-zero Azure Container App (the hosting at the time of
+this decision, since moved to a VPS; issue #111) — a GPU
 instance or an always-warm replica isn't in budget for a hobby-scale project
 (ADR-0002 in `lattice`'s own docs: "not an enterprise app").
 

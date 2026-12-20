@@ -1,5 +1,7 @@
 # Load testing (2026-08-10)
 
+> Historical: this run targeted the former Azure Container Apps hosting. The service now runs on a VPS, so the scale-rule numbers below no longer apply; the latency findings still describe the model.
+
 Validates `apps/ai-server`'s `/predict` — the compute-heavy, food-recognition
 path — under realistic concurrent load, and tunes production's scale
 settings from the result rather than a guess.

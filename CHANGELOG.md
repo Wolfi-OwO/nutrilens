@@ -8,6 +8,8 @@ first release is cut.
 
 ## [Unreleased]
 
+- Deploy and backup docs describe the VPS setup ([#334](https://github.com/Wolfi-OwO/nutrilens/pull/334))
+
 - Set the OCI image labels on every image build ([#333](https://github.com/Wolfi-OwO/nutrilens/pull/333))
 
 - Push nutrilens images to the private GitHub registry ([#332](https://github.com/Wolfi-OwO/nutrilens/pull/332))
