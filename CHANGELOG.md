@@ -8,6 +8,8 @@ first release is cut.
 
 ## [Unreleased]
 
+- Sync the version files from the release tag ([#336](https://github.com/Wolfi-OwO/nutrilens/pull/336))
+
 - No text below 12px ([#335](https://github.com/Wolfi-OwO/nutrilens/pull/335))
 
 - Deploy and backup docs describe the VPS setup ([#334](https://github.com/Wolfi-OwO/nutrilens/pull/334))
