@@ -192,8 +192,8 @@ html {
        order of magnitude from a heading, not the next step up from it.
        Each token keeps the clamp() fluid form: min at mobile, max at
        desktop, interpolated on viewport width. */
-    --font-2xs: clamp(0.7143rem, 0.7005rem + 0.0481vw, 0.75rem); /* 10 -> 10.5px at a 14px root */
-    --font-xs: clamp(0.7857rem, 0.772rem + 0.0481vw, 0.8214rem); /* 11 -> 11.5px at a 14px root */
+    --font-2xs: clamp(0.8571rem, 0.8434rem + 0.0481vw, 0.8929rem); /* 12 -> 12.5px at a 14px root, the readable minimum */
+    --font-xs: clamp(0.8929rem, 0.8791rem + 0.0481vw, 0.9286rem); /* 12.5 -> 13px at a 14px root */
     --font-sm: clamp(0.8571rem, 0.8434rem + 0.0481vw, 0.8929rem); /* 12 -> 12.5px at a 14px root */
     --font-md: clamp(0.9286rem, 0.9148rem + 0.0481vw, 0.9643rem); /* 13 -> 13.5px at a 14px root */
     --font-lg: clamp(1.0714rem, 1.044rem + 0.0962vw, 1.1429rem); /* 15 -> 16px at a 14px root */

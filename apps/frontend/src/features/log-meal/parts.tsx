@@ -256,7 +256,7 @@ export function NutrientStat({
     return (
         <div className="flex flex-col items-center gap-1 rounded-lg bg-card/70 py-2">
             <span className={cn('h-1.5 w-5 rounded-full', colorClass)} aria-hidden="true" />
-            <dt className="text-[10px] font-semibold text-muted-foreground">
+            <dt className="text-xs font-semibold text-muted-foreground">
                 <FormattedMessage id={labelId} />
             </dt>
             <dd className="font-mono text-sm font-semibold tabular-nums text-foreground">
