@@ -87,6 +87,18 @@ jobs:
             VCS_REF=${{ github.sha }}
             BUILD_DATE=${{ needs.resolve-metadata.outputs.build_date }}
             APP_SOURCE=${{ github.server_url }}/${{ github.repository }}
+          labels: |
+            org.opencontainers.image.title=NutriLens
+            org.opencontainers.image.description=Meal logging with AI-assisted photo recognition
+            org.opencontainers.image.url=https://nutrilens.woofi-developments.at
+            org.opencontainers.image.documentation=https://github.com/Wolfi-OwO/nutrilens#readme
+            org.opencontainers.image.source=https://github.com/Wolfi-OwO/nutrilens
+            org.opencontainers.image.vendor=Woofi Developments
+            org.opencontainers.image.authors=Wolfi-OwO
+            org.opencontainers.image.licenses=MIT
+            org.opencontainers.image.version=${{ needs.resolve-metadata.outputs.tag }}
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.created=${{ needs.resolve-metadata.outputs.build_date }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
@@ -101,6 +113,18 @@ jobs:
           tags: |
             ghcr.io/wolfi-owo/nutrilens-ai-server:${{ needs.resolve-metadata.outputs.tag }}
             ghcr.io/wolfi-owo/nutrilens-ai-server:latest
+          labels: |
+            org.opencontainers.image.title=NutriLens AI Server
+            org.opencontainers.image.description=Food-recognition inference service of NutriLens, kept apart from user data
+            org.opencontainers.image.url=https://nutrilens.woofi-developments.at
+            org.opencontainers.image.documentation=https://github.com/Wolfi-OwO/nutrilens#readme
+            org.opencontainers.image.source=https://github.com/Wolfi-OwO/nutrilens
+            org.opencontainers.image.vendor=Woofi Developments
+            org.opencontainers.image.authors=Wolfi-OwO
+            org.opencontainers.image.licenses=MIT
+            org.opencontainers.image.version=${{ needs.resolve-metadata.outputs.tag }}
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.created=${{ needs.resolve-metadata.outputs.build_date }}
           cache-from: type=gha,scope=ai-server
           cache-to: type=gha,mode=max,scope=ai-server
 
