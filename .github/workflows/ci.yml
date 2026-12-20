@@ -115,6 +115,8 @@ jobs:
 
       # npm workspaces: installed from the repo root so apps/api's
       # dependencies resolve the same way they do locally.
+      - name: Version files agree
+        run: node scripts/check-version-sync.mjs
       - name: Install
         run: npm ci
 

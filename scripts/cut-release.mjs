@@ -49,7 +49,11 @@ if (previousVersion === version) {
 }
 
 const versionedFiles = [
-    { path: rootPkgPath, pattern: `"version": "${previousVersion}"`, replacement: `"version": "${version}"` },
+    {
+        path: rootPkgPath,
+        pattern: `"version": "${previousVersion}"`,
+        replacement: `"version": "${version}"`,
+    },
     {
         path: 'apps/api/package.json',
         pattern: `"version": "${previousVersion}"`,
@@ -76,7 +80,9 @@ const versionedFiles = [
 for (const { path, pattern, replacement } of versionedFiles) {
     const contents = readFileSync(path, 'utf8');
     if (!contents.includes(pattern)) {
-        console.error(`${path}: expected to find ${JSON.stringify(pattern)} — not bumped, fix by hand and re-run.`);
+        console.error(
+            `${path}: expected to find ${JSON.stringify(pattern)} — not bumped, fix by hand and re-run.`,
+        );
         process.exit(1);
     }
     writeFileSync(path, contents.replace(pattern, replacement));
