@@ -8,6 +8,8 @@ first release is cut.
 
 ## [Unreleased]
 
+- OCI labels in the remaining Dockerfiles ([#338](https://github.com/Wolfi-OwO/nutrilens/pull/338))
+
 - Reuse the previous AI server image when it did not change ([#337](https://github.com/Wolfi-OwO/nutrilens/pull/337))
 
 - Sync the version files from the release tag ([#336](https://github.com/Wolfi-OwO/nutrilens/pull/336))
