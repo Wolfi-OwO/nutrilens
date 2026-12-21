@@ -8,6 +8,8 @@ first release is cut.
 
 ## [Unreleased]
 
+- Persistent staging deployed from every green main commit ([#339](https://github.com/Wolfi-OwO/nutrilens/pull/339))
+
 - Reuse the previous AI server image when it did not change ([#337](https://github.com/Wolfi-OwO/nutrilens/pull/337))
 
 - Sync the version files from the release tag ([#336](https://github.com/Wolfi-OwO/nutrilens/pull/336))
