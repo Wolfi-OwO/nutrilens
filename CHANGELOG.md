@@ -8,6 +8,8 @@ first release is cut.
 
 ## [Unreleased]
 
+- Bumped es-toolkit to the patched release ([#341](https://github.com/Wolfi-OwO/nutrilens/pull/341))
+
 - OCI labels in the remaining Dockerfiles ([#338](https://github.com/Wolfi-OwO/nutrilens/pull/338))
 
 - Reuse the previous AI server image when it did not change ([#337](https://github.com/Wolfi-OwO/nutrilens/pull/337))
