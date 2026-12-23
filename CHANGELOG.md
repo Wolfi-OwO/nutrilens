@@ -8,6 +8,8 @@ first release is cut.
 
 ## [Unreleased]
 
+- Staging stops after a release goes live ([#342](https://github.com/Wolfi-OwO/nutrilens/pull/342))
+
 - Persistent staging deployed from every green main commit ([#339](https://github.com/Wolfi-OwO/nutrilens/pull/339))
 
 - OCI labels in the remaining Dockerfiles ([#338](https://github.com/Wolfi-OwO/nutrilens/pull/338))
