@@ -1,6 +1,6 @@
 {
   "name": "@nutrilens/api",
-  "version": "0.19.5",
+  "version": "0.19.6",
   "private": true,
   "type": "module",
   "description": "Main application server: authentication, diet plans, meal logs, and the client used by the frontend. Delegates food-photo analysis to apps/ai-server.",
