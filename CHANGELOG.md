@@ -8,6 +8,8 @@ first release is cut.
 
 ## [Unreleased]
 
+- Filled the legal dates and stated that no trade licence is held ([#346](https://github.com/Wolfi-OwO/nutrilens/pull/346))
+
 - switched the views badge to the visitor count that leaves me out ([#324](https://github.com/Wolfi-OwO/nutrilens/pull/324))
 
 - added an anonymous views counter badge ([#322](https://github.com/Wolfi-OwO/nutrilens/pull/322))
