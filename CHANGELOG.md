@@ -8,6 +8,8 @@ first release is cut.
 
 ## [Unreleased]
 
+- Filled the legal dates and stated that no trade licence is held ([#347](https://github.com/Wolfi-OwO/nutrilens/pull/347))
+
 - Nutrilens description shortened for search results ([#344](https://github.com/Wolfi-OwO/nutrilens/pull/344))
 
 - Oversized or malformed JSON bodies answer 413 and 400 ([#343](https://github.com/Wolfi-OwO/nutrilens/pull/343))
