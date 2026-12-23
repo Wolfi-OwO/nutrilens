@@ -8,6 +8,8 @@ first release is cut.
 
 ## [Unreleased]
 
+- Nutrilens description shortened for search results ([#344](https://github.com/Wolfi-OwO/nutrilens/pull/344))
+
 - Oversized or malformed JSON bodies answer 413 and 400 ([#343](https://github.com/Wolfi-OwO/nutrilens/pull/343))
 
 - Staging stops after a release goes live ([#342](https://github.com/Wolfi-OwO/nutrilens/pull/342))
