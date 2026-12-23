@@ -8,7 +8,7 @@ first release is cut.
 
 ## [Unreleased]
 
-- Bumped es-toolkit to the patched release ([#341](https://github.com/Wolfi-OwO/nutrilens/pull/341))
+- Persistent staging deployed from every green main commit ([#339](https://github.com/Wolfi-OwO/nutrilens/pull/339))
 
 - OCI labels in the remaining Dockerfiles ([#338](https://github.com/Wolfi-OwO/nutrilens/pull/338))
 
