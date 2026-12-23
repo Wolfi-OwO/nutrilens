@@ -1,0 +1,109 @@
+name: Staging from main
+# GitLab-flow lineup: pull request -> merge to main -> CI (every check plus the `testing` environment) -> this workflow deploys
+# that exact commit to the persistent staging stack -> a release publishes it to production (release.yml, owner gate).
+# Runs only when CI finished green for a push to main, so staging never gets a commit that failed its tests.
+# The commit hash is the ID everywhere: image tag main-<7 hex>, version label the same, /api/info revision = full sha.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      sha: { description: 'Commit on main to deploy (default: the branch head)', required: false }
+
+permissions: { contents: read }
+
+concurrency:
+  group: staging-main
+  cancel-in-progress: false
+
+jobs:
+  decide:
+    name: Decide
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push') }}
+    runs-on: ubuntu-latest
+    outputs:
+      sha: ${{ steps.d.outputs.sha }}
+      tag: ${{ steps.d.outputs.tag }}
+      built: ${{ steps.d.outputs.built }}
+    steps:
+      - id: d
+        env:
+          SHA: ${{ inputs.sha || github.event.workflow_run.head_sha || github.sha }}
+        run: |
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+          echo "tag=main-${SHA::7}" >> "$GITHUB_OUTPUT"
+          echo "built=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
+
+  package:
+    name: Package
+    needs: decide
+    runs-on: ubuntu-latest
+    permissions: { contents: read, packages: write }
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: '${{ needs.decide.outputs.sha }}' }
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: apps/api/Dockerfile
+          push: true
+          provenance: false
+          sbom: false
+          tags: ghcr.io/wolfi-owo/nutrilens:${{ needs.decide.outputs.tag }}
+          build-args: |
+            APP_VERSION=${{ needs.decide.outputs.tag }}
+            VCS_REF=${{ needs.decide.outputs.sha }}
+            BUILD_DATE=${{ needs.decide.outputs.built }}
+            APP_SOURCE=${{ github.server_url }}/${{ github.repository }}
+          labels: |
+            org.opencontainers.image.title=NutriLens
+            org.opencontainers.image.description=Meal logging with AI-assisted photo recognition
+            org.opencontainers.image.url=https://nutrilens.woofi-developments.at
+            org.opencontainers.image.documentation=https://github.com/Wolfi-OwO/nutrilens#readme
+            org.opencontainers.image.source=https://github.com/Wolfi-OwO/nutrilens
+            org.opencontainers.image.vendor=Woofi Developments
+            org.opencontainers.image.authors=Wolfi-OwO
+            org.opencontainers.image.licenses=MIT
+            org.opencontainers.image.version=${{ needs.decide.outputs.tag }}
+            org.opencontainers.image.revision=${{ needs.decide.outputs.sha }}
+            org.opencontainers.image.created=${{ needs.decide.outputs.built }}
+          cache-from: type=gha
+
+  staging:
+    name: Staging
+    needs: [decide, package]
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - name: Install the staging key and the pinned host key
+        env:
+          KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          (umask 077; printf '%s\n' "$KEY" > ~/.ssh/staging_key)
+          printf '%s\n' "$HOSTS" >> ~/.ssh/known_hosts
+      - name: Deploy that commit and smoke-test it
+        env:
+          TARGET: ${{ vars.DEPLOY_USER }}@${{ vars.DEPLOY_HOST }}
+          TAG: ${{ needs.decide.outputs.tag }}
+          SHA: ${{ needs.decide.outputs.sha }}
+        run: ssh -i ~/.ssh/staging_key -o IdentitiesOnly=yes "$TARGET" "deploy api=$TAG version=$TAG revision=$SHA"
+      - name: Check the public staging address reports this commit
+        env:
+          SHA: ${{ needs.decide.outputs.sha }}
+        run: |
+          for i in $(seq 1 15); do
+            body=$(curl -s https://staging.nutrilens.woofi-developments.at/api/info || true)
+            case "$body" in *"$SHA"*) echo "staging reports $SHA"; exit 0 ;; esac
+            sleep 4
+          done
+          echo "staging did not report $SHA (last: $body)" >&2; exit 1
