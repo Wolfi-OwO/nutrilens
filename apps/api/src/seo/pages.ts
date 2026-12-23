@@ -17,7 +17,7 @@ export const PAGES: Readonly<Record<string, PageMeta>> = {
     '/': {
         title: 'NutriLens: Log meals from a photo, track calories and macros',
         description:
-            'Photograph your meal, check the AI estimate and track calories and macros against a diet plan. Own food database on USDA data, meal photos stripped of location data.',
+            'Photograph a meal, check the AI estimate and track calories and macros against your diet plan. Location data is removed from meal photos.',
         heading: 'Log a meal from a photo. Stay on your plan.',
         intro: 'NutriLens estimates the food and its nutrition from a picture. You check the numbers and save, and your diet plan shows what is left for the day.',
         lang: 'en',
