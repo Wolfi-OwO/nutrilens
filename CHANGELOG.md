@@ -8,6 +8,8 @@ first release is cut.
 
 ## [Unreleased]
 
+- chore(deps): bump es-toolkit from 1.50.0 to 1.54.0 ([#340](https://github.com/Wolfi-OwO/nutrilens/pull/340))
+
 - OCI labels in the remaining Dockerfiles ([#338](https://github.com/Wolfi-OwO/nutrilens/pull/338))
 
 - Reuse the previous AI server image when it did not change ([#337](https://github.com/Wolfi-OwO/nutrilens/pull/337))
