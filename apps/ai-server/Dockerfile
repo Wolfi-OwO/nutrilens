@@ -16,6 +16,20 @@ RUN pip install --no-cache-dir .
 RUN python -c "from ai_server.model import get_classifier; get_classifier()"
 
 FROM public.ecr.aws/docker/library/python:3.11-slim AS runtime
+
+ARG APP_VERSION=dev
+ARG APP_REVISION=
+ARG APP_BUILD_DATE=
+ARG OCI_SOURCE="https://github.com/Wolfi-OwO/nutrilens"
+LABEL org.opencontainers.image.title="nutrilens-ai-server" \
+    org.opencontainers.image.description="Nutrilens AI server: meal photo recognition" \
+    org.opencontainers.image.vendor="Wolfi-OwO" \
+    org.opencontainers.image.source="${OCI_SOURCE}" \
+    org.opencontainers.image.url="${OCI_SOURCE}" \
+    org.opencontainers.image.licenses="MIT" \
+    org.opencontainers.image.version="${APP_VERSION}" \
+    org.opencontainers.image.revision="${APP_REVISION}" \
+    org.opencontainers.image.created="${APP_BUILD_DATE}"
 WORKDIR /app
 
 # OS packages and the packaging tools that ship in the base image are upgraded so the image scan only reports what the app itself adds.
