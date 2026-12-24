@@ -14,7 +14,7 @@ export const Input = React.forwardRef<
             // nothing here read it. Tailwind's built-in aria-invalid variant
             // wires the existing prop to a solid destructive border/ring rather
             // than adding a second invalid-tracking mechanism.
-            'flex h-11 w-full rounded-md border border-input bg-card px-3.5 py-2 text-sm transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:focus-visible:ring-destructive',
+            'flex h-11 pointer-coarse:min-h-[44px] w-full rounded-md border border-input bg-card px-3.5 py-2 text-sm transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:focus-visible:ring-destructive',
             className,
         )}
         ref={ref}

@@ -60,7 +60,7 @@ export function KeyTile({
                         <FormattedMessage id="dashboard.mealCount" values={{ count: mealCount }} />
                     </p>
                 </div>
-                <p className="font-mono text-sm tabular-nums text-muted-foreground">
+                <p className="text-sm tabular-nums text-muted-foreground">
                     <FormattedMessage
                         id="dashboard.consumedOfTarget"
                         values={{ consumed, target }}
@@ -191,7 +191,7 @@ export function CapacityBar({
                             aria-hidden="true"
                         />
                         <FormattedMessage id={`dashboard.meal.${s.type}`} />
-                        <span className="font-mono tabular-nums">
+                        <span className="tabular-nums">
                             <FormattedMessage
                                 id="unit.kcal"
                                 values={{ value: Math.round(s.kcal) }}
@@ -206,7 +206,7 @@ export function CapacityBar({
                             aria-hidden="true"
                         />
                         <FormattedMessage id="water.drinksKcal" />
-                        <span className="font-mono tabular-nums">
+                        <span className="tabular-nums">
                             <FormattedMessage
                                 id="unit.kcal"
                                 values={{ value: Math.round(drinksKcal) }}
@@ -221,7 +221,7 @@ export function CapacityBar({
                             aria-hidden="true"
                         />
                         <FormattedMessage id="dashboard.remaining" />
-                        <span className="font-mono tabular-nums">
+                        <span className="tabular-nums">
                             <FormattedMessage
                                 id="unit.kcal"
                                 values={{ value: Math.round(remaining) }}
@@ -283,7 +283,7 @@ export function WeekSparkline({
                 // is the width that actually reaches both edges.
                 <div className="-mx-5 h-28 w-[calc(100%+2.5rem)]">
                     <ResponsiveContainer width="100%" height="100%">
-                        <AreaChart data={trend} margin={{ top: 4, right: 2, left: 2, bottom: 0 }}>
+                        <AreaChart data={trend} margin={{ top: 6, right: 8, left: 8, bottom: 0 }}>
                             <defs>
                                 <linearGradient id="dashWeekArea" x1="0" y1="0" x2="0" y2="1">
                                     <stop offset="0%" stopColor="var(--accent)" stopOpacity={0.3} />
@@ -371,7 +371,7 @@ export function WeekSparkline({
                     <p className="text-2xs font-medium text-muted-foreground">
                         <FormattedMessage id="dashboard.weekTotal" values={{ days: WEEK_DAYS }} />
                     </p>
-                    <p className="mt-0.5 font-mono text-sm font-semibold tabular-nums text-foreground">
+                    <p className="mt-0.5 text-sm font-semibold tabular-nums text-foreground">
                         <FormattedNumber value={total} />
                     </p>
                 </div>
@@ -379,7 +379,7 @@ export function WeekSparkline({
                     <p className="text-2xs font-medium text-muted-foreground">
                         <FormattedMessage id="dashboard.daysLogged" />
                     </p>
-                    <p className="mt-0.5 font-mono text-sm font-semibold tabular-nums text-foreground">
+                    <p className="mt-0.5 text-sm font-semibold tabular-nums text-foreground">
                         <FormattedMessage
                             id="dashboard.daysLoggedValue"
                             values={{ logged: loggedDays, total: WEEK_DAYS }}
@@ -472,7 +472,7 @@ export function MacroTile({
                     <p className="text-2xs font-medium text-muted-foreground">
                         <FormattedMessage id="macro.totalLabel" />
                     </p>
-                    <p className="font-mono text-sm font-semibold tabular-nums text-foreground">
+                    <p className="text-sm font-semibold tabular-nums text-foreground">
                         <FormattedMessage
                             id="macro.barValue"
                             values={{
@@ -503,8 +503,8 @@ export function StatTile({
     children: React.ReactNode;
 }) {
     return (
-        <Card className="flex flex-col p-4">
-            <div className="flex items-center gap-2">
+        <Card className="flex min-w-0 flex-col justify-between p-3 sm:p-4">
+            <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center">
                 <span
                     className={cn(
                         'flex h-7 w-7 shrink-0 items-center justify-center rounded-md',
@@ -517,7 +517,7 @@ export function StatTile({
                     <FormattedMessage id={titleId} />
                 </span>
             </div>
-            <div className="mt-2 flex-1">{children}</div>
+            <div className="mt-2 sm:mt-4">{children}</div>
         </Card>
     );
 }

@@ -56,7 +56,10 @@ export function DistributionBar({
         { key: 'fat', pct: (fat / total) * 100, className: 'bg-chart-fat' },
     ].filter((s) => s.pct > 0);
     return (
-        <div className="seg-seam flex h-2 w-24 overflow-hidden rounded-full" aria-hidden="true">
+        <div
+            className="seg-seam flex h-2 w-10 overflow-hidden sm:w-24 rounded-full"
+            aria-hidden="true"
+        >
             {segments.map((s) => (
                 <div
                     key={s.key}
@@ -73,7 +76,7 @@ export function DistributionBar({
 // dashboard's hatch-fill treatment for the same "über Ziel" concept.
 export function macroCellClassName(value: number, target: number | null): string {
     return cn(
-        'text-right font-mono text-sm tabular-nums text-foreground',
+        'whitespace-nowrap text-right text-sm tabular-nums text-foreground',
         target !== null && value > target && 'font-bold text-destructive-strong',
     );
 }
@@ -115,7 +118,7 @@ export function MacroTable({
                     </p>
                 ) : (
                     <div className="max-h-[26rem] overflow-y-auto rounded-lg border border-border">
-                        <Table>
+                        <Table className="[&_td]:px-2 [&_td]:whitespace-nowrap [&_th]:px-2 sm:[&_td]:px-4 sm:[&_th]:px-4">
                             <TableHeader className="sticky top-0 bg-card">
                                 <TableRow>
                                     <TableHead>

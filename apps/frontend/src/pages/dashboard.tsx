@@ -172,7 +172,7 @@ export default function DashboardPage() {
                             </CardContent>
                         </Card>
                     </div>
-                    <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+                    <div className="grid grid-cols-3 gap-3 sm:gap-4 lg:items-start lg:grid-cols-[1.6fr_1fr_1fr_1fr] [&>:first-child]:col-span-3 lg:[&>:first-child]:col-span-1">
                         {[0, 1, 2, 3].map((i) => (
                             <Card key={i}>
                                 <CardContent className="flex flex-col gap-2 p-4">
@@ -246,7 +246,7 @@ export default function DashboardPage() {
                         />
                     </div>
 
-                    <div className="grid grid-cols-2 items-start gap-4 sm:grid-cols-4">
+                    <div className="grid grid-cols-3 gap-3 sm:gap-4 lg:items-start lg:grid-cols-[1.6fr_1fr_1fr_1fr] [&>:first-child]:col-span-3 lg:[&>:first-child]:col-span-1">
                         <WaterCard
                             glasses={waterGlasses}
                             onAdd={addGlass}

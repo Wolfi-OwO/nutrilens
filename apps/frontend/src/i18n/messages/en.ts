@@ -279,8 +279,7 @@ export default {
     'calorieRing.over': 'kcal over',
 
     'water.title': 'Hydration',
-    'water.summary':
-        '{glasses, number} / {target, number} glasses · {percent, number, percent} of goal',
+    'water.summary': 'of {target, number} glasses · {percent, number, percent} of goal',
     'water.add': 'Add',
     'water.remove': 'Remove',
     'water.addLabel': 'Add glass',
@@ -312,8 +311,8 @@ export default {
     // --- log meal ---
     'logMeal.title': 'Log a meal',
     'logMeal.subtitle.idle':
-        'Snap a photo and the AI-detection server identifies it, or search the food catalogue yourself.',
-    'logMeal.subtitle.analyzing': 'Your photo is with the AI-detection server.',
+        'Snap a photo and NutriLens identifies the food, or search the catalogue yourself.',
+    'logMeal.subtitle.analyzing': 'Working out what is on your plate.',
     'logMeal.subtitle.reviewing': 'Check the numbers, then confirm. Nothing is saved until you do.',
     'logMeal.stage.label': 'Logging progress',
     'logMeal.stage.capture': 'Capture',
@@ -321,7 +320,8 @@ export default {
     'logMeal.stage.review': 'Review',
     'logMeal.dropzone.idle': 'Take or upload a photo',
     'logMeal.dropzone.dragging': 'Drop it here',
-    'logMeal.dropzone.hint': 'Drag a photo in, or tap to choose one',
+    'logMeal.dropzone.hint': 'Drag a photo in, or click to choose one',
+    'logMeal.dropzone.hintTouch': 'From your camera or your gallery',
     'logMeal.useCamera': 'Use camera',
     'logMeal.enterManually': 'Enter it manually',
     'logMeal.analyzing': 'Analyzing your photo…',

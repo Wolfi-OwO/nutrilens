@@ -322,7 +322,7 @@ export function ShopPicker({ value, onChange, recentChains, fromMemory }: ShopPi
                             // aria-label carries the item it clears; a bare "Clear" would read
                             // identically to every other clear button on the page.
                             aria-label={intl.formatMessage({ id: 'shop.clear' })}
-                            className="flex h-11 w-11 items-center justify-center rounded-md text-muted-foreground transition-colors hover:text-destructive focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
+                            className="flex h-11 pointer-coarse:min-h-[44px] w-11 pointer-coarse:min-w-[44px] items-center justify-center rounded-md text-muted-foreground transition-colors hover:text-destructive focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
                         >
                             <X size={16} strokeWidth={2} />
                         </button>
@@ -591,9 +591,7 @@ function ChainGroup({
 }) {
     return (
         <div>
-            <p className="mb-1.5 text-xs font-semibold text-muted-foreground">
-                {title}
-            </p>
+            <p className="mb-1.5 text-xs font-semibold text-muted-foreground">{title}</p>
             <ul className="max-h-64 overflow-y-auto rounded-lg border border-border">
                 {chains.map((chain) => (
                     <li key={chain.id} className="border-b border-border last:border-0">
@@ -605,7 +603,7 @@ function ChainGroup({
                             aria-current={chain.code === selectedCode ? true : undefined}
                             onClick={() => onSelect(chain)}
                             className={cn(
-                                'flex min-h-11 w-full items-center gap-3 px-3.5 py-2 text-left text-sm transition-colors',
+                                'flex min-h-11 pointer-coarse:min-h-[44px] w-full items-center gap-3 px-3.5 py-2 text-left text-sm transition-colors',
                                 chain.code === selectedCode ? 'bg-secondary' : 'hover:bg-muted',
                             )}
                         >
@@ -614,7 +612,7 @@ function ChainGroup({
                             </span>
                             {/* A branch count, deliberately not an assortment claim — this
                   says how many shops exist, never what any of them stocks. */}
-                            <span className="shrink-0 font-mono text-xs tabular-nums text-muted-foreground">
+                            <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
                                 <FormattedMessage
                                     id="shop.branchCount"
                                     values={{ count: chain.storeCount }}
@@ -671,7 +669,7 @@ function BranchStep({
                 <button
                     type="button"
                     onClick={onBack}
-                    className="-ml-2 flex min-h-11 items-center gap-1.5 rounded-md px-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                    className="-ml-2 flex min-h-11 pointer-coarse:min-h-[44px] items-center gap-1.5 rounded-md px-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                 >
                     <ChevronLeft size={16} strokeWidth={2} aria-hidden="true" />
                     <FormattedMessage id="shop.allChainsBack" />
@@ -727,7 +725,7 @@ function BranchStep({
                                         type="button"
                                         data-shop-option
                                         onClick={() => onPickStore(store)}
-                                        className="flex min-h-11 w-full flex-col justify-center gap-0.5 px-3.5 py-2 text-left text-sm transition-colors hover:bg-muted"
+                                        className="flex min-h-11 pointer-coarse:min-h-[44px] w-full flex-col justify-center gap-0.5 px-3.5 py-2 text-left text-sm transition-colors hover:bg-muted"
                                     >
                                         <span className="font-medium text-foreground">
                                             {label ?? chain.name}
@@ -901,7 +899,7 @@ function NearbyList({
                             type="button"
                             data-shop-option
                             onClick={() => onPickStore(store)}
-                            className="flex min-h-11 w-full items-center gap-3 px-3.5 py-2 text-left text-sm transition-colors hover:bg-muted"
+                            className="flex min-h-11 pointer-coarse:min-h-[44px] w-full items-center gap-3 px-3.5 py-2 text-left text-sm transition-colors hover:bg-muted"
                         >
                             <span className="min-w-0 flex-1">
                                 <span className="block truncate font-medium text-foreground">
@@ -915,7 +913,7 @@ function NearbyList({
                                     </span>
                                 )}
                             </span>
-                            <span className="shrink-0 font-mono text-xs tabular-nums text-muted-foreground">
+                            <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
                                 {formatDistance(store.distanceM, intl)}
                             </span>
                         </button>
