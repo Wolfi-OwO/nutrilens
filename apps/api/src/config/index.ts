@@ -21,8 +21,15 @@ export const config = {
      * Remote targets get sslmode=verify-full pinned onto them; see
      * lib/database-url.ts for why that can't be left to the environment. */
     databaseUrl: process.env.DATABASE_URL ? pinVerifyFullSsl(process.env.DATABASE_URL) : undefined,
-    /** Maximum number of connections in the pool. Default 20; e2e tests override to 30. */
-    databasePoolMax: Number(process.env.DATABASE_POOL_MAX) || 20,
+    /**
+     * Connections per API process. The database allows max_connections=40, 3 of them reserved for superusers, so 37
+     * are ours. A deploy runs up to 5 processes at once (4 autoscaled replicas of the old slot plus the new one):
+     * 5 x 6 = 30, leaving 7 for migrations, backups and psql. The old default of 20 answered 500 (error 53300) as
+     * soon as a second replica got busy. Requests beyond the pool wait in line. E2e tests override to 30.
+     */
+    databasePoolMax: Number(process.env.DATABASE_POOL_MAX) || 6,
+    /** How long a request waits for a pool connection (queue and connect) before it is answered 503. */
+    databaseConnectTimeoutMs: Number(process.env.DATABASE_CONNECT_TIMEOUT_MS) || 5000,
     /** Secret used to sign session JWTs. No default — there's no safe one. */
     jwtSecret: process.env.JWT_SECRET,
     /** `jsonwebtoken`'s `expiresIn` — a number of seconds, or a vercel/ms string like `1h`. */

@@ -82,3 +82,15 @@ for the same latency) is the better setting.
 
 The stress-test job and its dedicated `ai-server` revision are deleted after
 each run — nothing from this process is meant to persist.
+
+## Local load check (`npm run load-check`)
+
+Needs Docker only. It builds the API image, limits each replica to 1 CPU and 256 MB, gives the database
+`max_connections=40` and drives 50 to 1000 signed-in users without think time against 1, 4 and 5 replicas.
+It fails on any 500, on any 503 with 4 or 5 replicas, and when more than 30 connections are open.
+`DB_DELAY_MS=5` adds the network delay of a database on a second server.
+
+Connection budget: each API process holds at most `DATABASE_POOL_MAX` (6) connections and queues the rest for up to
+`DATABASE_CONNECT_TIMEOUT_MS` (5 s) before answering 503. At most 5 processes run at once (4 replicas plus 1 during a
+blue/green deploy), so 30. A higher `max_connections` allows a bigger pool: keep `5 x pool` below it, minus reserved
+and maintenance connections.

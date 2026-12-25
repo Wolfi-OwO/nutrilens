@@ -71,8 +71,9 @@ export class ConflictError extends AppError {
     }
 }
 export class ServiceUnavailableError extends AppError {
-    public constructor(message = 'Service Unavailable') {
-        super(503, message);
+    public constructor(message = 'The server is busy. Try again in a moment.') {
+        // Exposed: production would otherwise answer "Internal Server Error" for a 503 the client should retry.
+        super(503, message, true);
     }
 }
 

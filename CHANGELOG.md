@@ -8,6 +8,8 @@ first release is cut.
 
 ## [Unreleased]
 
+- Stopped the API from answering 500 under load: smaller database pool that fits all replicas, queueing with a timeout, 503 instead of 500, and a local load check ([#348](https://github.com/Wolfi-OwO/nutrilens/pull/348))
+
 - Filled the legal dates and stated that no trade licence is held ([#347](https://github.com/Wolfi-OwO/nutrilens/pull/347))
 
 - Nutrilens description shortened for search results ([#344](https://github.com/Wolfi-OwO/nutrilens/pull/344))
