@@ -85,8 +85,9 @@ each run — nothing from this process is meant to persist.
 
 ## Local load check (`npm run load-check`)
 
-Needs Docker only. It builds the API image, limits each replica to 1 CPU and 256 MB, gives the database
-`max_connections=40` and drives 50 to 1000 signed-in users without think time against 1, 4 and 5 replicas.
+Needs Docker only. It builds the API image and runs it with production's limits (API 1 CPU and 256 MB, database
+0.5 CPU, 512 MB, `max_connections=40`) behind a Caddy gateway, seeds 1000 users with their own rows and drives 50 to
+1000 of them without think time against 1, 4 and 5 replicas.
 It fails on any 500, on any 503 with 4 or 5 replicas, and when more than 30 connections are open.
 `DB_DELAY_MS=5` adds the network delay of a database on a second server.
 

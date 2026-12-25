@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import net from 'node:net';
 import { after, before, describe, test } from 'node:test';
 
 import pg from 'pg';
@@ -90,5 +91,33 @@ describe('the connection pool under load', () => {
 
         assert.equal(answerFor(error).status, 503);
         await pool.shutdown();
+    });
+
+    // A database restart cuts the socket under a running query. Node ends the process when nobody listens for that.
+    test('survives a connection that drops while a query is running', { timeout: 10_000 }, async () => {
+        const target = new URL(process.env.DATABASE_URL as string);
+        const sockets: net.Socket[] = [];
+        const proxy = net.createServer((client) => {
+            const server = net.connect(Number(target.port) || 5432, target.hostname);
+            sockets.push(client, server);
+            client.pipe(server).pipe(client);
+            client.on('error', () => undefined);
+            server.on('error', () => undefined);
+        });
+        await new Promise<void>((resolve) => proxy.listen(0, '127.0.0.1', resolve));
+        const url = new URL(target.href);
+        url.hostname = '127.0.0.1';
+        url.port = String((proxy.address() as net.AddressInfo).port);
+        const pool = new DatabaseConnectionPool(url.href, 1, 2000);
+
+        const running = pool.query('SELECT pg_sleep(5)');
+        const rejected = assert.rejects(running);
+        await new Promise((resolve) => setTimeout(resolve, 300));
+        for (const socket of sockets) socket.destroy();
+        await rejected;
+
+        assert.equal((await pool.query('SELECT 1')).rowCount, 1);
+        await pool.shutdown();
+        proxy.close();
     });
 });

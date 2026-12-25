@@ -61,6 +61,15 @@ export class DatabaseConnectionPool implements Queryable {
         this.#pool.on('error', (error: Error) => {
             logger.error({ err: error }, 'idle database client errored');
         });
+
+        // The pool's listener above covers idle clients only. A checked-out client whose connection drops (database
+        // restart) emits 'error' itself, and with nobody listening that ends the process. The running query still
+        // rejects, so this only has to record it.
+        this.#pool.on('connect', (client) => {
+            client.on('error', (error: Error) => {
+                logger.warn({ err: error }, 'database client errored');
+            });
+        });
     }
 
     /**
