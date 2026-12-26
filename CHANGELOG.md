@@ -8,6 +8,8 @@ first release is cut.
 
 ## [Unreleased]
 
+- chore(deps): update opentelemetry-api requirement from <1.46,>=1.44 to >=1.44,<1.47 in /ai-server in the pip group ([#356](https://github.com/Wolfi-OwO/nutrilens/pull/356))
+
 - Restructured the repository ([#355](https://github.com/Wolfi-OwO/nutrilens/pull/355))
 
 - Opened the register page to search engines ([#351](https://github.com/Wolfi-OwO/nutrilens/pull/351))
