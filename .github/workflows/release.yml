@@ -30,7 +30,7 @@ permissions:
 jobs:
   # The tag points at a commit whose package.json files still carry the old version. This job
   # writes the released version into them, lands that commit on main through a pull request
-  # merged with the admin bypass (the ruleset allows it, the required checks re-run in `test`
+  # merged once its required checks pass (they also re-run
   # in the later jobs on the moved tag), and moves the tag onto it. Later jobs build from the moved tag.
   # RELEASE_PLEASE_TOKEN is a personal token on purpose: pushes made with GITHUB_TOKEN start no
   # workflows and would be authored by github-actions[bot].
@@ -85,7 +85,11 @@ jobs:
             retry gh pr create --base main --head "$BRANCH" \
               --title "Set version to ${VERSION}" \
               --body "Sets every version file to ${VERSION}. Opened by the release of ${TAG}; the tag moves onto this commit once it lands."
-            retry gh pr merge "$BRANCH" --squash --admin --delete-branch
+            # main is protected with enforce_admins, so no token can skip the required checks: wait for
+            # them. They take a moment to appear after the pull request opens, and --watch fails until then.
+            for n in $(seq 1 30); do [ -n "$(gh pr checks "$BRANCH" 2>/dev/null)" ] && break; sleep 10; done
+            gh pr checks "$BRANCH" --watch --interval 20 --required
+            retry gh pr merge "$BRANCH" --squash --delete-branch
           fi
 
           retry git fetch origin main
