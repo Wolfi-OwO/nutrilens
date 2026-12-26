@@ -203,11 +203,11 @@ services:
     # load measurement either, just the smallest Flexible Server SKU. Table
     # row counts measured pre-migration (users 11, weight_entries 9,
     # meal_log_items 5, diet_plans 4, ...) are trivially small; the only
-    # real concurrency is apps/api's own pool (DATABASE_POOL_MAX default 20,
-    # config/index.ts), one app instance.
+    # real concurrency is apps/api's own pool (DATABASE_POOL_MAX default 6,
+    # config/index.ts): up to 4 replicas plus 1 during a deploy = 30.
     #   shared_buffers=128MB (25% of the 512m limit, standard PG guidance)
     #   effective_cache_size=384MB (75% — a planner hint, not an allocation)
-    #   work_mem=4MB, max_connections=40 (20 pool + headroom for psql/
+    #   work_mem=4MB, max_connections=40 (30 pooled + headroom for psql/
     #     pg_dump/backup jobs) -> worst case 40*4MB=160MB for sorts/hashes
     #   maintenance_work_mem=64MB (bulk ops: index build, VACUUM, the
     #     initial pg_restore this container was created to run)

@@ -32,6 +32,9 @@ export function errorHandler(
     _next: NextFunction,
 ): void {
     if (err instanceof AppError) {
+        if (err.statusCode === 503) {
+            res.set('Retry-After', '1');
+        }
         res.status(err.statusCode).json({
             error: err.name,
             message: err.expose || !isProduction ? err.message : 'Internal Server Error',

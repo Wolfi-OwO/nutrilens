@@ -1,6 +1,7 @@
 import pg from 'pg';
 
 import { config } from '../config/index.ts';
+import { ServiceUnavailableError } from '../lib/errors.ts';
 import { logger } from '../lib/logger.ts';
 
 /** A row shape returned by a query. */
@@ -26,6 +27,20 @@ export interface Queryable {
     ): Promise<{ rows: Row[]; rowCount: number | null }>;
 }
 
+/**
+ * "No connection to be had right now", as opposed to a broken query or a wrong password. pg-pool's queue timeout is
+ * a plain Error without a code, so it can only be recognised by its message.
+ */
+function isUnavailable(error: unknown): boolean {
+    const { code, message } = error as { code?: string; message?: string };
+    return (
+        // too_many_connections, cannot_connect_now
+        ['53300', '57P03', 'ECONNREFUSED', 'ECONNRESET', 'ETIMEDOUT'].includes(code ?? '') ||
+        message === 'timeout exceeded when trying to connect' ||
+        message === 'Connection terminated due to connection timeout'
+    );
+}
+
 export class DatabaseConnectionPool implements Queryable {
     readonly #pool: pg.Pool;
 
@@ -33,14 +48,27 @@ export class DatabaseConnectionPool implements Queryable {
      * @param connectionString - A PostgreSQL connection URI
      *   (`postgresql://user:pass@host:port/db`).
      */
-    public constructor(connectionString: string) {
-        this.#pool = new pg.Pool({ connectionString, max: config.databasePoolMax });
+    public constructor(
+        connectionString: string,
+        max = config.databasePoolMax,
+        connectionTimeoutMillis = config.databaseConnectTimeoutMs,
+    ) {
+        this.#pool = new pg.Pool({ connectionString, max, connectionTimeoutMillis });
 
         // An idle client erroring means the server dropped it (restart, network,
         // idle timeout). pg surfaces this on the pool; unhandled, it terminates
         // the process.
         this.#pool.on('error', (error: Error) => {
             logger.error({ err: error }, 'idle database client errored');
+        });
+
+        // The pool's listener above covers idle clients only. A checked-out client whose connection drops (database
+        // restart) emits 'error' itself, and with nobody listening that ends the process. The running query still
+        // rejects, so this only has to record it.
+        this.#pool.on('connect', (client) => {
+            client.on('error', (error: Error) => {
+                logger.warn({ err: error }, 'database client errored');
+            });
         });
     }
 
@@ -53,8 +81,29 @@ export class DatabaseConnectionPool implements Queryable {
         sql: string,
         values: readonly unknown[] = [],
     ): Promise<{ rows: Row[]; rowCount: number | null }> {
-        const result = await this.#pool.query(sql, values as unknown[]);
-        return { rows: result.rows as Row[], rowCount: result.rowCount };
+        const client = await this.#acquire();
+        try {
+            const result = await client.query(sql, values as unknown[]);
+            client.release();
+            return { rows: result.rows as Row[], rowCount: result.rowCount };
+        } catch (error) {
+            // Like pg.Pool#query: a client whose query failed is discarded, not reused.
+            client.release(error as Error);
+            throw error;
+        }
+    }
+
+    /** Waits in the pool's queue for a connection; turns "none to be had" into a 503. */
+    async #acquire(): Promise<pg.PoolClient> {
+        try {
+            return await this.#pool.connect();
+        } catch (error) {
+            if (!isUnavailable(error)) {
+                throw error;
+            }
+            logger.warn({ err: error }, 'no database connection available');
+            throw new ServiceUnavailableError();
+        }
     }
 
     /**
@@ -69,7 +118,7 @@ export class DatabaseConnectionPool implements Queryable {
     public async transaction<Result>(
         work: (client: Queryable) => Promise<Result>,
     ): Promise<Result> {
-        const client = await this.#pool.connect();
+        const client = await this.#acquire();
         try {
             await client.query('BEGIN');
             const result = await work(client);
