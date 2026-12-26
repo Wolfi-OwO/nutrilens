@@ -1,6 +1,8 @@
+<p align="center"><img src=".github/brand/cover.png" alt="nutrilens" width="100%"></p>
+
 <div align="center">
 
-# nutrilens
+# <img src=".github/brand/icon.svg" width="32" height="32" alt=""> nutrilens
 
 AI-assisted nutrition tracking. Point a phone camera at a meal, get a
 food-recognition prediction back in seconds, and track it against a
