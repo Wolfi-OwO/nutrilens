@@ -26,7 +26,7 @@ const PAGE_SIZE = 20;
 const ROLES: UserRole[] = ['user', 'coach', 'admin'];
 
 const selectClassName =
-    'h-11 pointer-coarse:min-h-[44px] rounded-md border border-input bg-card px-3 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2';
+    'h-11 rounded-md border border-input bg-card px-3 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2';
 
 // active -> "info" (primary-tinted, the same pairing the old inline
 // bg-primary/10 text-primary-strong style used — this app's green is
@@ -387,7 +387,7 @@ export default function AdminUsersPage() {
                                             </div>
                                         </TableCell>
                                         <TableCell>
-                                            <Skeleton className="h-11 pointer-coarse:min-h-[44px] w-24 rounded-lg" />
+                                            <Skeleton className="h-11 w-24 rounded-lg" />
                                         </TableCell>
                                         <TableCell>
                                             <Skeleton className="h-6 w-16 rounded-full" />

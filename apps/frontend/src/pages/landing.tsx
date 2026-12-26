@@ -6,32 +6,28 @@ import { Footer } from '@/components/layout/footer';
 import { LocaleToggle } from '@/components/locale-toggle';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { Button } from '@/components/ui/button';
-import { Viewfinder } from '@/components/ui/viewfinder';
-import { useCountUp } from '@/hooks/use-count-up';
 
 // What a logged-out visitor sees at "/" (a signed-in one gets the dashboard there). It is the page search engines
 // land on for the product, so it says in plain words what NutriLens does and shows the entry the app produces. The
 // figures in the sample card are an invented example and labelled as one; nothing here claims users or results.
-const STEPS = [{ id: 'photo' }, { id: 'review' }, { id: 'plan' }] as const;
+const STEPS = [
+    { id: 'photo' },
+    { id: 'review' },
+    { id: 'plan' },
+] as const;
 
 // --primary-strong, not --primary, for small text: the measured contrast is in index.css and about.tsx.
 const LINK_CLASS = 'font-medium text-primary-strong hover:underline';
 
 function ExampleCard() {
     const intl = useIntl();
-    const kcalRef = useCountUp(312, 650);
     const macros = [
         { id: 'protein', value: '9 g' },
         { id: 'carbs', value: '58 g' },
         { id: 'fat', value: '5 g' },
     ] as const;
     return (
-        <div
-            className="enter relative overflow-hidden rounded-xl border border-border bg-card p-7 shadow-[var(--elev-2)]"
-            style={{ '--enter-delay': '180ms' } as React.CSSProperties}
-        >
-            <Viewfinder />
-            <span aria-hidden="true" className="scan-line scan-once" />
+        <div className="rounded-lg border border-border bg-card p-5 shadow-sm">
             <div className="flex items-center justify-between">
                 <p className="text-xs font-semibold text-muted-foreground">
                     <FormattedMessage id="landing.example.label" />
@@ -45,10 +41,7 @@ function ExampleCard() {
                 <FormattedMessage id="landing.example.meal" />
             </p>
             <p className="mt-1 flex items-baseline gap-1.5">
-                <span
-                    ref={kcalRef}
-                    className="font-display text-5xl leading-none font-bold text-foreground tabular-nums"
-                >
+                <span className="font-display text-5xl leading-none font-bold text-foreground tabular-nums">
                     312
                 </span>
                 <span className="text-sm text-muted-foreground">
@@ -56,14 +49,8 @@ function ExampleCard() {
                 </span>
             </p>
             <dl className="mt-5 grid grid-cols-3 gap-3 border-t border-border pt-4">
-                {macros.map((m, i) => (
-                    <div
-                        key={m.id}
-                        className="enter"
-                        style={
-                            { '--enter-delay': `${String(1000 + i * 80)}ms` } as React.CSSProperties
-                        }
-                    >
+                {macros.map((m) => (
+                    <div key={m.id}>
                         <dt className="text-xs text-muted-foreground">
                             <FormattedMessage id={`landing.example.${m.id}`} />
                         </dt>
@@ -88,12 +75,7 @@ function ExampleCard() {
                     role="img"
                     aria-label={`312 / ${intl.formatNumber(1600)} ${intl.formatMessage({ id: 'landing.example.kcal' })}`}
                 >
-                    <div className="h-full w-[19.5%] overflow-hidden rounded-full">
-                        <div
-                            className="bar-arrive h-full rounded-full bg-primary"
-                            style={{ '--enter-delay': '1150ms' } as React.CSSProperties}
-                        />
-                    </div>
+                    <div className="h-full rounded-full bg-primary" style={{ width: '19.5%' }} />
                 </div>
             </div>
         </div>
@@ -125,10 +107,7 @@ export default function LandingPage() {
                 <FormattedMessage id="landing.skip" />
             </a>
             <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-5 sm:px-8">
-                <Link
-                    to="/"
-                    className="flex items-center gap-2.5 text-foreground pointer-coarse:min-h-[44px]"
-                >
+                <Link to="/" className="flex items-center gap-2.5 text-foreground">
                     <span className="flex h-9 w-9 items-center justify-center rounded-md border border-border-key bg-accent text-sm font-semibold text-accent-foreground">
                         N
                     </span>
@@ -150,19 +129,13 @@ export default function LandingPage() {
             <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-5 sm:px-8">
                 <section className="grid items-center gap-10 py-10 lg:grid-cols-[3fr_2fr] lg:gap-16 lg:py-16">
                     <div>
-                        <h1 className="enter max-w-2xl font-display text-4xl leading-[1.05] font-bold text-foreground sm:text-5xl">
+                        <h1 className="max-w-2xl font-display text-4xl leading-[1.05] font-bold text-foreground sm:text-5xl">
                             <FormattedMessage id="landing.h1" />
                         </h1>
-                        <p
-                            className="enter mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground"
-                            style={{ '--enter-delay': '80ms' } as React.CSSProperties}
-                        >
+                        <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
                             <FormattedMessage id="landing.lede" />
                         </p>
-                        <div
-                            className="enter mt-7 flex flex-wrap items-center gap-3"
-                            style={{ '--enter-delay': '160ms' } as React.CSSProperties}
-                        >
+                        <div className="mt-7 flex flex-wrap items-center gap-3">
                             <Button asChild size="lg">
                                 <Link to="/register">
                                     <FormattedMessage id="landing.cta.register" />

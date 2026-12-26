@@ -31,7 +31,7 @@ export function LocaleToggle({ className }: { className?: string }) {
             onClick={() => setLocale(next)}
             aria-label={label}
             title={label}
-            className={`flex h-11 pointer-coarse:min-h-[44px] items-center gap-1.5 rounded-md px-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none ${className ?? ''}`}
+            className={`flex h-11 items-center gap-1.5 rounded-md px-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none ${className ?? ''}`}
         >
             <Languages size={18} strokeWidth={2} aria-hidden="true" />
             {/* aria-hidden: the accessible name above already says the whole

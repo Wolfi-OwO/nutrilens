@@ -182,10 +182,10 @@ export function MealTotals({
                         <div className="relative h-1.5 w-full overflow-hidden rounded-full bg-muted">
                             <div
                                 className={cn(
-                                    'h-full rounded-full transition-[translate] duration-[var(--motion-standard)] ease-out',
+                                    'h-full rounded-full transition-[width] duration-[var(--motion-standard)] ease-out',
                                     over ? 'over-target' : 'bg-chart-calorie',
                                 )}
-                                style={{ translate: `${String(pct - 100)}% 0` }}
+                                style={{ width: `${String(pct)}%` }}
                                 aria-hidden="true"
                             />
                         </div>
@@ -214,7 +214,7 @@ export function MacroTotal({
             <dt className="text-muted-foreground">
                 <FormattedMessage id={labelId} />
             </dt>
-            <dd className="font-semibold tabular-nums text-foreground">
+            <dd className="font-mono font-semibold tabular-nums text-foreground">
                 <FormattedMessage id="unit.grams" values={{ value: Math.round(grams) }} />
             </dd>
         </div>
@@ -235,7 +235,7 @@ export function ConfidenceBar({ confidence }: { confidence: number }) {
                     style={{ width: `${String(Math.max(pct, 4))}%` }}
                 />
             </span>
-            <span className="w-9 shrink-0 text-right text-xs tabular-nums text-muted-foreground">
+            <span className="w-9 shrink-0 text-right font-mono text-xs tabular-nums text-muted-foreground">
                 <FormattedNumber value={confidence} style="percent" />
             </span>
         </span>
@@ -259,7 +259,7 @@ export function NutrientStat({
             <dt className="text-xs font-semibold text-muted-foreground">
                 <FormattedMessage id={labelId} />
             </dt>
-            <dd className="text-sm font-semibold tabular-nums text-foreground">
+            <dd className="font-mono text-sm font-semibold tabular-nums text-foreground">
                 {value === null ? (
                     '—'
                 ) : (

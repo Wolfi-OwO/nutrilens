@@ -5,7 +5,6 @@ import { FormattedMessage, useIntl } from 'react-intl';
 import { Link, useNavigate } from 'react-router';
 import { Aperture, ArrowLeft, Check, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Viewfinder } from '@/components/ui/viewfinder';
 import { type FoodSearchResult } from '@/components/food-search-combobox';
 import { ShopPicker } from '@/components/shop-picker';
 import { usePhotoPrediction } from '@/hooks/use-photo-prediction';
@@ -318,8 +317,34 @@ export default function LogMealPage() {
                     // below is the actual accessible description of what's happening.
                     <img src={photoPreviewUrl} alt="" className="h-full w-full object-cover" />
                 )}
-                <Viewfinder className="h-7 w-7" />
-                <span aria-hidden="true" className="scan-line scan-loop" />
+                {/* Autofocus-acquiring rings: a static ring plus an expanding,
+                    fading twin — Tailwind's built-in animate-ping, no custom
+                    keyframes needed. Collapses under the global reduced-motion
+                    guard since animation-duration is forced to 0.01ms there. */}
+                <span
+                    aria-hidden="true"
+                    className="absolute top-1/2 left-1/2 h-28 w-28 -translate-x-1/2 -translate-y-1/2 animate-ping rounded-full border-2 border-accent/70"
+                />
+                <span
+                    aria-hidden="true"
+                    className="absolute top-1/2 left-1/2 h-28 w-28 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-accent"
+                />
+                <span
+                    aria-hidden="true"
+                    className="absolute top-3 left-3 h-7 w-7 border-t-2 border-l-2 border-accent"
+                />
+                <span
+                    aria-hidden="true"
+                    className="absolute top-3 right-3 h-7 w-7 border-t-2 border-r-2 border-accent"
+                />
+                <span
+                    aria-hidden="true"
+                    className="absolute bottom-3 left-3 h-7 w-7 border-b-2 border-l-2 border-accent"
+                />
+                <span
+                    aria-hidden="true"
+                    className="absolute right-3 bottom-3 h-7 w-7 border-r-2 border-b-2 border-accent"
+                />
                 <div
                     aria-hidden="true"
                     className="absolute inset-0 bg-linear-to-t from-black/40 via-transparent to-transparent"
@@ -329,7 +354,7 @@ export default function LogMealPage() {
                 <Aperture
                     size={20}
                     strokeWidth={2}
-                    className="animate-[spin_3s_linear_infinite] text-accent motion-reduce:animate-none"
+                    className="animate-[spin_3s_linear_infinite] text-accent"
                     aria-hidden="true"
                 />
                 <p className="font-display text-base font-semibold text-foreground">

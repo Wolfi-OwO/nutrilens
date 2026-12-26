@@ -93,8 +93,8 @@ export function WaterCard({ glasses, onAdd, onRemove, target = 8, summary, onLog
             colour, so an empty goal reads as an empty bar. */}
         <div className="relative h-2 w-full overflow-hidden rounded-full bg-muted">
           <div
-            className="relative h-full overflow-hidden rounded-full bg-chart-water transition-[translate] duration-[var(--motion-standard)] ease-out"
-            style={{ translate: `${String(pct - 100)}% 0` }}
+            className="relative h-full overflow-hidden rounded-full bg-chart-water transition-[width] duration-[var(--motion-standard)] ease-out"
+            style={{ width: `${String(pct)}%` }}
             aria-hidden="true"
           />
         </div>
@@ -134,7 +134,7 @@ export function WaterCard({ glasses, onAdd, onRemove, target = 8, summary, onLog
             app-layout.tsx. */}
         <div className="mt-auto flex gap-2">
           <button
-            className="flex flex-1 items-center justify-center gap-1 rounded-md border border-border bg-transparent py-1.5 pointer-coarse:min-h-[44px] text-sm font-medium text-foreground hover:bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            className="flex flex-1 items-center justify-center gap-1 rounded-md border border-border bg-transparent py-1.5 text-sm font-medium text-foreground hover:bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             onClick={handleRemove}
             aria-label={intl.formatMessage({ id: 'water.removeLabel' })}
             disabled={glasses <= 0}
@@ -145,7 +145,7 @@ export function WaterCard({ glasses, onAdd, onRemove, target = 8, summary, onLog
             </span>
           </button>
           <button
-            className="flex flex-1 items-center justify-center gap-1 rounded-md border border-border bg-transparent py-1.5 pointer-coarse:min-h-[44px] text-sm font-medium text-foreground hover:bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            className="flex flex-1 items-center justify-center gap-1 rounded-md border border-border bg-transparent py-1.5 text-sm font-medium text-foreground hover:bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             onClick={handleAdd}
             aria-label={intl.formatMessage({ id: 'water.addLabel' })}
           >
@@ -158,7 +158,7 @@ export function WaterCard({ glasses, onAdd, onRemove, target = 8, summary, onLog
 
         {onLogDrink && (
           <details className="text-xs">
-            <summary className="cursor-pointer text-muted-foreground pointer-coarse:py-3">
+            <summary className="cursor-pointer text-muted-foreground">
               <FormattedMessage id="water.drinkLabel" />
             </summary>
             <form
@@ -171,7 +171,7 @@ export function WaterCard({ glasses, onAdd, onRemove, target = 8, summary, onLog
             >
               <select
                 aria-label={intl.formatMessage({ id: 'water.drinkLabel' })}
-                className="rounded-md border border-border bg-transparent px-2 py-1 pointer-coarse:min-h-[44px]"
+                className="rounded-md border border-border bg-transparent px-2 py-1"
                 value={drink}
                 onChange={(e) => setDrink(e.target.value)}
               >
@@ -183,14 +183,14 @@ export function WaterCard({ glasses, onAdd, onRemove, target = 8, summary, onLog
               </select>
               <input
                 aria-label={intl.formatMessage({ id: 'water.volumeLabel' })}
-                className="w-20 rounded-md border border-border bg-transparent px-2 py-1 pointer-coarse:min-h-[44px]"
+                className="w-20 rounded-md border border-border bg-transparent px-2 py-1"
                 inputMode="numeric"
                 value={volume}
                 onChange={(e) => setVolume(e.target.value)}
               />
               <button
                 type="submit"
-                className="rounded-md border border-border px-2 py-1 pointer-coarse:min-h-[44px] font-medium hover:bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="rounded-md border border-border px-2 py-1 font-medium hover:bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <FormattedMessage id="water.logDrink" />
               </button>

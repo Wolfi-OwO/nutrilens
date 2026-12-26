@@ -21,7 +21,7 @@ export default function NotFoundPage() {
             <p>
                 <Link
                     to="/"
-                    className="inline-flex h-10 pointer-coarse:h-[44px] items-center rounded-lg bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
+                    className="inline-flex h-10 items-center rounded-lg bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
                 >
                     {intl.formatMessage({ id: 'notFound.home' })}
                 </Link>

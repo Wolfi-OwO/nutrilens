@@ -276,7 +276,8 @@ const de: Record<MessageKey, string> = {
     'calorieRing.over': 'kcal darüber',
 
     'water.title': 'Flüssigkeit',
-    'water.summary': 'von {target, number} Gläsern · {percent, number, percent} des Ziels',
+    'water.summary':
+        '{glasses, number} / {target, number} Gläser · {percent, number, percent} des Ziels',
     'water.add': 'Mehr',
     'water.remove': 'Weniger',
     'water.addLabel': 'Ein Glas hinzufügen',
@@ -309,8 +310,8 @@ const de: Record<MessageKey, string> = {
     // --- log meal ---
     'logMeal.title': 'Mahlzeit erfassen',
     'logMeal.subtitle.idle':
-        'Fotografieren Sie die Mahlzeit, NutriLens erkennt das Essen. Oder durchsuchen Sie den Katalog selbst.',
-    'logMeal.subtitle.analyzing': 'Wir erkennen, was auf Ihrem Teller liegt.',
+        'Fotografieren Sie die Mahlzeit. Der KI-Erkennungsserver identifiziert sie, oder durchsuchen Sie den Lebensmittelkatalog selbst.',
+    'logMeal.subtitle.analyzing': 'Ihr Foto liegt beim KI-Erkennungsserver.',
     'logMeal.subtitle.reviewing':
         'Prüfen Sie die Werte und bestätigen Sie dann. Bis dahin wird nichts gespeichert.',
     'logMeal.stage.label': 'Fortschritt der Erfassung',
@@ -319,8 +320,7 @@ const de: Record<MessageKey, string> = {
     'logMeal.stage.review': 'Prüfen',
     'logMeal.dropzone.idle': 'Foto aufnehmen oder hochladen',
     'logMeal.dropzone.dragging': 'Hier ablegen',
-    'logMeal.dropzone.hint': 'Foto hierher ziehen oder klicken, um eines auszuwählen',
-    'logMeal.dropzone.hintTouch': 'Aus der Kamera oder der Galerie',
+    'logMeal.dropzone.hint': 'Foto hierher ziehen oder tippen, um eines auszuwählen',
     'logMeal.useCamera': 'Kamera verwenden',
     'logMeal.enterManually': 'Manuell eingeben',
     'logMeal.analyzing': 'Foto wird analysiert…',

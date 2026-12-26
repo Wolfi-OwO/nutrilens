@@ -257,7 +257,7 @@ export function FoodSearchCombobox({
                                         role="option"
                                         aria-selected={index === activeIndex}
                                         className={cn(
-                                            'flex min-h-11 pointer-coarse:min-h-[44px] w-full flex-col justify-center gap-0.5 px-3.5 py-2 text-left text-sm transition-colors',
+                                            'flex min-h-11 w-full flex-col justify-center gap-0.5 px-3.5 py-2 text-left text-sm transition-colors',
                                             index === activeIndex
                                                 ? 'bg-secondary'
                                                 : 'hover:bg-muted',

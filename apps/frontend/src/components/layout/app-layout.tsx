@@ -79,10 +79,7 @@ export function AppLayout() {
              almost flat — same reasoning as Card's shadow-elev-1 use. */}
             <header className="sticky top-0 z-40 border-b border-border bg-card shadow-elev-1">
                 <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8">
-                    <Link
-                        to="/"
-                        className="flex shrink-0 items-center gap-2.5 pointer-coarse:min-h-[44px]"
-                    >
+                    <Link to="/" className="flex shrink-0 items-center gap-2.5">
                         <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-sm font-bold text-primary-foreground">
                             N
                         </span>
@@ -163,7 +160,7 @@ export function AppLayout() {
                         <Button
                             asChild
                             variant="default"
-                            className="cta-glow hidden h-11 pointer-coarse:min-h-[44px] sm:inline-flex"
+                            className="cta-glow hidden h-11 sm:inline-flex"
                         >
                             <Link to="/log-meal" data-testid="nav-log-food">
                                 <Plus size={18} strokeWidth={2.25} />
@@ -176,7 +173,7 @@ export function AppLayout() {
                             onClick={() => setGuideOpen(true)}
                             aria-label={intl.formatMessage({ id: 'nav.quickGuide' })}
                             title={intl.formatMessage({ id: 'nav.quickGuide' })}
-                            className="flex h-11 pointer-coarse:min-h-[44px] w-11 pointer-coarse:min-w-[44px] items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                            className="flex h-11 w-11 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                         >
                             <BookOpen size={18} strokeWidth={2} />
                         </button>
@@ -190,7 +187,7 @@ export function AppLayout() {
                                 to="/admin"
                                 aria-label={intl.formatMessage({ id: 'nav.admin' })}
                                 data-testid="nav-admin"
-                                className="flex h-11 pointer-coarse:min-h-[44px] w-11 pointer-coarse:min-w-[44px] items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                                className="flex h-11 w-11 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                             >
                                 <ShieldCheck size={18} strokeWidth={2} />
                             </Link>
@@ -217,7 +214,7 @@ export function AppLayout() {
                             onClick={logout}
                             aria-label={intl.formatMessage({ id: 'nav.logOut' })}
                             data-testid="nav-logout"
-                            className="flex h-11 pointer-coarse:min-h-[44px] w-11 pointer-coarse:min-w-[44px] items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                            className="flex h-11 w-11 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                         >
                             <LogOut size={18} strokeWidth={2} />
                         </button>
@@ -233,7 +230,7 @@ export function AppLayout() {
                 <main id="main-content" tabIndex={-1} className="pb-24 lg:pb-10">
                     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
                         <Outlet />
-                        <Footer className="-mx-4 mt-8 sm:-mx-6 lg:hidden" />
+                        <Footer className="lg:hidden" />
                     </div>
                 </main>
             </div>

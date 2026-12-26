@@ -34,7 +34,7 @@ export function AdminLayout() {
                     <Link
                         to="/"
                         aria-label={intl.formatMessage({ id: 'nav.backToApp' })}
-                        className="flex items-center justify-center text-muted-foreground pointer-coarse:size-[44px]"
+                        className="text-muted-foreground"
                     >
                         <ArrowLeft size={20} strokeWidth={2} />
                     </Link>
@@ -47,7 +47,7 @@ export function AdminLayout() {
                     <button
                         onClick={logout}
                         aria-label={intl.formatMessage({ id: 'nav.logOut' })}
-                        className="flex h-11 pointer-coarse:min-h-[44px] w-11 pointer-coarse:min-w-[44px] items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                        className="flex h-11 w-11 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                     >
                         <LogOut size={18} strokeWidth={2} />
                     </button>
@@ -69,7 +69,7 @@ export function AdminLayout() {
                     <Link
                         to="/"
                         aria-label="NutriLens"
-                        className="mb-3 flex h-11 pointer-coarse:min-h-[44px] w-11 pointer-coarse:min-w-[44px] items-center justify-center rounded-lg bg-primary text-sm font-bold text-primary-foreground"
+                        className="mb-3 flex h-11 w-11 items-center justify-center rounded-lg bg-primary text-sm font-bold text-primary-foreground"
                     >
                         N
                     </Link>
@@ -153,7 +153,7 @@ export function AdminLayout() {
                 <main className="pb-20 lg:min-w-0 lg:flex-1 lg:overflow-y-auto lg:pb-0">
                     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
                         <Outlet />
-                        <Footer className="-mx-4 mt-8 sm:-mx-6 lg:hidden" />
+                        <Footer className="lg:hidden" />
                     </div>
                 </main>
             </div>

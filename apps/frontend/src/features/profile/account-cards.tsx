@@ -48,7 +48,7 @@ export function PreferencesCard({ onReplayGuide }: { onReplayGuide: () => void }
                                     // alpha hover composites with whatever sits behind the
                                     // button rather than being backdrop-independent — the
                                     // exact failure mode button.tsx's own comment documents.
-                                    'inline-flex items-center gap-2 rounded-full border border-input px-4 py-2 pointer-coarse:min-h-[44px] text-sm font-medium transition-colors hover:bg-muted',
+                                    'inline-flex items-center gap-2 rounded-full border border-input px-4 py-2 text-sm font-medium transition-colors hover:bg-muted',
                                     theme === option.value &&
                                         'border-primary bg-primary text-primary-foreground hover:bg-primary-hover',
                                 )}
