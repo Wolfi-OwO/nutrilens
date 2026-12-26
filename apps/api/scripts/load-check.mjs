@@ -7,14 +7,17 @@
  * four endpoints that failed on 2026-12-25. Fails on any 500 or network error, on any 503 with 4 or 5 replicas,
  * or when the API holds more than 30 connections. One replica is measured too: it may shed load with 503.
  *
- * SECONDS_PER_STEP (default 15) sets the length of a step; DB_DELAY_MS adds network delay in front of the
+ * A last step removes one of 4 replicas with `docker stop` under 500 users, as the autoscaler does: no request may fail.
+ *
+ * The gateway needs `fail_duration` for that (see below). ONLY_SCALE_DOWN=1 runs just that step. SECONDS_PER_STEP (default 15) sets the length of a step; DB_DELAY_MS adds network delay in front of the
  * database, which in production sits on a second server.
  */
-import { execFileSync } from 'node:child_process';
+import { execFile, execFileSync } from 'node:child_process';
 import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { promisify } from 'node:util';
 
 import jwt from 'jsonwebtoken';
 import pg from 'pg';
@@ -29,8 +32,11 @@ const replicas = ports.map((port) => `nutrilens-load-api-${port}`);
 const gateway = 'nutrilens-load-gateway';
 // One gateway listener per replica count, so each step can choose how many replicas are behind it.
 const gatewayPorts = { 1: 8201, 4: 8204, 5: 8205 };
+const network = 'nutrilens-load-net';
 const paths = ['/users/me', '/meal-logs', '/diet-plans', '/weight-entries'];
-const appUrl = 'postgresql://app:app@127.0.0.1:55441/nl';
+// The replicas reach the database by name; this script reaches it through the published port.
+const appUrl = `postgresql://app:app@${database}:5432/nl`;
+const hostUrl = 'postgresql://app:app@127.0.0.1:55441/nl';
 
 const docker = (...args) =>
     execFileSync('docker', args, {
@@ -40,9 +46,12 @@ const docker = (...args) =>
     });
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const cleanUp = () => {
-    for (const name of [database, gateway, ...replicas]) {
+    for (const args of [
+        ...[database, gateway, ...replicas].map((name) => ['rm', '-f', name]),
+        ['network', 'rm', network],
+    ]) {
         try {
-            docker('rm', '-f', name);
+            docker(...args);
         } catch {
             // Not there: nothing to remove.
         }
@@ -119,11 +128,14 @@ cleanUp();
 try {
     console.log('building the API image ...');
     docker('build', '-q', '-f', 'apps/api/Dockerfile', '-t', 'nutrilens-load-check', '.');
+    docker('network', 'create', network);
     docker(
         'run',
         '-d',
         '--name',
         database,
+        '--network',
+        network,
         '--cap-add',
         'NET_ADMIN',
         '-e',
@@ -152,7 +164,7 @@ try {
     await admin.query('CREATE EXTENSION postgis');
     execFileSync('node', ['apps/api/scripts/run-migrations.mjs'], {
         cwd: root,
-        env: { ...process.env, DATABASE_URL: appUrl },
+        env: { ...process.env, DATABASE_URL: hostUrl },
         stdio: 'ignore',
     });
     const { rows } = await admin.query(
@@ -188,13 +200,19 @@ try {
             '--name',
             name,
             '--network',
-            'host',
+            network,
+            // One DNS name per replica count, so each step can choose how many replicas are behind the gateway.
+            ...Object.keys(gatewayPorts).flatMap((count) =>
+                index < Number(count) ? ['--network-alias', `app${count}`] : [],
+            ),
+            '-p',
+            `127.0.0.1:${ports[index]}:8080`,
             '--cpus',
             '1',
             '--memory',
             '256m',
             '-e',
-            `PORT=${ports[index]}`,
+            'PORT=8080',
             '-e',
             `DATABASE_URL=${appUrl}`,
             '-e',
@@ -210,22 +228,27 @@ try {
             'nutrilens-load-check',
         );
     }
-    // Same balancing as the live site block (least_conn, lb_try_duration 3s).
+    // The live site block (replicas found by DNS, refreshed every 5 s, least_conn, lb_try_duration 3s) plus
+    // fail_duration, without which a removed replica keeps being picked until the refresh and answers 502.
+    // GATEWAY_FAIL_DURATION= (empty) runs it without, to reproduce that.
     const caddyfile = join(mkdtempSync(join(tmpdir(), 'nutrilens-load-')), 'Caddyfile');
+    const site = ([count, port]) => `:${port} {
+    reverse_proxy {
+        dynamic a {
+            name app${count}
+            port 8080
+            refresh 5s
+        }
+        lb_policy least_conn
+        lb_try_duration 3s
+        lb_try_interval 250ms
+        ${process.env.GATEWAY_FAIL_DURATION ?? 'fail_duration 5s'}
+    }
+}
+`;
     writeFileSync(
         caddyfile,
-        `{\n admin off\n auto_https off\n}\n` +
-            Object.entries(gatewayPorts)
-                .map(
-                    ([count, port]) =>
-                        `:${port} {\n reverse_proxy ${ports
-                            .slice(0, Number(count))
-                            .map((p) => `127.0.0.1:${p}`)
-                            .join(
-                                ' ',
-                            )} {\n  lb_policy least_conn\n  lb_try_duration 3s\n  lb_try_interval 250ms\n }\n}\n`,
-                )
-                .join(''),
+        `{\n    admin off\n    auto_https off\n}\n${Object.entries(gatewayPorts).map(site).join('')}`,
     );
     docker(
         'run',
@@ -233,7 +256,8 @@ try {
         '--name',
         gateway,
         '--network',
-        'host',
+        network,
+        ...Object.values(gatewayPorts).flatMap((port) => ['-p', `127.0.0.1:${port}:${port}`]),
         '-v',
         `${caddyfile}:/etc/caddy/Caddyfile:ro,z`,
         'caddy:2-alpine',
@@ -253,12 +277,26 @@ try {
         }
     }
 
-    for (const processes of [1, 4, 5]) {
+    for (const processes of process.env.ONLY_SCALE_DOWN ? [] : [1, 4, 5]) {
         for (const users of [50, 200, 500, 1000]) {
             passed = (await step(users, processes)) && passed;
         }
     }
-    for (const name of [database, gateway, ...replicas]) {
+    // Scale down under load: the last of the 4 replicas goes away while requests are running on it.
+    let stopSeconds = 0;
+    const removal = sleep((seconds * 1000) / 3).then(async () => {
+        const started = Date.now();
+        await promisify(execFile)('docker', ['stop', replicas[3]]);
+        stopSeconds = (Date.now() - started) / 1000;
+    });
+    console.log('next: one of 4 replicas is stopped during the step');
+    passed = (await step(500, 4)) && passed;
+    await removal;
+    const prompt = stopSeconds < 8;
+    passed &&= prompt;
+    console.log(`${prompt ? 'ok  ' : 'FAIL'} docker stop took ${stopSeconds.toFixed(1)} s`);
+
+    for (const name of [database, gateway, ...replicas.filter((_, index) => index !== 3)]) {
         const [running, oom] = docker(
             'inspect',
             '-f',

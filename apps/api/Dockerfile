@@ -87,4 +87,5 @@ HEALTHCHECK --interval=3s --timeout=2s --start-period=60s --retries=10 \
 
 # Applies pending migrations, then starts the server — so `docker compose up`
 # alone is enough to get a working API against a fresh DB (issue #27).
-CMD ["sh", "-c", "node scripts/run-migrations.mjs && node dist/server.js"]
+# exec: node is PID 1 and receives SIGTERM itself, without relying on the shell to do that for its last command.
+CMD ["sh", "-c", "node scripts/run-migrations.mjs && exec node dist/server.js"]

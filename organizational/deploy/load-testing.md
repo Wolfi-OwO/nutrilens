@@ -91,6 +91,11 @@ Needs Docker only. It builds the API image and runs it with production's limits 
 It fails on any 500, on any 503 with 4 or 5 replicas, and when more than 30 connections are open.
 `DB_DELAY_MS=5` adds the network delay of a database on a second server.
 
+The last step stops one of 4 replicas under load. The API then drains (answers what is in flight, closes the pool,
+exits within 8 s), but that alone does not prevent 502s: the gateway still picks the gone replica until its DNS
+refresh. The site block needs `fail_duration 5s` in `reverse_proxy` (`GATEWAY_FAIL_DURATION=` reproduces it
+without).
+
 Connection budget: each API process holds at most `DATABASE_POOL_MAX` (6) connections and queues the rest for up to
 `DATABASE_CONNECT_TIMEOUT_MS` (5 s) before answering 503. At most 5 processes run at once (4 replicas plus 1 during a
 blue/green deploy), so 30. A higher `max_connections` allows a bigger pool: keep `5 x pool` below it, minus reserved
