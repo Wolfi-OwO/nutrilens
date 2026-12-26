@@ -8,6 +8,8 @@ first release is cut.
 
 ## [Unreleased]
 
+- Added an icon and a cover picture ([#359](https://github.com/Wolfi-OwO/nutrilens/pull/359))
+
 - Restructured the repository ([#355](https://github.com/Wolfi-OwO/nutrilens/pull/355))
 
 - Opened the register page to search engines ([#351](https://github.com/Wolfi-OwO/nutrilens/pull/351))
