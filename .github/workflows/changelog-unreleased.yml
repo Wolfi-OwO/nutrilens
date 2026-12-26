@@ -27,7 +27,7 @@ jobs:
   append-unreleased-entry:
     name: Add Unreleased entry
     runs-on: ubuntu-latest
-    # Release-prep PRs (scripts/cut-release.mjs) already rewrite the
+    # Release-prep PRs (organizational/scripts/cut-release.mjs) already rewrite the
     # Unreleased section themselves — this workflow would just fight them.
     # Both branch-name forms count as release prep: cut-release.mjs suggests
     # `release-0.7.0`, but v0.7.0 was cut from `release/v0.7.0` and the guard

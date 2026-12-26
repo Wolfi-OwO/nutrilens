@@ -25,8 +25,8 @@ database.
 [![Open issues](https://img.shields.io/github/issues/Wolfi-OwO/nutrilens)](https://github.com/Wolfi-OwO/nutrilens/issues)
 [![Last commit](https://img.shields.io/github/last-commit/Wolfi-OwO/nutrilens)](https://github.com/Wolfi-OwO/nutrilens/commits/main)
 
-[![apps/api coverage](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Wolfi-OwO/nutrilens/main/.github/badges/api-coverage.json)](./apps/api)
-[![apps/ai-server coverage](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Wolfi-OwO/nutrilens/main/.github/badges/ai-server-coverage.json)](./apps/ai-server)
+[![application coverage](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Wolfi-OwO/nutrilens/main/.github/badges/api-coverage.json)](./application)
+[![ai-server coverage](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Wolfi-OwO/nutrilens/main/.github/badges/ai-server-coverage.json)](./ai-server)
 
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178c6?logo=typescript&logoColor=white)
 ![Node](https://img.shields.io/badge/Node-%E2%89%A522-339933?logo=node.js&logoColor=white)
@@ -37,33 +37,32 @@ database.
 ![ONNX Runtime](https://img.shields.io/badge/ONNX_Runtime-inference-000000?logo=onnx&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-per_service-2496ED?logo=docker&logoColor=white)
 
-![A walk through the public pages: landing page, how it works, the about page, sign-up and sign-in](docs/demo/nutrilens-demo.gif)
+![A walk through the public pages: landing page, how it works, the about page, sign-up and sign-in](organizational/screenshots/nutrilens-demo.gif)
 
-<sub>A 25-second walk through the public pages of the live site. Full resolution: <a href="docs/demo/nutrilens-demo.mp4">MP4</a>. The signed-in app (meal log, diet plan, progress) needs an account, so it is not shown here.</sub>
+<sub>A 25-second walk through the public pages of the live site. Full resolution: <a href="organizational/screenshots/nutrilens-demo.mp4">MP4</a>. The signed-in app (meal log, diet plan, progress) needs an account, so it is not shown here.</sub>
 
 </div>
 
 ## Screenshots
 
-![Landing page: log a meal from a photo, how it works, and what it is built with](docs/screenshots/landing.png)
+![Landing page: log a meal from a photo, how it works, and what it is built with](organizational/screenshots/landing.png)
 
-![About page: what the project is, what it is not, and where the nutrition data comes from](docs/screenshots/about.png)
+![About page: what the project is, what it is not, and where the nutrition data comes from](organizational/screenshots/about.png)
 
-![Sign in with Google, Microsoft or e-mail](docs/screenshots/login.png)
+![Sign in with Google, Microsoft or e-mail](organizational/screenshots/login.png)
 
 ## Why it is built this way
 
-Nutrilens is deliberately split into two independently deployable services
-(see [ADR-0001](organizational/adr/0001-two-server-split.md)):
+Nutrilens is deliberately split into two independently deployable services:
 
-- **`apps/api`** — the primary application server (Node.js/TypeScript,
+- **`application`** — the primary application server (Node.js/TypeScript,
   Express, PostgreSQL). Owns users, authentication, diet plans, meal logs,
   and all persistent data.
-- **`apps/ai-server`** — a standalone AI-detection service (Python/FastAPI,
+- **`ai-server`** — a standalone AI-detection service (Python/FastAPI,
   ONNX Runtime). Owns nothing but inference: it receives a food photo,
   returns a structured prediction, and holds no user data of its own — no
   database, no persisted images, no logs containing image content (see
-  [`apps/ai-server/API.md`](apps/ai-server/API.md)).
+  [`ai-server/API.md`](ai-server/API.md)).
 
 The API server is the only caller of the AI server, over an internal network
 segment the AI server cannot be reached from publicly. A vulnerability or a
@@ -74,24 +73,22 @@ used across this account's projects for stack isolation (see
 [`cli-image-upscaler`](https://github.com/Wolfi-OwO/cli-image-upscaler) for
 the same principle applied to a single binary's AI extras).
 
-A food photo goes to `apps/ai-server` — a real food-recognition model (see
-[ADR-0002](organizational/adr/0002-food-recognition-model.md)) behind a
-timeout/retry/circuit-breaker policy (see
-[ADR-0003](organizational/adr/0003-ai-server-client-contract.md)), so an
+A food photo goes to `ai-server` — a real food-recognition model behind a
+timeout/retry/circuit-breaker policy, so an
 AI-server outage degrades to manual meal logging rather than blocking the
 user.
 
-`apps/api` (serving the built `apps/frontend` from the same container) and
-`apps/ai-server` run behind Caddy on a Contabo VPS, via
+`application` (serving the built `application/client` from the same container) and
+`ai-server` run behind Caddy on a Contabo VPS, via
 `docker-compose.prod.yml` at `/opt/nutrilens`. That replaced the original
 Azure PaaS hosting in the 2026-09 migration. Images are built in CI and pushed
 to the private GitHub Container Registry
 (see [`.github/workflows/release.yml`](.github/workflows/release.yml)).
 
-[`ui-prototype/`](ui-prototype/) is retired — a static, hardcoded-data
+[`prototype/`](prototype/) is retired — a static, hardcoded-data
 walkthrough kept only as a historical reference for the original design
 pass; every page it mocked is now a real, backend-wired page under
-`apps/frontend`. Still ahead: observability (M7), a hardening pass (M8), and
+`application/client`. Still ahead: observability (M7), a hardening pass (M8), and
 an admin dashboard (M9) — none of it required for the app to work, all of it
 scoped as post-v0.0.1 follow-up. See the [issue tracker](../../issues) and
 [milestones](../../milestones) for sequencing, and
@@ -107,28 +104,27 @@ requirements, and ADRs.
 | AI server  | Python, FastAPI, ONNX Runtime (food-recognition model)                                           |
 | Infra      | Docker per service, Contabo VPS (Caddy + `docker-compose.prod.yml`), private GHCR for images     |
 
-`apps/api`'s HTTP API is RESTful at Richardson Maturity Model level 3 —
+`application`'s HTTP API is RESTful at Richardson Maturity Model level 3 —
 correct verbs/status codes, `_links` (HATEOAS) on every JSON representation,
-and a `GET /api` hypermedia entry point. See the full
-[API reference](docs/api.md).
+and a `GET /api` hypermedia entry point.
 
 ## Getting started
 
 ```bash
 cp .env.example .env
-docker compose up
+docker compose --env-file .env -f infrastructure/docker-compose.yml up
 ```
 
-Brings up Postgres, `apps/api` (migrated and listening on :8080), and
-`apps/ai-server` (internal-only, no published port — reachable from `apps/api`
+Brings up Postgres, `application` (migrated and listening on :8080), and
+`ai-server` (internal-only, no published port — reachable from `application`
 as `http://ai-server:8000`) together. Each service also has its own
 `docker-compose.yml` for developing it in isolation
-(`apps/api/docker-compose.yml`, `apps/ai-server/docker-compose.yml`).
+(`infrastructure/docker-compose.yml`, `ai-server/docker-compose.yml`).
 
-`apps/frontend` isn't containerized yet — run it separately:
+`application/client` isn't containerized yet — run it separately:
 
 ```bash
-cp apps/frontend/.env.example apps/frontend/.env
+cp application/client/.env.example application/client/.env
 npm run dev --workspace=@nutrilens/frontend
 ```
 
@@ -136,10 +132,10 @@ npm run dev --workspace=@nutrilens/frontend
 
 ```text
 organizational/   Use cases, activity diagrams, requirements, ADRs, deploy docs
-ui-prototype/     Retired — historical, hardcoded-data prototype, no backend calls
-apps/frontend/    Production frontend (React/Vite/TypeScript)
-apps/api/         Main application server (Node.js/TypeScript)
-apps/ai-server/   Isolated AI-detection service (Python/FastAPI)
+prototype/     Retired — historical, hardcoded-data prototype, no backend calls
+application/client/    Production frontend (React/Vite/TypeScript)
+application/         Main application server (Node.js/TypeScript)
+ai-server/   Isolated AI-detection service (Python/FastAPI)
 e2e/              End-to-end + accessibility tests (Playwright), run against
                   the real docker-compose stack — not one app on its own
 

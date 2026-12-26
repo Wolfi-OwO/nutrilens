@@ -1,0 +1,43 @@
+{
+  "name": "@nutrilens/api",
+  "version": "0.19.9",
+  "private": true,
+  "type": "module",
+  "description": "Main application server: authentication, diet plans, meal logs, and the client used by the frontend. Delegates food-photo analysis to ai-server.",
+  "main": "./dist/server.js",
+  "scripts": {
+    "build": "tsc -b tsconfig.build.json && node -e \"const fs = require('fs'); fs.cpSync('src/data', 'dist/data', {recursive: true})\"",
+    "dev": "node --env-file-if-exists=.env --watch --experimental-strip-types src/server.ts",
+    "start": "node --env-file-if-exists=.env dist/server.js",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --env-file-if-exists=.env.test --experimental-strip-types --experimental-test-coverage --test-coverage-exclude=\"tests/**\" --test-coverage-exclude=\"scripts/**\" --test-coverage-lines=85 --test-coverage-branches=65 --test-coverage-functions=80 --test",
+    "load-check": "node scripts/load-check.mjs",
+    "database:migrate": "node --env-file-if-exists=.env scripts/run-migrations.mjs",
+    "database:seed": "node --env-file-if-exists=.env --experimental-strip-types scripts/seed.ts"
+  },
+  "dependencies": {
+    "@simplewebauthn/server": "^14.1.0",
+    "argon2": "^0.45.2",
+    "cors": "^2.8.5",
+    "express": "^4.22.3",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^2.5.0",
+    "pg": "^8.23.1",
+    "pino": "^9.14.0",
+    "pino-http": "^10.3.0",
+    "prom-client": "^15.1.3",
+    "sharp": "^0.35.6",
+    "swagger-ui-express": "^5.0.1",
+    "zod": "^4.6.6"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/multer": "^2.3.0",
+    "@types/pg": "^8.23.1",
+    "@types/swagger-ui-express": "^4.1.8"
+  }
+}

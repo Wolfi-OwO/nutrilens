@@ -30,7 +30,7 @@ jobs:
           cache: npm
 
       - run: npm ci
-      - run: npx eslint apps/api
+      - run: npx eslint application
 
   frontend:
     name: Lint apps/frontend
@@ -51,7 +51,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: ui-prototype
+        working-directory: prototype
     steps:
       - uses: actions/checkout@v7
 
@@ -59,7 +59,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: ui-prototype/package-lock.json
+          cache-dependency-path: prototype/package-lock.json
 
       - run: npm ci
       - run: npm run lint
