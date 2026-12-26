@@ -6,7 +6,7 @@
 # App, mirrors portfolio-webpage's Express + client/dist pattern) rather than
 # a second deployable — see apps/api/src/static-frontend.ts.
 
-FROM public.ecr.aws/docker/library/node:22-alpine AS api-builder
+FROM mirror.gcr.io/library/node:22-alpine AS api-builder
 WORKDIR /repo
 
 COPY package.json package-lock.json ./
@@ -17,7 +17,7 @@ COPY tsconfig.base.json ./
 COPY apps/api apps/api
 RUN npm run build --workspace=@nutrilens/api
 
-FROM public.ecr.aws/docker/library/node:22-alpine AS frontend-builder
+FROM mirror.gcr.io/library/node:22-alpine AS frontend-builder
 WORKDIR /repo
 
 COPY package.json package-lock.json ./
@@ -32,7 +32,7 @@ COPY apps/frontend apps/frontend
 # Force rebuild to avoid stale build cache (issue #176)
 RUN rm -rf apps/frontend/node_modules/.cache apps/frontend/.vite && npm run build --workspace=@nutrilens/frontend
 
-FROM public.ecr.aws/docker/library/node:22-alpine AS runtime
+FROM mirror.gcr.io/library/node:22-alpine AS runtime
 # The base image's own npm carries unpatched dependencies and the container only ever runs node, so it is removed after the install below; OS packages are upgraded for the same reason.
 RUN apk upgrade --no-cache
 WORKDIR /repo
