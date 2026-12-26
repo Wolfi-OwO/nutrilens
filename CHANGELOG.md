@@ -8,6 +8,8 @@ first release is cut.
 
 ## [Unreleased]
 
+- Opened the register page to search engines ([#351](https://github.com/Wolfi-OwO/nutrilens/pull/351))
+
 - Ignored the local .caos folder ([#352](https://github.com/Wolfi-OwO/nutrilens/pull/352))
 
 - pulled base images from mirror.gcr.io because ECR Public hit its data limit ([#349](https://github.com/Wolfi-OwO/nutrilens/pull/349))

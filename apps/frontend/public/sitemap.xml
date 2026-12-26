@@ -6,9 +6,9 @@
   extracted reliably without a JSX parser. Adding a public route to App.tsx
   means adding it here.
 
-  Listed: only routes outside <ProtectedRoute />, plus "/". /login, /register
-  and /oauth/callback are public too but are functional pages, not content,
-  and are disallowed in robots.txt. "/" is the dashboard for a signed-in user
+  Listed: only routes outside <ProtectedRoute />, plus "/". /register is listed too: it is the
+  sign-up page. /login and /oauth/callback are functional pages and are
+  disallowed in robots.txt. "/" is the dashboard for a signed-in user
   and the landing page (src/pages/landing.tsx) for an anonymous visitor, which
   is what a crawler sees.
 
@@ -17,6 +17,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://nutrilens.woofi-developments.at/</loc>
+  </url>
+  <url>
+    <loc>https://nutrilens.woofi-developments.at/register</loc>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://nutrilens.woofi-developments.at/about</loc>
