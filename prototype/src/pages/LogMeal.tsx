@@ -10,8 +10,8 @@ export function LogMeal() {
 
   function simulateUpload() {
     setStage("analyzing");
-    // Prototype only — a real upload calls apps/api, which forwards to
-    // apps/ai-server. See organizational/activity-diagrams/photo-meal-logging-flow.md.
+    // Prototype only — a real upload calls application, which forwards to
+    // ai-server. See organizational/activity-diagrams/photo-meal-logging-flow.md.
     setTimeout(() => setStage("result"), 1400);
   }
 
@@ -52,7 +52,7 @@ export function LogMeal() {
         <div className="flex flex-col items-center gap-3 rounded-2xl border border-stone-200 bg-white p-10 text-stone-500">
           <Loader2 size={28} strokeWidth={2} className="animate-spin text-brand-600" />
           <p className="font-medium text-stone-700">Analyzing photo…</p>
-          <p className="text-xs text-stone-400">apps/api &rarr; apps/ai-server</p>
+          <p className="text-xs text-stone-400">application &rarr; ai-server</p>
         </div>
       )}
 

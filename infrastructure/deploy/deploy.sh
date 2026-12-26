@@ -67,7 +67,7 @@ docker compose -f docker-compose.prod.yml pull "nutrilens-${TARGET}"
 docker compose -f docker-compose.prod.yml up -d "nutrilens-${TARGET}"
 
 # ── Wait for /readyz, not the image's own /health: readiness means
-# "database reachable" (apps/api/src/routes/health.routes.ts, backed by a
+# "database reachable" (application/src/routes/health.routes.ts, backed by a
 # real `SELECT 1` through DatabaseConnectionPool.isReachable() — a round
 # trip, not a driver-internal state flag) — the thing that must gate a
 # traffic switch. Neither slot publishes a host port (Caddy is the only

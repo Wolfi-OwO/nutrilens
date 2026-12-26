@@ -1,4 +1,4 @@
-// A client for apps/ai-server's /predict, implementing the failure-handling
+// A client for ai-server's /predict, implementing the failure-handling
 // flow in organizational/activity-diagrams/ai-server-failure-handling.md: a
 // per-attempt timeout, a bounded retry only on transient failures, and a
 // circuit breaker that skips the AI path entirely after repeated failures
@@ -21,7 +21,7 @@ export type AiServerOutcome =
     | { status: 'ok'; result: AiPredictResult }
     /** Timeout, connection failure, 5xx after retries, or the circuit breaker is open. */
     | { status: 'unavailable'; reason: string }
-    /** A 400 from apps/ai-server — the image itself is the problem, retrying won't help. */
+    /** A 400 from ai-server — the image itself is the problem, retrying won't help. */
     | { status: 'invalid_image'; message: string };
 
 export interface AiServerClientOptions {
@@ -112,8 +112,8 @@ export class AiServerClient {
             if (this.#options.internalServiceToken) {
                 headers['X-Internal-Service-Token'] = this.#options.internalServiceToken;
             }
-            // issue #63: lets apps/ai-server's logs be joined back to the
-            // apps/api request that triggered them.
+            // issue #63: lets ai-server's logs be joined back to the
+            // application request that triggered them.
             if (correlationId) {
                 headers['X-Correlation-Id'] = correlationId;
             }
@@ -161,7 +161,7 @@ export class AiServerClient {
 let sharedClient: AiServerClient | undefined;
 
 // Mirrors database/connection.ts's getPool(). Returns undefined rather than
-// throwing when AI_SERVER_URL isn't set — apps/api must still start and
+// throwing when AI_SERVER_URL isn't set — application must still start and
 // serve manual meal logging with no AI server configured at all.
 export function getAiServerClient(): AiServerClient | undefined {
     if (!config.aiServerUrl) {

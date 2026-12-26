@@ -1,5 +1,6 @@
-# The full stack for local development: Postgres, apps/api, apps/ai-server.
-# apps/api and apps/ai-server each also have their own docker-compose.yml
+name: nutrilens
+# The full stack for local development: Postgres, application, ai-server.
+# application and ai-server each also have their own docker-compose.yml
 # for developing one service in isolation — this is the one that wires all
 # three together and matches how they actually talk to each other in
 # deployment (ADR-0001: ai-server reachable only from api, never published
@@ -51,15 +52,15 @@ services:
 
   ai-server:
     build:
-      context: apps/ai-server
+      context: ../ai-server
       dockerfile: Dockerfile
     expose:
       - "8000"
 
   api:
     build:
-      context: .
-      dockerfile: apps/api/Dockerfile
+      context: ..
+      dockerfile: infrastructure/Dockerfile
     ports:
       - "8080:8080"
     environment:
@@ -70,7 +71,7 @@ services:
       AI_SERVER_URL: http://ai-server:8000
       # Required since validateConfig() rejects an empty allowlist (config/index.ts) —
       # matches OAUTH_FRONTEND_BASE_URL's own default below, since this compose
-      # setup serves the frontend same-origin (apps/frontend built into apps/api's
+      # setup serves the frontend same-origin (application/client built into application's
       # own image), where CORS is never actually exercised either way.
       CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:8080}
       # Only ever raised for the e2e workflow (many accounts, one source IP);

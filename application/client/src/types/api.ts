@@ -1,8 +1,8 @@
-// Mirrors apps/api's domain models — dates as ISO strings, not Date, since
+// Mirrors application's domain models — dates as ISO strings, not Date, since
 // that's what actually crosses the wire as JSON.
 
 // The `{ _links, count, items }` envelope every HATEOAS list endpoint now
-// returns (apps/api/src/lib/hateoas.ts's listPayload). `_links` is omitted
+// returns (application/src/lib/hateoas.ts's listPayload). `_links` is omitted
 // here — every hook below unwraps `.items` right in its own queryFn, so the
 // links never reach a component that would need the type for them.
 export interface ListResponse<T> {
@@ -161,7 +161,7 @@ export interface ApiErrorBody {
 //
 // These mirror the handler's PublicStore projection, NOT the store_locations
 // row: phone, source, externalStoreId and the bookkeeping columns are withheld
-// server-side on purpose (see apps/api/src/handlers/store-discovery.handlers.ts),
+// server-side on purpose (see application/src/handlers/store-discovery.handlers.ts),
 // so a client type carrying them would describe a response that never arrives.
 
 export interface Discounter {

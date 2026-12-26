@@ -72,7 +72,7 @@ def get_classifier() -> FoodClassifier:
 
     Cached with `lru_cache` (not a manual singleton) so a test can bypass it
     entirely with a fake and so there's exactly one load path to reason
-    about — mirrors apps/api's `getPool()`.
+    about — mirrors application's `getPool()`.
     """
     model_path = _download(settings.model_filename)
     config_path = _download("config.json")

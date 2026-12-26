@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { after, before, describe, test } from 'node:test';
 
-import { apiRequest, authHeader, registerAndLogin } from '../helpers/api-client.ts';
-import type { TestServer } from '../helpers/server-harness.ts';
-import { startTestServer } from '../helpers/server-harness.ts';
+import { apiRequest, authHeader, registerAndLogin } from '../common.ts';
+import type { TestServer } from '../common.ts';
+import { startTestServer } from '../common.ts';
 
 // H2 regression: a malformed :id used to reach Postgres verbatim, which threw
 // SQLSTATE 22P02 and fell through to an unhandled 500 (leaking the raw driver

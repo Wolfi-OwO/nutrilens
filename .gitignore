@@ -16,8 +16,8 @@ build/
 # depth. The enumerated form previously missed .env.production/.env.staging on this public repo.
 **/.env*
 !.env.example
-!apps/api/.env.example
-!apps/frontend/.env.example
+!application/.env.example
+!application/client/.env.example
 
 # Logs
 logs/

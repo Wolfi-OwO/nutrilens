@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
 import { after, before, describe, test } from 'node:test';
 
-import '../helpers/high-login-limit.ts';
+import '../high-login-limit.ts';
 
-import { apiRequest } from '../helpers/api-client.ts';
-import { uniqueEmail } from '../helpers/random.ts';
-import type { TestServer } from '../helpers/server-harness.ts';
-import { startTestServer } from '../helpers/server-harness.ts';
+import { apiRequest } from '../common.ts';
+import { uniqueEmail } from '../common.ts';
+import type { TestServer } from '../common.ts';
+import { startTestServer } from '../common.ts';
 
 /** What the browser sends: a derived proof, never the typed password. */
 const proof = (tag: string): string => 'pw1$' + tag.padEnd(43, 'x');

@@ -1,11 +1,11 @@
-# Served verbatim by express.static from apps/api/src/static-frontend.ts —
+# Served verbatim by express.static from application/src/static-frontend.ts —
 # Vite copies this file into dist/, which the API image mounts as public/.
 # Without it, /robots.txt falls through to the SPA fallback and answers with
 # index.html as text/html.
 #
 # Disallowed paths are the authenticated app, the auth entry points and the
 # API's own top-level segments (kept in sync with
-# apps/api/src/lib/api-path-segments.ts). Everything else — /about and the
+# application/src/lib/api-path-segments.ts). Everything else — /about and the
 # legal pages — is public content and stays crawlable.
 
 User-agent: *

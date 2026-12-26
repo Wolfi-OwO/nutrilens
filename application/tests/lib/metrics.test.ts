@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import { after, before, describe, test } from 'node:test';
 
 import { config } from '../../src/config/index.ts';
-import type { TestServer } from '../helpers/server-harness.ts';
-import { startTestServer } from '../helpers/server-harness.ts';
+import type { TestServer } from '../common.ts';
+import { startTestServer } from '../common.ts';
 
 // Prometheus exposition format is plain text, not JSON — tests/helpers'
 // apiRequest always calls response.json(), so this route needs a raw fetch.

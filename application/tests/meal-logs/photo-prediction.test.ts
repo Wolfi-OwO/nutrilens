@@ -1,7 +1,7 @@
 /**
- * Integration tests for the apps/api -> apps/ai-server call path, both the
+ * Integration tests for the application -> ai-server call path, both the
  * happy path and the failure paths from ADR-0003 — against a real HTTP
- * server standing in for apps/ai-server, not a mocked client. The
+ * server standing in for ai-server, not a mocked client. The
  * AiServerClient singleton is constructed once at module-import time (see
  * routes/meal-log.routes.ts), so AI_SERVER_* env vars must be set — and the
  * fake ai-server bound to a real port — before anything that transitively
@@ -21,8 +21,8 @@ import { createServer } from 'node:http';
 import type { IncomingMessage, Server, ServerResponse } from 'node:http';
 import { after, before, describe, test } from 'node:test';
 
-import type { registerAndLogin as RegisterAndLoginFn } from '../helpers/api-client.ts';
-import type { TestServer } from '../helpers/server-harness.ts';
+import type { registerAndLogin as RegisterAndLoginFn } from '../common.ts';
+import type { TestServer } from '../common.ts';
 
 type FakeMode = 'ok' | 'not_confident' | 'timeout' | 'error500' | 'invalid400' | 'malformed';
 
@@ -59,7 +59,10 @@ function startFakeAiServer(): Promise<{ url: string; close: () => Promise<void> 
 
         const body =
             fakeMode === 'not_confident'
-                ? { predictions: [{ label: 'unknown_dish', confidence: 0.12 }], is_confident: false }
+                ? {
+                      predictions: [{ label: 'unknown_dish', confidence: 0.12 }],
+                      is_confident: false,
+                  }
                 : { predictions: [{ label: 'beignets', confidence: 0.999 }], is_confident: true };
         res.writeHead(200, { 'content-type': 'application/json' });
         res.end(JSON.stringify(body));
@@ -79,7 +82,7 @@ function startFakeAiServer(): Promise<{ url: string; close: () => Promise<void> 
     });
 }
 
-describe('meal-logs: photo-prediction (apps/ai-server integration)', () => {
+describe('meal-logs: photo-prediction (ai-server integration)', () => {
     let fakeAiServer: Awaited<ReturnType<typeof startFakeAiServer>>;
     let server: TestServer;
     let registerAndLogin: typeof RegisterAndLoginFn;
@@ -99,14 +102,18 @@ describe('meal-logs: photo-prediction (apps/ai-server integration)', () => {
         process.env.AI_SERVER_CIRCUIT_BREAKER_THRESHOLD = '5';
         process.env.AI_SERVER_CIRCUIT_BREAKER_COOLDOWN_MS = '500';
 
-        const serverHarness = await import('../helpers/server-harness.ts');
-        const apiClient = await import('../helpers/api-client.ts');
+        const serverHarness = await import('../common.ts');
+        const apiClient = await import('../common.ts');
         registerAndLogin = apiClient.registerAndLogin;
         server = await serverHarness.startTestServer();
 
         apiRequestMultipart = async (baseUrl, path, token, fileBytes, filename) => {
             const form = new FormData();
-            form.append('file', new Blob([new Uint8Array(fileBytes)], { type: 'image/jpeg' }), filename);
+            form.append(
+                'file',
+                new Blob([new Uint8Array(fileBytes)], { type: 'image/jpeg' }),
+                filename,
+            );
             const response = await fetch(`${baseUrl}${path}`, {
                 method: 'POST',
                 headers: { Authorization: `Bearer ${token}` },
@@ -159,7 +166,7 @@ describe('meal-logs: photo-prediction (apps/ai-server integration)', () => {
         assert.equal(result.isConfident, false);
     });
 
-    test('a 400 from apps/ai-server surfaces as a 400, not silently swallowed', async () => {
+    test('a 400 from ai-server surfaces as a 400, not silently swallowed', async () => {
         fakeMode = 'invalid400';
         const user = await registerAndLogin(server.baseUrl, 'photo-invalid');
 
@@ -210,7 +217,7 @@ describe('meal-logs: photo-prediction (apps/ai-server integration)', () => {
         assert.equal(result.reason, 'malformed_response');
     });
 
-    test('a 5xx from apps/ai-server falls back gracefully rather than raising a 502', async () => {
+    test('a 5xx from ai-server falls back gracefully rather than raising a 502', async () => {
         fakeMode = 'error500';
         const user = await registerAndLogin(server.baseUrl, 'photo-500');
 

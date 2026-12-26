@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import { after, before, describe, test } from 'node:test';
 
-import { apiRequest } from '../helpers/api-client.ts';
-import { uniqueEmail } from '../helpers/random.ts';
-import type { TestServer } from '../helpers/server-harness.ts';
-import { startTestServer } from '../helpers/server-harness.ts';
+import { apiRequest } from '../common.ts';
+import { uniqueEmail } from '../common.ts';
+import type { TestServer } from '../common.ts';
+import { startTestServer } from '../common.ts';
 import { getPool } from '../../src/database/connection.ts';
 import { signAccessToken } from '../../src/lib/jwt.ts';
 import { AuthProviderRepository } from '../../src/repository/auth-provider.repository.ts';
@@ -34,11 +34,16 @@ describe('oauth routes', () => {
         const { status, body } = await apiRequest(server.baseUrl, '/auth/providers');
         assert.equal(status, 200);
         assert.deepEqual((body as { providers: unknown[] }).providers, []);
-        assert.equal((body as { _links: { self: { href: string } } })._links.self.href, '/auth/providers');
+        assert.equal(
+            (body as { _links: { self: { href: string } } })._links.self.href,
+            '/auth/providers',
+        );
     });
 
     test('GET /auth/:provider 404s for an unknown provider name', async () => {
-        const { status } = await apiRequest(server.baseUrl, '/auth/not-a-real-provider', { redirect: 'manual' });
+        const { status } = await apiRequest(server.baseUrl, '/auth/not-a-real-provider', {
+            redirect: 'manual',
+        });
         assert.equal(status, 404);
     });
 

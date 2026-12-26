@@ -127,7 +127,7 @@ let passed = true;
 cleanUp();
 try {
     console.log('building the API image ...');
-    docker('build', '-q', '-f', 'apps/api/Dockerfile', '-t', 'nutrilens-load-check', '.');
+    docker('build', '-q', '-f', 'infrastructure/Dockerfile', '-t', 'nutrilens-load-check', '.');
     docker('network', 'create', network);
     docker(
         'run',
@@ -162,7 +162,7 @@ try {
     await setup.end();
     admin = await connect('postgresql://postgres:su@127.0.0.1:55441/nl');
     await admin.query('CREATE EXTENSION postgis');
-    execFileSync('node', ['apps/api/scripts/run-migrations.mjs'], {
+    execFileSync('node', ['application/scripts/run-migrations.mjs'], {
         cwd: root,
         env: { ...process.env, DATABASE_URL: hostUrl },
         stdio: 'ignore',

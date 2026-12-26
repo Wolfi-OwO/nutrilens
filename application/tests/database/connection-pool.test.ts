@@ -56,29 +56,39 @@ describe('the connection pool under load', () => {
         await pool.shutdown();
     });
 
-    test('answers 503, not 500, when the wait for a connection times out', { timeout: 5000 }, async () => {
-        const pool = new DatabaseConnectionPool(process.env.DATABASE_URL as string, 1, 200);
-        let release = (): void => undefined;
-        let holding = (): void => undefined;
-        const held = new Promise<void>((resolve) => (holding = resolve));
-        const busy = pool.transaction(async () => {
-            holding();
-            await new Promise<void>((resolve) => (release = resolve));
-        });
-        await held;
+    test(
+        'answers 503, not 500, when the wait for a connection times out',
+        { timeout: 5000 },
+        async () => {
+            const pool = new DatabaseConnectionPool(process.env.DATABASE_URL as string, 1, 200);
+            let release = (): void => undefined;
+            let holding = (): void => undefined;
+            const held = new Promise<void>((resolve) => (holding = resolve));
+            const busy = pool.transaction(async () => {
+                holding();
+                await new Promise<void>((resolve) => (release = resolve));
+            });
+            await held;
 
-        try {
-            for (const attempt of [pool.query('SELECT 1'), pool.transaction(() => Promise.resolve())]) {
-                const error = await attempt.then(() => assert.fail('should have timed out'), (e: unknown) => e);
-                assert.ok(error instanceof ServiceUnavailableError);
-                assert.deepEqual(answerFor(error), { status: 503, retryAfter: '1' });
+            try {
+                for (const attempt of [
+                    pool.query('SELECT 1'),
+                    pool.transaction(() => Promise.resolve()),
+                ]) {
+                    const error = await attempt.then(
+                        () => assert.fail('should have timed out'),
+                        (e: unknown) => e,
+                    );
+                    assert.ok(error instanceof ServiceUnavailableError);
+                    assert.deepEqual(answerFor(error), { status: 503, retryAfter: '1' });
+                }
+            } finally {
+                release();
+                await busy;
+                await pool.shutdown();
             }
-        } finally {
-            release();
-            await busy;
-            await pool.shutdown();
-        }
-    });
+        },
+    );
 
     test('answers 503 when the database has no connection slot left (53300)', async () => {
         await admin.query(`CREATE ROLE ${role} LOGIN PASSWORD 'pool-test' CONNECTION LIMIT 0`);
@@ -87,37 +97,44 @@ describe('the connection pool under load', () => {
         url.password = 'pool-test';
         const pool = new DatabaseConnectionPool(url.href, 1, 5000);
 
-        const error = await pool.query('SELECT 1').then(() => assert.fail('should be refused'), (e: unknown) => e);
+        const error = await pool.query('SELECT 1').then(
+            () => assert.fail('should be refused'),
+            (e: unknown) => e,
+        );
 
         assert.equal(answerFor(error).status, 503);
         await pool.shutdown();
     });
 
     // A database restart cuts the socket under a running query. Node ends the process when nobody listens for that.
-    test('survives a connection that drops while a query is running', { timeout: 10_000 }, async () => {
-        const target = new URL(process.env.DATABASE_URL as string);
-        const sockets: net.Socket[] = [];
-        const proxy = net.createServer((client) => {
-            const server = net.connect(Number(target.port) || 5432, target.hostname);
-            sockets.push(client, server);
-            client.pipe(server).pipe(client);
-            client.on('error', () => undefined);
-            server.on('error', () => undefined);
-        });
-        await new Promise<void>((resolve) => proxy.listen(0, '127.0.0.1', resolve));
-        const url = new URL(target.href);
-        url.hostname = '127.0.0.1';
-        url.port = String((proxy.address() as net.AddressInfo).port);
-        const pool = new DatabaseConnectionPool(url.href, 1, 2000);
+    test(
+        'survives a connection that drops while a query is running',
+        { timeout: 10_000 },
+        async () => {
+            const target = new URL(process.env.DATABASE_URL as string);
+            const sockets: net.Socket[] = [];
+            const proxy = net.createServer((client) => {
+                const server = net.connect(Number(target.port) || 5432, target.hostname);
+                sockets.push(client, server);
+                client.pipe(server).pipe(client);
+                client.on('error', () => undefined);
+                server.on('error', () => undefined);
+            });
+            await new Promise<void>((resolve) => proxy.listen(0, '127.0.0.1', resolve));
+            const url = new URL(target.href);
+            url.hostname = '127.0.0.1';
+            url.port = String((proxy.address() as net.AddressInfo).port);
+            const pool = new DatabaseConnectionPool(url.href, 1, 2000);
 
-        const running = pool.query('SELECT pg_sleep(5)');
-        const rejected = assert.rejects(running);
-        await new Promise((resolve) => setTimeout(resolve, 300));
-        for (const socket of sockets) socket.destroy();
-        await rejected;
+            const running = pool.query('SELECT pg_sleep(5)');
+            const rejected = assert.rejects(running);
+            await new Promise((resolve) => setTimeout(resolve, 300));
+            for (const socket of sockets) socket.destroy();
+            await rejected;
 
-        assert.equal((await pool.query('SELECT 1')).rowCount, 1);
-        await pool.shutdown();
-        proxy.close();
-    });
+            assert.equal((await pool.query('SELECT 1')).rowCount, 1);
+            await pool.shutdown();
+            proxy.close();
+        },
+    );
 });

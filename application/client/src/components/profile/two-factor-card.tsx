@@ -9,7 +9,7 @@ import { useAuth } from '@/hooks/use-auth';
 import { ApiError, api } from '@/lib/api-client';
 import { withPasswordProof } from '@/lib/password-proof';
 
-// Optional TOTP two-factor sign-in (apps/api: /users/me/2fa/*). The secret is shown as text
+// Optional TOTP two-factor sign-in (application: /users/me/2fa/*). The secret is shown as text
 // and as an otpauth link rather than a QR image: no QR dependency is in the bundle, and every
 // authenticator app accepts a typed secret or the link.
 type Step = 'loading' | 'off' | 'setup' | 'codes' | 'on';

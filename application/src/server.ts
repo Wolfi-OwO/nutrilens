@@ -10,7 +10,7 @@ validateConfig();
 const app = createApp();
 
 const server = app.listen(config.port, () => {
-    logger.info({ port: config.port }, 'apps/api listening');
+    logger.info({ port: config.port }, 'application listening');
 });
 
 drainOnSignal(server, () => getPool().shutdown());

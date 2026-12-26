@@ -29,7 +29,7 @@ export function isFromHost(url: string, domain: string): boolean {
 }
 
 /**
- * `avatarUrl`/`avatarUploaded` (see apps/api's `toAvatarUrl`) already fully
+ * `avatarUrl`/`avatarUploaded` (see application's `toAvatarUrl`) already fully
  * determine which of the four sources is live — never re-derive this from
  * anything else. An own upload always wins; between the two provider
  * sources, only GitHub/Google hot-link to their own domain, so a same-origin

@@ -153,7 +153,7 @@ export function ProfileInfoCard({
 
                 {/*
                     No password-change UI here — for anyone, not just OAuth-only
-                    accounts. apps/api has no change-password endpoint at all yet
+                    accounts. application has no change-password endpoint at all yet
                     (only email/password + displayName at registration), so there's
                     nothing this form could call; adding one is backend scope.
                 */}

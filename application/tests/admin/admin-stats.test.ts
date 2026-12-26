@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import { after, before, describe, test } from 'node:test';
 
-import { apiRequest, registerAndLogin } from '../helpers/api-client.ts';
-import { promoteToAdmin } from '../helpers/db.ts';
-import type { TestServer } from '../helpers/server-harness.ts';
-import { startTestServer } from '../helpers/server-harness.ts';
+import { apiRequest, registerAndLogin } from '../common.ts';
+import { promoteToAdmin } from '../common.ts';
+import type { TestServer } from '../common.ts';
+import { startTestServer } from '../common.ts';
 
 describe('GET /admin/stats (#102, UC-66)', () => {
     let server: TestServer;

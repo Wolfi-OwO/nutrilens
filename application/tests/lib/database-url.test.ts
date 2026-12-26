@@ -5,7 +5,7 @@ import { describeDatabaseTarget, pinVerifyFullSsl } from '../../src/lib/database
 
 describe('pinVerifyFullSsl', () => {
     test('leaves local and compose targets untouched', () => {
-        // Verbatim from apps/api/.env.example, both docker-compose.yml files
+        // Verbatim from application/.env.example, both docker-compose.yml files
         // and ci.yml — none of them speaks TLS, so a pinned verify-full would
         // break every local run and the whole test suite.
         for (const local of [

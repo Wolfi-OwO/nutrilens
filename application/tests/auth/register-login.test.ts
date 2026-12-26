@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import { after, before, describe, test } from 'node:test';
 
-import { apiRequest } from '../helpers/api-client.ts';
-import { uniqueEmail } from '../helpers/random.ts';
-import type { TestServer } from '../helpers/server-harness.ts';
-import { startTestServer } from '../helpers/server-harness.ts';
+import { apiRequest } from '../common.ts';
+import { uniqueEmail } from '../common.ts';
+import type { TestServer } from '../common.ts';
+import { startTestServer } from '../common.ts';
 
 describe('auth: register + login', () => {
     let server: TestServer;
@@ -21,7 +21,11 @@ describe('auth: register + login', () => {
         const email = uniqueEmail('register');
         const { status, body } = await apiRequest(server.baseUrl, '/users', {
             method: 'POST',
-            body: JSON.stringify({ email, password: 'correct horse battery staple', displayName: 'Reg Test' }),
+            body: JSON.stringify({
+                email,
+                password: 'correct horse battery staple',
+                displayName: 'Reg Test',
+            }),
         });
 
         assert.equal(status, 201);
@@ -33,19 +37,33 @@ describe('auth: register + login', () => {
 
     test('rejects a duplicate email with 409', async () => {
         const email = uniqueEmail('duplicate');
-        const payload = { email, password: 'correct horse battery staple', displayName: 'Dup Test' };
+        const payload = {
+            email,
+            password: 'correct horse battery staple',
+            displayName: 'Dup Test',
+        };
 
-        const first = await apiRequest(server.baseUrl, '/users', { method: 'POST', body: JSON.stringify(payload) });
+        const first = await apiRequest(server.baseUrl, '/users', {
+            method: 'POST',
+            body: JSON.stringify(payload),
+        });
         assert.equal(first.status, 201);
 
-        const second = await apiRequest(server.baseUrl, '/users', { method: 'POST', body: JSON.stringify(payload) });
+        const second = await apiRequest(server.baseUrl, '/users', {
+            method: 'POST',
+            body: JSON.stringify(payload),
+        });
         assert.equal(second.status, 409);
     });
 
     test('rejects a password shorter than 8 characters', async () => {
         const { status, body } = await apiRequest(server.baseUrl, '/users', {
             method: 'POST',
-            body: JSON.stringify({ email: uniqueEmail('shortpw'), password: 'short', displayName: 'Short' }),
+            body: JSON.stringify({
+                email: uniqueEmail('shortpw'),
+                password: 'short',
+                displayName: 'Short',
+            }),
         });
         assert.equal(status, 400);
         assert.equal((body as { error: string }).error, 'BadRequestError');
@@ -85,7 +103,11 @@ describe('auth: register + login', () => {
         const email = uniqueEmail('wrongpw');
         await apiRequest(server.baseUrl, '/users', {
             method: 'POST',
-            body: JSON.stringify({ email, password: 'correct horse battery staple', displayName: 'Wrong PW' }),
+            body: JSON.stringify({
+                email,
+                password: 'correct horse battery staple',
+                displayName: 'Wrong PW',
+            }),
         });
 
         const { status } = await apiRequest(server.baseUrl, '/auth/login', {

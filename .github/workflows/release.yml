@@ -1,6 +1,6 @@
 name: Release
 
-# Publishing a GitHub Release builds apps/api's and apps/ai-server's images
+# Publishing a GitHub Release builds application's and ai-server's images
 # and pushes them to the private GitHub Container Registry (ghcr.io). The
 # workflow's own GITHUB_TOKEN is enough for the push, no stored credential.
 #
@@ -58,7 +58,7 @@ jobs:
       - name: Write the version into every file that records it
         env:
           TAG: ${{ github.event.release.tag_name }}
-        run: node scripts/set-version.mjs "${TAG#v}"
+        run: node organizational/scripts/set-version.mjs "${TAG#v}"
       - name: Land the bump on main and move the tag onto it
         env:
           GH_TOKEN: ${{ secrets.RELEASE_PLEASE_TOKEN }}
@@ -101,7 +101,7 @@ jobs:
         run: |
           git fetch --force origin "refs/tags/${TAG}:refs/tags/${TAG}"
           git checkout --force "$TAG"
-          node scripts/check-version-sync.mjs
+          node organizational/scripts/check-version-sync.mjs
 
   resolve-metadata:
     name: Resolve image metadata
@@ -133,9 +133,13 @@ jobs:
     name: Push images to GHCR
     runs-on: ubuntu-latest
     needs: resolve-metadata
+    # A skipped ancestor (sync-version on a manual run) would otherwise skip this job too.
+    if: ${{ !cancelled() && needs.resolve-metadata.result == 'success' }}
     steps:
       - uses: actions/checkout@v7
         with:
+          # By name: the tag was moved during this run, so the commit that started it no longer matches.
+          ref: ${{ needs.resolve-metadata.outputs.tag }}
           fetch-depth: 0
 
       - name: Log in to GHCR
@@ -152,7 +156,7 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           context: .
-          file: apps/api/Dockerfile
+          file: infrastructure/Dockerfile
           push: true
           # Plain single-platform manifest, not an OCI index — see
           # portfolio-webpage's release.yml for why (a registry cleanup that
@@ -182,7 +186,7 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
-      # The AI server changes rarely and its image is the heavy one. When nothing under apps/ai-server changed
+      # The AI server changes rarely and its image is the heavy one. When nothing under ai-server changed
       # since the previous release tag and that tag's image exists, the new tag is pointed at the existing image
       # (a registry copy, no build), so the compose file can keep pulling nutrilens-ai-server:<release tag>.
       - name: Decide whether the AI server image needs a build
@@ -194,9 +198,9 @@ jobs:
           PREV="$(git tag --list 'v[0-9]*' --sort=-v:refname | grep -vx "$TAG" | head -1 || true)"
           echo "build=true" >> "$GITHUB_OUTPUT"
           if [ -z "$PREV" ]; then echo "No previous release tag, building."; exit 0; fi
-          if ! git diff --quiet "$PREV" HEAD -- apps/ai-server; then echo "apps/ai-server changed since $PREV, building."; exit 0; fi
+          if ! git diff --quiet "$PREV" HEAD -- ai-server; then echo "ai-server changed since $PREV, building."; exit 0; fi
           if ! docker buildx imagetools inspect "$AI_IMAGE:$PREV" >/dev/null 2>&1; then echo "No image $AI_IMAGE:$PREV, building."; exit 0; fi
-          echo "apps/ai-server unchanged since $PREV, reusing its image."
+          echo "ai-server unchanged since $PREV, reusing its image."
           echo "build=false" >> "$GITHUB_OUTPUT"
           echo "prev=$PREV" >> "$GITHUB_OUTPUT"
 
@@ -214,8 +218,8 @@ jobs:
         if: steps.ai.outputs.build == 'true'
         uses: docker/build-push-action@v7
         with:
-          context: apps/ai-server
-          file: apps/ai-server/Dockerfile
+          context: ai-server
+          file: ai-server/Dockerfile
           push: true
           provenance: false
           sbom: false
@@ -259,6 +263,7 @@ jobs:
   staging:
     name: Staging
     needs: resolve-metadata
+    if: ${{ !cancelled() && needs.resolve-metadata.result == 'success' }}
     uses: ./.github/workflows/staging-check.yml
     with:
       ref: ${{ needs.resolve-metadata.outputs.tag }}
@@ -268,6 +273,7 @@ jobs:
   deploy-to-vps:
     name: Deploy to the Contabo VPS
     needs: [resolve-metadata, push-image, staging]
+    if: ${{ !cancelled() && !failure() && needs.push-image.result == 'success' && needs.staging.result == 'success' }}
     uses: ./.github/workflows/deploy.yml
     with:
       tag: ${{ needs.resolve-metadata.outputs.tag }}

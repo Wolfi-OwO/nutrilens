@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  Hand-maintained: the route table in apps/frontend/src/App.tsx is JSX
+  Hand-maintained: the route table in application/client/src/App.tsx is JSX
   (<Route path="..."> nested under <ProtectedRoute />), and whether a route
   is public depends on that nesting, not on the path string — so it can't be
   extracted reliably without a JSX parser. Adding a public route to App.tsx

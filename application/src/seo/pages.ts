@@ -1,7 +1,7 @@
 // What a crawler reads before any script runs. The built index.html carries one head for every URL, and Google files a
 // page whose first-fetch canonical points at "/" as an alias of the landing page, so each public route gets its own
 // title, description, canonical and heading here and static-frontend.ts fills them into the shell it sends.
-// Keep this list equal to PUBLIC in apps/frontend/src/components/route-seo.tsx and to public/sitemap.xml.
+// Keep this list equal to PUBLIC in application/client/src/components/route-seo.tsx and to public/sitemap.xml.
 
 export const ORIGIN = 'https://nutrilens.woofi-developments.at';
 

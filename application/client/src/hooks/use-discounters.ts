@@ -11,7 +11,7 @@ import type {
 // deploy-scale event, not a per-session one. The app-wide default staleTime is
 // 30s (main.tsx), which would refetch the 31-chain list every time the picker
 // is reopened — and apiRateLimiter caps the whole app at 300 req/15min per IP
-// (apps/api/src/middlewares/rate-limit.ts). Ten minutes is far longer than any
+// (application/src/middlewares/rate-limit.ts). Ten minutes is far longer than any
 // logging session and still short enough that an import lands the same day.
 const REFERENCE_DATA_STALE_MS = 10 * 60 * 1000;
 

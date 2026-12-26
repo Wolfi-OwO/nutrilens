@@ -4,7 +4,7 @@ import pino from 'pino';
 import { config } from '../config/index.ts';
 
 // Field names (timestamp/level/message) deliberately match
-// apps/ai-server's own JsonFormatter (logging_config.py) — issue #62 — so a
+// ai-server's own JsonFormatter (logging_config.py) — issue #62 — so a
 // log aggregator sees one schema across both services, not two.
 export const logger = pino({
     level: config.logLevel,

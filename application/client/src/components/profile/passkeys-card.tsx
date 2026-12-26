@@ -7,7 +7,7 @@ import { ApiError } from '@/lib/api-client';
 import { addPasskey, listPasskeys, passkeysSupported, removePasskey } from '@/lib/passkeys';
 import type { PasskeyInfo } from '@/lib/passkeys';
 
-// Passkeys (apps/api: /users/me/passkeys*): a fingerprint, face, screen lock or security key signs in without a
+// Passkeys (application: /users/me/passkeys*): a fingerprint, face, screen lock or security key signs in without a
 // password. They sit next to the password and two-factor, none of them replaces another.
 export function PasskeysCard() {
     const intl = useIntl();

@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { after, before, describe, test } from 'node:test';
 
-import type { TestServer } from '../helpers/server-harness.ts';
-import { startTestServer } from '../helpers/server-harness.ts';
+import type { TestServer } from '../common.ts';
+import { startTestServer } from '../common.ts';
 
 describe('GET /api', () => {
     let server: TestServer;

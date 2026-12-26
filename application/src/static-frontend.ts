@@ -7,7 +7,7 @@ import { isApiPath } from './lib/api-path-segments.ts';
 import { PAGES } from './seo/pages.ts';
 import { renderIndex } from './seo/render.ts';
 
-// The Dockerfile copies apps/frontend's built dist/ here (see apps/api/Dockerfile) —
+// The Dockerfile copies application/client's built dist/ here (see application/Dockerfile) —
 // a sibling of dist/ (compiled) or src/ (typecheck-only), one level up from either.
 const FRONTEND_DIST = join(dirname(fileURLToPath(import.meta.url)), '..', 'public');
 
@@ -19,7 +19,7 @@ const REVALIDATE = 'no-cache';
 const ASSETS_DIR = join(FRONTEND_DIST, 'assets') + sep;
 
 /**
- * Every path apps/frontend/src/App.tsx answers. index.html is the reply for any URL, but only these are a 200: a
+ * Every path application/client/src/App.tsx answers. index.html is the reply for any URL, but only these are a 200: a
  * made-up address gets the same shell with a 404 status, so crawlers drop it and the client renders its not-found
  * page. A route added to App.tsx has to be added here too (tests/lib/known-routes.test.ts checks the two agree).
  */
@@ -47,11 +47,11 @@ export function isKnownRoute(pathname: string): boolean {
 }
 
 /**
- * Serves apps/frontend's built assets and falls back to index.html for
+ * Serves application/client's built assets and falls back to index.html for
  * client-side routes, mirroring portfolio-webpage's Express + client/dist
  * pattern. A no-op if the built assets aren't present (local `npm run dev`
  * runs the frontend from its own Vite server instead — see
- * apps/frontend/.env.example's VITE_API_BASE_URL).
+ * application/client/.env.example's VITE_API_BASE_URL).
  *
  * Must be mounted after every API router and before `notFound`.
  */

@@ -17,7 +17,7 @@ import { OAuthButtons } from '@/components/auth/oauth-buttons';
 import { useAuth } from '@/hooks/use-auth';
 import { ApiError } from '@/lib/api-client';
 
-// Mirrors UserService.MIN_PASSWORD_LENGTH (apps/api/src/services/user-service.ts)
+// Mirrors UserService.MIN_PASSWORD_LENGTH (application/src/services/user-service.ts)
 // — the only real server-side rule. Client-side validation is UX only; the
 // server re-validates independently, so this constant just needs to match
 // what the server actually enforces, not invent stricter rules of its own.

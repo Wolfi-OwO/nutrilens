@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import { after, afterEach, before, describe, test } from 'node:test';
 
 import { config, validateConfig } from '../../src/config/index.ts';
-import type { TestServer } from '../helpers/server-harness.ts';
-import { startTestServer } from '../helpers/server-harness.ts';
+import type { TestServer } from '../common.ts';
+import { startTestServer } from '../common.ts';
 
 // config is read at start-up in production; here the flag is flipped per test and always put back.
 describe('test mode', () => {
@@ -41,17 +41,30 @@ describe('test mode', () => {
 
     test('switches registration and sign-in off', async () => {
         config.testMode = true;
-        const body = JSON.stringify({ email: 'x@example.com', password: 'correct horse battery staple' });
+        const body = JSON.stringify({
+            email: 'x@example.com',
+            password: 'correct horse battery staple',
+        });
         const headers = { 'Content-Type': 'application/json' };
-        assert.equal((await fetch(`${server.baseUrl}/users`, { method: 'POST', headers, body })).status, 403);
-        assert.equal((await fetch(`${server.baseUrl}/auth/login`, { method: 'POST', headers, body })).status, 403);
+        assert.equal(
+            (await fetch(`${server.baseUrl}/users`, { method: 'POST', headers, body })).status,
+            403,
+        );
+        assert.equal(
+            (await fetch(`${server.baseUrl}/auth/login`, { method: 'POST', headers, body })).status,
+            403,
+        );
     });
 
     test('says so on /api/info, and only then', async () => {
-        const off = (await (await fetch(`${server.baseUrl}/api/info`)).json()) as { testMode?: boolean };
+        const off = (await (await fetch(`${server.baseUrl}/api/info`)).json()) as {
+            testMode?: boolean;
+        };
         assert.equal(off.testMode, undefined);
         config.testMode = true;
-        const on = (await (await fetch(`${server.baseUrl}/api/info`)).json()) as { testMode?: boolean };
+        const on = (await (await fetch(`${server.baseUrl}/api/info`)).json()) as {
+            testMode?: boolean;
+        };
         assert.equal(on.testMode, true);
     });
 

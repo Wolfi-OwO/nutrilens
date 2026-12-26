@@ -8,13 +8,13 @@ import { MAX_DECODED_PIXELS } from './image-limits.ts';
  * all metadata by default unless `.withMetadata()` is called, which this
  * deliberately never does.
  *
- * Runs before the photo leaves apps/api toward apps/ai-server — even though
+ * Runs before the photo leaves application toward ai-server — even though
  * ai-server persists nothing (NFR-SEC-02), the NFR draws the boundary at
- * apps/api specifically, so a photo's location never crosses a process
+ * application specifically, so a photo's location never crosses a process
  * boundary at all, not even transiently.
  *
  * Falls back to the original buffer on a decode failure — malformed-image
- * rejection is `apps/ai-server`'s job (`preprocess_image`, a 400 there);
+ * rejection is `ai-server`'s job (`preprocess_image`, a 400 there);
  * this function only strips metadata for images it can actually read. A
  * compression bomb now takes that same path: `MAX_DECODED_PIXELS` makes
  * sharp throw instead of allocating, so the bomb is forwarded unexpanded

@@ -24,7 +24,7 @@ def verify_internal_service_token(
 ) -> None:
     """NFR-SEC-01: a service-to-service credential, on top of network
     isolation. A no-op when AI_SERVER_INTERNAL_SERVICE_TOKEN isn't set (local
-    dev, apps/ai-server's own test suite) — see config.py's doc comment."""
+    dev, ai-server's own test suite) — see config.py's doc comment."""
     if settings.internal_service_token is None:
         return
     if x_internal_service_token != settings.internal_service_token:

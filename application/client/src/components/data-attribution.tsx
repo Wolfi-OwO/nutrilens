@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils';
 //
 // GET /discounters, /discounters/:code/stores and /stores/near carry an
 // `attribution` field whenever the body contains OpenStreetMap rows, and omit
-// it entirely when nothing is owed (see apps/api/src/handlers/
+// it entirely when nothing is owed (see application/src/handlers/
 // store-discovery.handlers.ts). Anything rendering those rows renders this
 // component with that field — undefined in, nothing out, so a list of purely
 // purchased rows never claims an OSM provenance it does not have.

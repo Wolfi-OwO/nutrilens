@@ -112,7 +112,7 @@ export const config = {
     },
 
     // Stamped into the image by the Dockerfile's OCI labels/build-args (see
-    // GET /version and apps/frontend's footer) — 'dev' outside a real build.
+    // GET /version and application/client's footer) — 'dev' outside a real build.
     buildInfo: {
         name: 'nutrilens',
         version: process.env.APP_VERSION ?? 'dev',

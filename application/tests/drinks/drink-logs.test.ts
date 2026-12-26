@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import { after, before, describe, test } from 'node:test';
 
-import { apiRequest, authHeader, registerAndLogin } from '../helpers/api-client.ts';
-import type { RegisteredUser } from '../helpers/api-client.ts';
-import type { TestServer } from '../helpers/server-harness.ts';
-import { startTestServer } from '../helpers/server-harness.ts';
+import { apiRequest, authHeader, registerAndLogin } from '../common.ts';
+import type { RegisteredUser } from '../common.ts';
+import type { TestServer } from '../common.ts';
+import { startTestServer } from '../common.ts';
 
 interface Summary {
     volumeMl: number;
@@ -34,7 +34,11 @@ describe('drink logs', () => {
         await server.close();
     });
 
-    const log = (u: RegisteredUser, drinkType: string, volumeMl: number): Promise<{ status: number; body: unknown }> =>
+    const log = (
+        u: RegisteredUser,
+        drinkType: string,
+        volumeMl: number,
+    ): Promise<{ status: number; body: unknown }> =>
         apiRequest(server.baseUrl, '/drink-logs', {
             method: 'POST',
             headers: authHeader(u),
@@ -56,7 +60,9 @@ describe('drink logs', () => {
     });
 
     test('the catalog lists the eight drinks', async () => {
-        const { status, body } = await apiRequest(server.baseUrl, '/drinks', { headers: authHeader(user) });
+        const { status, body } = await apiRequest(server.baseUrl, '/drinks', {
+            headers: authHeader(user),
+        });
         assert.equal(status, 200);
         assert.equal((body as { items: unknown[] }).items.length, 8);
     });
@@ -69,7 +75,7 @@ describe('drink logs', () => {
         assert.equal(s.volumeMl, 0);
     });
 
-    test('500 ml of juice counts in hydration and in the day\'s carbs', async () => {
+    test("500 ml of juice counts in hydration and in the day's carbs", async () => {
         const juiceUser = await registerAndLogin(server.baseUrl, 'drinks-juice');
         assert.equal((await log(juiceUser, 'juice', 500)).status, 201);
         const s = await summary(juiceUser);
@@ -116,11 +122,21 @@ describe('drink logs', () => {
         const id = (created.body as { id: string }).id;
         assert.equal((await summary(other)).volumeMl, 0);
         assert.equal(
-            (await apiRequest(server.baseUrl, `/drink-logs/${id}`, { method: 'DELETE', headers: authHeader(other) })).status,
+            (
+                await apiRequest(server.baseUrl, `/drink-logs/${id}`, {
+                    method: 'DELETE',
+                    headers: authHeader(other),
+                })
+            ).status,
             404,
         );
         assert.equal(
-            (await apiRequest(server.baseUrl, `/drink-logs/${id}`, { method: 'DELETE', headers: authHeader(owner) })).status,
+            (
+                await apiRequest(server.baseUrl, `/drink-logs/${id}`, {
+                    method: 'DELETE',
+                    headers: authHeader(owner),
+                })
+            ).status,
             204,
         );
         assert.equal((await summary(owner)).volumeMl, 0);

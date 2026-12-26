@@ -12,6 +12,6 @@
  * 40 megapixels is comfortably past any real phone camera (a 48MP sensor
  * writes ~12MP by default; the largest common full-frame stills are ~60MP
  * and would be rejected — acceptable for a 256x256 avatar and for a photo
- * that apps/ai-server downscales anyway).
+ * that ai-server downscales anyway).
  */
 export const MAX_DECODED_PIXELS = 40_000_000;

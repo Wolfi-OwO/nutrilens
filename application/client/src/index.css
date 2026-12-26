@@ -26,7 +26,7 @@
    every one was re-measured on a light surface, not lightness-flipped.
 
    Every ratio in a comment below came from `npm run contrast`
-   (scripts/contrast.mjs), which re-derives them from these very hex values on
+   (organizational/scripts/contrast.mjs), which re-derives them from these very hex values on
    each run. A stale ratio next to a changed hex is a defect, so never edit a
    colour here without re-running it. */
 

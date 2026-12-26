@@ -11,7 +11,9 @@ import { stripExif } from '../../src/lib/strip-exif.ts';
 // wholesale, not specific tags, so proving IFD0 metadata is gone proves the
 // GPS IFD would be too.
 async function jpegWithExif(): Promise<Buffer> {
-    return sharp({ create: { width: 4, height: 4, channels: 3, background: { r: 255, g: 0, b: 0 } } })
+    return sharp({
+        create: { width: 4, height: 4, channels: 3, background: { r: 255, g: 0, b: 0 } },
+    })
         .jpeg()
         .withExif({ IFD0: { Make: 'TestCamera', GPSLatitude: '52/1 30/1 0/1' } })
         .toBuffer();
@@ -21,7 +23,10 @@ describe('stripExif', () => {
     test('removes EXIF metadata from a JPEG', async () => {
         const original = await jpegWithExif();
         const originalMeta = await sharp(original).metadata();
-        assert.ok(originalMeta.exif, 'fixture must actually carry EXIF for this test to mean anything');
+        assert.ok(
+            originalMeta.exif,
+            'fixture must actually carry EXIF for this test to mean anything',
+        );
 
         const stripped = await stripExif(original);
         const strippedMeta = await sharp(stripped).metadata();

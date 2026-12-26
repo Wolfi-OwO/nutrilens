@@ -107,7 +107,7 @@ export function ConnectedAccountsCard() {
 // delete confirmation expands inline in the card rather than pulling in a
 // new dependency for one destructive action. A typed "DELETE" confirmation
 // plus an optional password field (required server-side only for
-// password-based accounts — see deleteAccountHandler in apps/api) guards
+// password-based accounts — see deleteAccountHandler in application) guards
 // against a misclick on an irreversible action.
 export function DataPrivacyCard() {
     const intl = useIntl();

@@ -48,7 +48,7 @@ export function useExportData() {
 
 // GDPR Art. 17 (erasure). `password` is sent whenever the field has a value;
 // the API only requires it for password-based accounts and 401s with a
-// specific message otherwise — see deleteAccountHandler in apps/api.
+// specific message otherwise — see deleteAccountHandler in application.
 export function useDeleteAccount() {
   const { user } = useAuth()
   return useMutation({

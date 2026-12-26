@@ -26,7 +26,7 @@ const ALLOWED_FORMATS = new Set(['jpeg', 'png', 'webp', 'gif', 'avif', 'tiff', '
  *
  * Unlike `stripExif`, this returns `null` (not the original buffer) on a
  * decode failure: a bad avatar upload must be rejected outright — there's
- * no downstream validator for it the way apps/ai-server validates meal
+ * no downstream validator for it the way ai-server validates meal
  * photos.
  *
  * @param imageBytes - The raw uploaded (or provider-fetched) image bytes.

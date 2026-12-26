@@ -1,7 +1,7 @@
 # nutrilens-ai-server
 
 The isolated AI-detection service: food-photo recognition and nutrition
-estimation. Called only by `apps/api` over an internal-only network path —
+estimation. Called only by `application` over an internal-only network path —
 never reachable from the public internet or directly by clients. See
 `../../organizational/adr/0001-two-server-split.md` for why this is a
 separate service.

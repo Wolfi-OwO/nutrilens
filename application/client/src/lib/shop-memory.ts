@@ -1,7 +1,7 @@
 // Where the user shops, remembered on this device.
 //
 // WHY LOCALSTORAGE AND NOT THE API — `meal_logs` has no column for a shop
-// (migrations 0001–0016; see the model in apps/api/src/models/meal-log.model.ts),
+// (migrations 0001–0016; see the model in application/src/models/meal-log.model.ts),
 // and POST /meal-logs would silently drop an extra body field: createMealLogBodySchema
 // is a plain z.object, so an unknown key is stripped, not rejected. Sending one
 // would look like it saved and lose it. Until that column exists, the selection

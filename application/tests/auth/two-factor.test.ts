@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
 import { after, before, describe, test } from 'node:test';
 
-import '../helpers/relax-login-limit.ts';
+import '../relax-login-limit.ts';
 import { base32Encode, hotp, verifyTotp } from '../../src/lib/totp.ts';
-import { apiRequest, authHeader, registerAndLogin } from '../helpers/api-client.ts';
-import type { RegisteredUser } from '../helpers/api-client.ts';
-import type { TestServer } from '../helpers/server-harness.ts';
-import { startTestServer } from '../helpers/server-harness.ts';
+import { apiRequest, authHeader, registerAndLogin } from '../common.ts';
+import type { RegisteredUser } from '../common.ts';
+import type { TestServer } from '../common.ts';
+import { startTestServer } from '../common.ts';
 
 const currentCode = (secret: string): string => hotp(secret, Math.floor(Date.now() / 1000 / 30));
 
@@ -48,7 +48,11 @@ describe('auth: two-factor enrolment and login', () => {
     const login = (code?: string): Promise<{ status: number; body: unknown }> =>
         apiRequest(server.baseUrl, '/auth/login', {
             method: 'POST',
-            body: JSON.stringify({ email: user.email, password: user.password, ...(code ? { code } : {}) }),
+            body: JSON.stringify({
+                email: user.email,
+                password: user.password,
+                ...(code ? { code } : {}),
+            }),
         });
 
     test('login needs no code while two-factor is off', async () => {

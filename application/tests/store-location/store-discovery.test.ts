@@ -3,10 +3,10 @@ import { randomUUID } from 'node:crypto';
 import { after, before, describe, test } from 'node:test';
 
 import { getPool } from '../../src/database/connection.ts';
-import { apiRequest, authHeader, registerAndLogin } from '../helpers/api-client.ts';
-import type { RegisteredUser } from '../helpers/api-client.ts';
-import type { TestServer } from '../helpers/server-harness.ts';
-import { startTestServer } from '../helpers/server-harness.ts';
+import { apiRequest, authHeader, registerAndLogin } from '../common.ts';
+import type { RegisteredUser } from '../common.ts';
+import type { TestServer } from '../common.ts';
+import { startTestServer } from '../common.ts';
 
 const OSM_ATTRIBUTION = '© OpenStreetMap contributors';
 
@@ -197,7 +197,13 @@ describe('store discovery routes', () => {
         assert.equal(res.status, 200);
 
         const body = res.body as {
-            discounters: { code: string; name: string; countryCode: string; storeCount: number; _links: { stores: { href: string } } }[];
+            discounters: {
+                code: string;
+                name: string;
+                countryCode: string;
+                storeCount: number;
+                _links: { stores: { href: string } };
+            }[];
             _links: { self: { href: string } };
         };
         const mpreis = body.discounters.find((d) => d.code === OSM_CODE);

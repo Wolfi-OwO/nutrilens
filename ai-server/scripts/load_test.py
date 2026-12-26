@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Load-tests a running apps/ai-server instance against NFR-PERF-01: photo
+Load-tests a running ai-server instance against NFR-PERF-01: photo
 upload -> AI prediction returned completes in under 3s at the 95th
 percentile (issue #40).
 

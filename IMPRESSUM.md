@@ -1,7 +1,7 @@
 # Impressum — NutriLens
 
 Offenlegung gemäß **§ 5 ECG** und **§ 25 MedienG**, Österreich.
-Canonical, user-facing version: `/impressum` inside the app (`apps/frontend/src/pages/impressum.tsx`) — this file mirrors it for the repository.
+Canonical, user-facing version: `/impressum` inside the app (`application/client/src/pages/impressum.tsx`) — this file mirrors it for the repository.
 
 ## Diensteanbieter
 

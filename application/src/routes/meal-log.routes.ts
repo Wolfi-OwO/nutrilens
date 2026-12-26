@@ -24,7 +24,7 @@ const mealLogRepository = new MealLogRepository(pool);
 const dietPlanRepository = new DietPlanRepository(pool);
 const mealLogService = new MealLogService(mealLogRepository, dietPlanRepository, pool);
 
-// In-memory only — never spooled to disk — matching apps/ai-server's own
+// In-memory only — never spooled to disk — matching ai-server's own
 // no-persistence guarantee on the receiving end (ADR-0001).
 const photoUpload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 10 * 1024 * 1024 } });
 

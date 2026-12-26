@@ -6,11 +6,8 @@ import { KNOWN_ROUTES, isKnownRoute } from '../../src/static-frontend.ts';
 // The server answers any URL outside KNOWN_ROUTES with 404, so a route added to the client and forgotten here would
 // work in the browser while telling crawlers the page does not exist.
 describe('known routes', () => {
-    it('lists exactly the paths apps/frontend/src/App.tsx declares', () => {
-        const source = readFileSync(
-            new URL('../../../frontend/src/App.tsx', import.meta.url),
-            'utf8',
-        );
+    it('lists exactly the paths application/client/src/App.tsx declares', () => {
+        const source = readFileSync(new URL('../../client/src/App.tsx', import.meta.url), 'utf8');
         const declared = new Set<string>(['/']); // the index route of the app layout
         for (const m of source.matchAll(/<Route path="([^"*]+)"/g)) declared.add(m[1]!);
         assert.deepEqual([...declared].sort(), [...KNOWN_ROUTES].sort());

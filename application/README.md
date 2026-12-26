@@ -2,12 +2,10 @@
 
 The main application server: authentication, diet plans, meal logs, and the
 API the frontend talks to. Food-photo analysis is delegated to
-`apps/ai-server` over an internal-only network path — see
-`../../organizational/adr/0001-two-server-split.md`.
+`ai-server` over an internal-only network path.
 
 HATEOAS at Richardson Maturity Model level 3 — start at `GET /api` and
-follow `_links` rather than hard-coding routes. Full reference:
-[`../../docs/api.md`](../../docs/api.md).
+follow `_links` rather than hard-coding routes.
 
 ## Development
 
@@ -26,8 +24,8 @@ npm test
 health-check-only stub. Migrations are plain numbered SQL files in
 `database/migrations/`, applied in order by `scripts/run-migrations.mjs` and
 tracked in a `schema_migrations` table. `docker-compose.yml` in this directory
-brings up apps/api plus its own Postgres for local development (see #27); a
-full-stack compose wiring in apps/ai-server too is tracked separately (#87).
+brings up application plus its own Postgres for local development (see #27); a
+full-stack compose wiring in ai-server too is tracked separately (#87).
 Copy `.env.example` to `.env` for local development.
 
 `npm run database:seed` populates representative users/plans/logs/entries via
@@ -79,7 +77,7 @@ that doesn't say what it constructs is worse than no comment at all.
   `.env.example`.
 - Logs are structured JSON (pino), level configurable via `LOG_LEVEL`. Every
   request carries a correlation id (`X-Correlation-Id`, generated if the
-  caller doesn't send one) that's also forwarded to apps/ai-server on the
+  caller doesn't send one) that's also forwarded to ai-server on the
   photo-prediction path, so one id traces a request across both services.
 
 ## Status

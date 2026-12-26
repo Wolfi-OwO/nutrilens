@@ -160,7 +160,7 @@ export class FoodCatalogRepository {
         //
         // ponytail: no `lang` parameter and no language detection anywhere. Every
         // language is searched at once, and `lang` exists for provenance and
-        // maintenance, not filtering. apps/frontend/src has zero i18n plumbing —
+        // maintenance, not filtering. application/client/src has zero i18n plumbing —
         // no locale context, no message catalog — so a locale-aware search path
         // would be a query parameter with nothing on the other end to set it.
         // Add it when the frontend actually has a locale to send.

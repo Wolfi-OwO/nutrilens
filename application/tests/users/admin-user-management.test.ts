@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import { after, before, describe, test } from 'node:test';
 
-import { apiRequest, authHeader, registerAndLogin } from '../helpers/api-client.ts';
-import { promoteToAdmin, suspendOtherActiveAdmins } from '../helpers/db.ts';
-import type { TestServer } from '../helpers/server-harness.ts';
-import { startTestServer } from '../helpers/server-harness.ts';
+import { apiRequest, authHeader, registerAndLogin } from '../common.ts';
+import { promoteToAdmin, suspendOtherActiveAdmins } from '../common.ts';
+import type { TestServer } from '../common.ts';
+import { startTestServer } from '../common.ts';
 
 interface RegisteredUser {
     id: string;
@@ -70,7 +70,11 @@ describe('admin: user search/filter/pagination (#100)', () => {
         const email = `${uniqueTag}@example.test`;
         await apiRequest(server.baseUrl, '/users', {
             method: 'POST',
-            body: JSON.stringify({ email, password: 'correct horse battery staple', displayName: 'Findable' }),
+            body: JSON.stringify({
+                email,
+                password: 'correct horse battery staple',
+                displayName: 'Findable',
+            }),
         });
 
         const { status, body } = await apiRequest(server.baseUrl, `/users?q=${uniqueTag}`, {
@@ -120,7 +124,8 @@ describe('admin: change role/status (#101, UC-65)', () => {
         const auditRes = await apiRequest(server.baseUrl, '/admin/audit-log', {
             headers: { Authorization: `Bearer ${admin.token}` },
         });
-        const entries = (auditRes.body as { entries: { targetUserId: string; action: string }[] }).entries;
+        const entries = (auditRes.body as { entries: { targetUserId: string; action: string }[] })
+            .entries;
         assert.ok(
             entries.some((e) => e.targetUserId === target.id && e.action === 'role_change'),
             'expected a role_change audit entry for the promoted user',
@@ -161,11 +166,15 @@ describe('admin: change role/status (#101, UC-65)', () => {
 
     test('404s for a nonexistent target user', async () => {
         const admin = await registerAdmin(server.baseUrl, 'missing-target-admin');
-        const { status } = await apiRequest(server.baseUrl, '/users/00000000-0000-0000-0000-000000000000', {
-            method: 'PATCH',
-            headers: { Authorization: `Bearer ${admin.token}` },
-            body: JSON.stringify({ role: 'coach' }),
-        });
+        const { status } = await apiRequest(
+            server.baseUrl,
+            '/users/00000000-0000-0000-0000-000000000000',
+            {
+                method: 'PATCH',
+                headers: { Authorization: `Bearer ${admin.token}` },
+                body: JSON.stringify({ role: 'coach' }),
+            },
+        );
         assert.equal(status, 404);
     });
 });

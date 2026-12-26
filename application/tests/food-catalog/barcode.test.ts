@@ -2,9 +2,9 @@ import assert from 'node:assert/strict';
 import { after, before, describe, test } from 'node:test';
 import pg from 'pg';
 
-import { apiRequest, authHeader, registerAndLogin } from '../helpers/api-client.ts';
-import type { TestServer } from '../helpers/server-harness.ts';
-import { startTestServer } from '../helpers/server-harness.ts';
+import { apiRequest, authHeader, registerAndLogin } from '../common.ts';
+import type { TestServer } from '../common.ts';
+import { startTestServer } from '../common.ts';
 
 // Test fixture ID to avoid collisions with real USDA/OFF data
 const TEST_FIXTURE_ID = 999101;
@@ -22,7 +22,17 @@ describe('food-catalog: barcode', () => {
             `INSERT INTO food_catalog (fdc_id, description, data_type, category, calories_kcal, protein_grams, carb_grams, fat_grams, ean_code)
              VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
              ON CONFLICT (fdc_id) DO NOTHING`,
-            [TEST_FIXTURE_ID, 'Baked Beans, canned', 'foundation_food', 'canned', 82, 5.2, 13.0, 0.6, TEST_BARCODE],
+            [
+                TEST_FIXTURE_ID,
+                'Baked Beans, canned',
+                'foundation_food',
+                'canned',
+                82,
+                5.2,
+                13.0,
+                0.6,
+                TEST_BARCODE,
+            ],
         );
     });
 
@@ -74,7 +84,12 @@ describe('food-catalog: barcode', () => {
         });
         assert.equal(res.status, 200);
 
-        const result = res.body as { fdcId: number; description: string; eanCode: string; _links: { self: { href: string } } };
+        const result = res.body as {
+            fdcId: number;
+            description: string;
+            eanCode: string;
+            _links: { self: { href: string } };
+        };
         assert.equal(result.fdcId, TEST_FIXTURE_ID);
         assert.equal(result.description, 'Baked Beans, canned');
         assert.equal(result.eanCode, TEST_BARCODE);

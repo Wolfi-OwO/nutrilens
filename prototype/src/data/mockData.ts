@@ -1,4 +1,4 @@
-// All data in this file is hardcoded. ui-prototype has no backend — see
+// All data in this file is hardcoded. prototype has no backend — see
 // organizational/adr/0001-two-server-split.md for what the real API will do.
 
 export const user = {
@@ -87,7 +87,7 @@ export interface DetectedItem {
   fatGrams: number;
 }
 
-// Stand-in for a real response from apps/ai-server (see
+// Stand-in for a real response from ai-server (see
 // organizational/use-cases/ai-food-detection.md, UC-30).
 export const mockAiPrediction: DetectedItem[] = [
   {

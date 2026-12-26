@@ -1,6 +1,6 @@
 """Centralised configuration — the only place environment variables are read.
 
-Mirrors apps/api's src/config/index.ts convention: everything tunable lives
+Mirrors application's src/config/index.ts convention: everything tunable lives
 here, everything else imports `settings`.
 """
 
@@ -40,7 +40,7 @@ class Settings(BaseSettings):
 
     max_upload_bytes: int = 10 * 1024 * 1024  # 10 MiB
 
-    # Mirrors apps/api's LOG_LEVEL (issue #61/#62) — Python's stdlib logging
+    # Mirrors application's LOG_LEVEL (issue #61/#62) — Python's stdlib logging
     # level names, upper- or lowercase: DEBUG/INFO/WARNING/ERROR/CRITICAL.
     log_level: str = "INFO"
 
@@ -48,7 +48,7 @@ class Settings(BaseSettings):
     # public route exists, but the NFR promises a service-to-service
     # credential too — defense in depth, not redundant, since it also
     # protects against anything else that lands inside the same Container
-    # Apps environment. Optional (None) so local dev / apps/api's own test
+    # Apps environment. Optional (None) so local dev / application's own test
     # suite, which never sets this, keeps working unauthenticated — set in
     # Azure (both Container Apps) and CI so the deployed paths are real.
     internal_service_token: str | None = None

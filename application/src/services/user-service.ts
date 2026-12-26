@@ -21,7 +21,7 @@ import { UserRepository } from '../repository/user.repository.ts';
 // leaks account existence through response timing.
 const DUMMY_PASSWORD_HASH = await argon2.hash('nutrilens-timing-safety-dummy');
 
-/** What the browser puts in front of the password proof it derives (apps/frontend/src/lib/password-proof.ts). */
+/** What the browser puts in front of the password proof it derives (application/client/src/lib/password-proof.ts). */
 const PROOF_PREFIX = 'pw1$';
 const schemeOf = (password: string): 'legacy' | 'v1' =>
     password.startsWith(PROOF_PREFIX) ? 'v1' : 'legacy';

@@ -3,8 +3,10 @@ import { describe, test } from 'node:test';
 
 import { lookupOpenFoodFacts } from '../../src/lib/open-food-facts.ts';
 
-const respond = (status: number, body: unknown): typeof fetch =>
-    (() => Promise.resolve(new Response(JSON.stringify(body), { status })));
+const respond =
+    (status: number, body: unknown): typeof fetch =>
+    () =>
+        Promise.resolve(new Response(JSON.stringify(body), { status }));
 
 describe('Open Food Facts barcode lookup', () => {
     test('maps a product to per-100g nutrition', async () => {
@@ -32,7 +34,10 @@ describe('Open Food Facts barcode lookup', () => {
 
     test('an unknown or unnamed product is null', async () => {
         assert.equal(await lookupOpenFoodFacts('4008400402222', respond(200, { status: 0 })), null);
-        assert.equal(await lookupOpenFoodFacts('4008400402222', respond(200, { status: 1, product: {} })), null);
+        assert.equal(
+            await lookupOpenFoodFacts('4008400402222', respond(200, { status: 1, product: {} })),
+            null,
+        );
     });
 
     test('missing nutriments stay null instead of becoming zero', async () => {
@@ -56,7 +61,10 @@ describe('Open Food Facts barcode lookup', () => {
             return Promise.resolve(new Response('{}', { status: 404 }));
         }) as unknown as typeof fetch;
         await lookupOpenFoodFacts('4008400402222', spy);
-        assert.match(requested, /^https:\/\/world\.openfoodfacts\.org\/api\/v2\/product\/4008400402222\.json/);
+        assert.match(
+            requested,
+            /^https:\/\/world\.openfoodfacts\.org\/api\/v2\/product\/4008400402222\.json/,
+        );
     });
 
     test('anything that is not 12 or 13 digits is refused without a request', async () => {

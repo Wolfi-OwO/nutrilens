@@ -26,7 +26,7 @@ function timingSafeStringEqual(a: string, b: string): boolean {
 /**
  * `GET /metrics` — Prometheus scrape endpoint (issue #64).
  *
- * Access-restricted the same way apps/ai-server's `/predict` is (see
+ * Access-restricted the same way ai-server's `/predict` is (see
  * `verify_internal_service_token` in predict_routes.py): an optional shared
  * token, checked when set, a no-op when it isn't (local dev, CI). A
  * Prometheus scraper has no user session to present, so this can't reuse

@@ -8,7 +8,8 @@
     "node": ">=22"
   },
   "workspaces": [
-    "apps/*"
+    "application",
+    "application/client"
   ],
   "scripts": {
     "build": "npm run build --workspaces --if-present",
@@ -18,7 +19,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "npm run typecheck --workspaces --if-present",
-    "load-check": "npm run load-check --workspace apps/api",
+    "load-check": "npm run load-check --workspace @nutrilens/api",
     "test": "npm run test --workspaces --if-present",
     "lint:md": "markdownlint-cli2 \"**/*.md\"",
     "format:md": "markdownlint-cli2 --fix \"**/*.md\""

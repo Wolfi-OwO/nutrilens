@@ -19,12 +19,18 @@ function mockRequest(host: string | undefined): Request {
 
 describe('resolveFrontendBase', () => {
     test('uses the request origin when a Host header is present, ignoring the configured base', () => {
-        const base = resolveFrontendBase(mockRequest('nutrilens.woofi-developments.at'), 'https://azure.invalid');
+        const base = resolveFrontendBase(
+            mockRequest('nutrilens.woofi-developments.at'),
+            'https://azure.invalid',
+        );
         assert.equal(base, 'https://nutrilens.woofi-developments.at');
     });
 
     test('falls back to the configured base when no Host header reached us', () => {
-        const base = resolveFrontendBase(mockRequest(undefined), 'https://nutrilens.woofi-developments.at');
+        const base = resolveFrontendBase(
+            mockRequest(undefined),
+            'https://nutrilens.woofi-developments.at',
+        );
         assert.equal(base, 'https://nutrilens.woofi-developments.at');
     });
 

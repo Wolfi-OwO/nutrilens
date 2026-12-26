@@ -1,8 +1,8 @@
-# Local apps/api development only: the API plus its own Postgres. The
-# full-stack compose wiring apps/api, apps/ai-server, and Postgres together
+# Local application development only: the API plus its own Postgres. The
+# full-stack compose wiring application, ai-server, and Postgres together
 # is tracked separately (#87) and will live at the repo root.
 #
-# Usage: docker compose -f apps/api/docker-compose.yml up
+# Usage: docker compose -f infrastructure/docker-compose.yml up
 
 services:
   postgres:
@@ -31,7 +31,7 @@ services:
   api:
     build:
       context: ../..
-      dockerfile: apps/api/Dockerfile
+      dockerfile: infrastructure/Dockerfile
     ports:
       - "8080:8080"
     environment:

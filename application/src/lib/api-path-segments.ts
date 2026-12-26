@@ -1,4 +1,4 @@
-// apps/api's routes aren't namespaced under /api/*, so anything that needs
+// application's routes aren't namespaced under /api/*, so anything that needs
 // to tell "a real API path" apart from "a client-side SPA route" — the
 // static-frontend SPA fallback, and the rate limiter (see rate-limit.ts) —
 // has to know the API's own top-level segments explicitly. Keep this in
@@ -6,7 +6,7 @@
 // list (and the workarounds that need it) can be dropped for a plain prefix
 // check.
 //
-// `admin` is deliberately absent: apps/frontend owns the /admin/* pages a
+// `admin` is deliberately absent: application/client owns the /admin/* pages a
 // browser navigates to, and adminRouter's own two endpoints
 // (/admin/stats, /admin/audit-log) are matched before the SPA fallback ever
 // runs. See `RATE_LIMITED_PATH_SEGMENTS` below for why the rate limiter

@@ -11,7 +11,7 @@
 // only conflict action here, by design.
 //
 // Usage:
-//   DATABASE_URL=<superuser DSN> node scripts/seed-thresholds.mjs [--dry-run|--apply]
+//   DATABASE_URL=<superuser DSN> node organizational/scripts/seed-thresholds.mjs [--dry-run|--apply]
 // Defaults to --dry-run: prints every row + its resolved application UUID,
 // opens no write transaction, exits 0.
 import pg from 'pg';

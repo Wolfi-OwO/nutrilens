@@ -42,7 +42,7 @@ function App() {
                 {/* Not /auth/callback — collides with the backend's own
             GET /auth/:provider route (oauthRouter), matching "callback" as
             :provider. See the matching comment in oauth.handlers.ts and the
-            one above mountFrontend(app) in apps/api/src/app.ts. */}
+            one above mountFrontend(app) in application/src/app.ts. */}
                 <Route path="/oauth/callback" element={<OAuthCallbackPage />} />
 
                 {/* Legal/info pages: public on purpose (reachable from the

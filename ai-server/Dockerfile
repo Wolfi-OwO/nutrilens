@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # The model (ADR-0002) is downloaded and cached at BUILD time, not on first
-# request: a container meant to be reachable only from apps/api over an
+# request: a container meant to be reachable only from application over an
 # internal network (ADR-0001) shouldn't need outbound internet access at
 # runtime just to become ready, and it removes the cold-start download from
 # the request path entirely.

@@ -25,7 +25,10 @@ describe('AiServerClient', () => {
     test('a 200 with a well-formed body returns ok', async () => {
         const fakeFetch = (() =>
             Promise.resolve(
-                jsonResponse(200, { predictions: [{ label: 'beignets', confidence: 0.99 }], is_confident: true }),
+                jsonResponse(200, {
+                    predictions: [{ label: 'beignets', confidence: 0.99 }],
+                    is_confident: true,
+                }),
             )) as typeof fetch;
 
         const result = await client(fakeFetch).predict(Buffer.from('x'), 'x.jpg', 'image/jpeg');
@@ -38,7 +41,9 @@ describe('AiServerClient', () => {
         let calls = 0;
         const fakeFetch = (() => {
             calls += 1;
-            return Promise.resolve(jsonResponse(400, { detail: 'Uploaded file is not a readable image.' }));
+            return Promise.resolve(
+                jsonResponse(400, { detail: 'Uploaded file is not a readable image.' }),
+            );
         }) as typeof fetch;
 
         const result = await client(fakeFetch).predict(Buffer.from('x'), 'x.jpg', 'image/jpeg');
@@ -62,7 +67,8 @@ describe('AiServerClient', () => {
     });
 
     test('a body missing the expected fields is malformed_response, not a thrown error', async () => {
-        const fakeFetch = (() => Promise.resolve(jsonResponse(200, { unexpected: 'shape' }))) as typeof fetch;
+        const fakeFetch = (() =>
+            Promise.resolve(jsonResponse(200, { unexpected: 'shape' }))) as typeof fetch;
 
         const result = await client(fakeFetch).predict(Buffer.from('x'), 'x.jpg', 'image/jpeg');
 
@@ -139,7 +145,10 @@ describe('AiServerClient', () => {
             Promise.resolve(
                 mode === 'fail'
                     ? jsonResponse(500, {})
-                    : jsonResponse(200, { predictions: [{ label: 'x', confidence: 1 }], is_confident: true }),
+                    : jsonResponse(200, {
+                          predictions: [{ label: 'x', confidence: 1 }],
+                          is_confident: true,
+                      }),
             )) as typeof fetch;
 
         const breaker = new AiServerClient({
@@ -160,7 +169,10 @@ describe('AiServerClient', () => {
         const afterOneMoreFailure = await breaker.predict(Buffer.from('c'), 'c.jpg', 'image/jpeg');
         // Still just 1 consecutive failure since the reset — threshold 2, so not yet open.
         assert.equal(afterOneMoreFailure.status, 'unavailable');
-        assert.equal(afterOneMoreFailure.status === 'unavailable' && afterOneMoreFailure.reason, 'http_500');
+        assert.equal(
+            afterOneMoreFailure.status === 'unavailable' && afterOneMoreFailure.reason,
+            'http_500',
+        );
     });
 
     test('NFR-SEC-01: sends X-Internal-Service-Token when configured, omits it when not', async () => {

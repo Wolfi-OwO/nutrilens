@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { after, before, describe, test } from 'node:test';
 
-import type { TestServer } from '../helpers/server-harness.ts';
-import { startTestServer } from '../helpers/server-harness.ts';
+import type { TestServer } from '../common.ts';
+import { startTestServer } from '../common.ts';
 
 // Regression for the pre-fix behaviour: cors() answered every OPTIONS with a
 // blanket 204 and no Allow header, even for a path that doesn't exist. These

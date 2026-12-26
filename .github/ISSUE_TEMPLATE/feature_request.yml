@@ -7,9 +7,9 @@ body:
     attributes:
       label: Component
       options:
-        - "apps/api"
-        - "apps/ai-server"
-        - "ui-prototype"
+        - "application"
+        - "ai-server"
+        - "prototype"
         - "cross-cutting"
     validations:
       required: true

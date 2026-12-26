@@ -51,7 +51,7 @@ export function Plan() {
           </label>
           <p className="flex items-center gap-1.5 text-xs text-stone-400">
             <Info size={13} strokeWidth={2} />
-            Prototype only — editing is wired up once apps/api exists (see M3 milestone).
+            Prototype only — editing is wired up once application exists (see M3 milestone).
           </p>
         </div>
       </section>

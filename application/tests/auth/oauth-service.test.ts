@@ -7,7 +7,7 @@ import type { OAuthProfile } from '../../src/lib/oauth-providers.ts';
 import { AuthProviderRepository } from '../../src/repository/auth-provider.repository.ts';
 import { UserRepository } from '../../src/repository/user.repository.ts';
 import { OAuthService } from '../../src/services/oauth-service.ts';
-import { uniqueEmail } from '../helpers/random.ts';
+import { uniqueEmail } from '../common.ts';
 
 // Exercises OAuthService directly against the real test database, not the
 // full HTTP flow — the provider adapters (lib/oauth-providers.ts) make real
@@ -79,7 +79,10 @@ describe('OAuthService.resolveAccount', () => {
         // takeover) and not a silent new account (impossible anyway, given
         // the UNIQUE constraint on users.email, but the point is this path
         // must never even attempt it).
-        await assert.rejects(() => service.resolveAccount('google', profile, FAKE_ACCESS_TOKEN), /already exists/i);
+        await assert.rejects(
+            () => service.resolveAccount('google', profile, FAKE_ACCESS_TOKEN),
+            /already exists/i,
+        );
     });
 
     test('an unverified email that matches nobody creates a normal new account', async () => {
@@ -90,7 +93,10 @@ describe('OAuthService.resolveAccount', () => {
 
     test('rejects a profile with no email at all', async () => {
         const profile = makeProfile({ email: null });
-        await assert.rejects(() => service.resolveAccount('github', profile, FAKE_ACCESS_TOKEN), /email/i);
+        await assert.rejects(
+            () => service.resolveAccount('github', profile, FAKE_ACCESS_TOKEN),
+            /email/i,
+        );
     });
 
     test('the same provider identity can link to only one account (repository-level uniqueness)', async () => {
@@ -116,7 +122,10 @@ describe('migration 0004 sanity check', () => {
             const table = await pool.query<{ exists: string | null }>(
                 "SELECT to_regclass('auth_providers') AS exists",
             );
-            assert.ok(table.rows[0]?.exists, 'auth_providers table should exist after migration 0004');
+            assert.ok(
+                table.rows[0]?.exists,
+                'auth_providers table should exist after migration 0004',
+            );
 
             const column = await pool.query<{ is_nullable: string }>(
                 "SELECT is_nullable FROM information_schema.columns WHERE table_name = 'users' AND column_name = 'password_hash'",

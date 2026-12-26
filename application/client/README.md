@@ -2,10 +2,10 @@
 
 The production frontend: React 19, TypeScript, Vite, Tailwind CSS v4, React
 Router, TanStack Query, shadcn-style components, react-hook-form + zod.
-Talks to `apps/api` — see [ADR-0001](../../organizational/adr/0001-two-server-split.md)
+Talks to `application`
 for why that's a separate service and never called directly by this app.
 
-Inspired by [`ui-prototype/`](../../ui-prototype) (same component structure —
+Inspired by [`prototype/`](../../prototype) (same component structure —
 `NavBar` → `AppLayout`, `Dashboard`/`LogMeal`/`Plan`/`Progress` pages) but
 wired to real data instead of hardcoded mock data, and restyled with its own
 design system (deep forest green + macro orange, DM Sans/Newsreader
@@ -16,11 +16,11 @@ look 1:1.
 
 ```bash
 npm install                          # from the repo root (npm workspaces)
-cp apps/frontend/.env.example apps/frontend/.env
+cp application/client/.env.example application/client/.env
 npm run dev --workspace=@nutrilens/frontend
 ```
 
-Needs a running `apps/api` (see `apps/api/README.md`) at the URL configured
+Needs a running `application` (see `application/README.md`) at the URL configured
 in `.env` (`VITE_API_BASE_URL`, defaults to `http://localhost:8080`).
 
 ```bash
@@ -42,10 +42,10 @@ src/
 │   ├── api-client.ts    fetch wrapper: auth header, JSON (de)serialization, typed errors
 │   └── utils.ts          cn() — clsx + tailwind-merge
 ├── pages/                one file per route
-└── types/api.ts          mirrors apps/api's domain models (dates as ISO strings)
+└── types/api.ts          mirrors application's domain models (dates as ISO strings)
 ```
 
-Auth: a JWT from `apps/api`'s `/auth/login` is stored in `localStorage` and
+Auth: a JWT from `application`'s `/auth/login` is stored in `localStorage` and
 sent as `Authorization: Bearer <token>` on every request — see
 `lib/api-client.ts`. `AuthProvider` re-validates it against `/users/me` on
 load so a stale/expired token doesn't leave a logged-out user stuck on a

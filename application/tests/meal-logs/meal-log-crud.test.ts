@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import { after, before, describe, test } from 'node:test';
 
-import { apiRequest, authHeader, registerAndLogin } from '../helpers/api-client.ts';
-import type { RegisteredUser } from '../helpers/api-client.ts';
-import type { TestServer } from '../helpers/server-harness.ts';
-import { startTestServer } from '../helpers/server-harness.ts';
+import { apiRequest, authHeader, registerAndLogin } from '../common.ts';
+import type { RegisteredUser } from '../common.ts';
+import type { TestServer } from '../common.ts';
+import { startTestServer } from '../common.ts';
 
 const VALID_PLAN = {
     dailyCalorieTarget: 2200,
@@ -59,20 +59,39 @@ describe('meal-logs: CRUD', () => {
                 // A bogus client total must be ignored — the server sums items.
                 totalCalories: 999999,
                 items: [
-                    { foodName: 'Apple', portionGrams: 150, calories: 80, proteinGrams: 0, carbGrams: 21, fatGrams: 0 },
-                    { foodName: 'Peanut butter', portionGrams: 30, calories: 180, proteinGrams: 7, carbGrams: 6, fatGrams: 15 },
+                    {
+                        foodName: 'Apple',
+                        portionGrams: 150,
+                        calories: 80,
+                        proteinGrams: 0,
+                        carbGrams: 21,
+                        fatGrams: 0,
+                    },
+                    {
+                        foodName: 'Peanut butter',
+                        portionGrams: 30,
+                        calories: 180,
+                        proteinGrams: 7,
+                        carbGrams: 6,
+                        fatGrams: 15,
+                    },
                 ],
             }),
         });
 
         assert.equal(status, 201);
-        const log = body as { id: string; totalCalories: number; proteinGrams: number; items: unknown[] };
+        const log = body as {
+            id: string;
+            totalCalories: number;
+            proteinGrams: number;
+            items: unknown[];
+        };
         assert.equal(log.totalCalories, 260);
         assert.equal(log.proteinGrams, 7);
         assert.equal(log.items.length, 2);
     });
 
-    test('201 sets Location to the new log\'s own GET route', async () => {
+    test("201 sets Location to the new log's own GET route", async () => {
         const user = await withActivePlan(server, 'log-location');
         const response = await fetch(`${server.baseUrl}/meal-logs`, {
             method: 'POST',
@@ -141,7 +160,9 @@ describe('meal-logs: CRUD', () => {
         });
         assert.equal(del.status, 204);
 
-        const get = await apiRequest(server.baseUrl, `/meal-logs/${logId}`, { headers: authHeader(user) });
+        const get = await apiRequest(server.baseUrl, `/meal-logs/${logId}`, {
+            headers: authHeader(user),
+        });
         assert.equal(get.status, 404);
     });
 
@@ -172,12 +193,14 @@ describe('meal-logs: CRUD', () => {
         const updated = update.body as { _links: { self: { href: string } } };
         assert.equal(updated._links.self.href, `/meal-logs/${created.id}`);
 
-        const get = await apiRequest(server.baseUrl, `/meal-logs/${created.id}`, { headers: authHeader(user) });
+        const get = await apiRequest(server.baseUrl, `/meal-logs/${created.id}`, {
+            headers: authHeader(user),
+        });
         const fetched = get.body as { _links: { self: { href: string } } };
         assert.equal(fetched._links.self.href, `/meal-logs/${created.id}`);
     });
 
-    test('a different user cannot read someone else\'s log', async () => {
+    test("a different user cannot read someone else's log", async () => {
         const owner = await withActivePlan(server, 'log-owner');
         const intruder = await registerAndLogin(server.baseUrl, 'log-intruder');
 
@@ -191,7 +214,9 @@ describe('meal-logs: CRUD', () => {
         });
         const logId = (create.body as { id: string }).id;
 
-        const get = await apiRequest(server.baseUrl, `/meal-logs/${logId}`, { headers: authHeader(intruder) });
+        const get = await apiRequest(server.baseUrl, `/meal-logs/${logId}`, {
+            headers: authHeader(intruder),
+        });
         assert.equal(get.status, 403);
     });
 });

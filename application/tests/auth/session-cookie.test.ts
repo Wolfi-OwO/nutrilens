@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { after, before, describe, test } from 'node:test';
 
-import { uniqueEmail } from '../helpers/random.ts';
-import type { TestServer } from '../helpers/server-harness.ts';
-import { startTestServer } from '../helpers/server-harness.ts';
+import { uniqueEmail } from '../common.ts';
+import type { TestServer } from '../common.ts';
+import { startTestServer } from '../common.ts';
 
 const PASSWORD = 'correct horse battery staple';
 
@@ -62,7 +62,11 @@ describe('auth: HttpOnly session cookie', () => {
     test('the same write with the CSRF header goes through the auth layer', async () => {
         const response = await fetch(`${server.baseUrl}/users/me`, {
             method: 'PATCH',
-            headers: { 'Content-Type': 'application/json', Cookie: cookie, 'X-Requested-With': 'fetch' },
+            headers: {
+                'Content-Type': 'application/json',
+                Cookie: cookie,
+                'X-Requested-With': 'fetch',
+            },
             body: JSON.stringify({ displayName: 'Changed' }),
         });
         assert.notEqual(response.status, 401);

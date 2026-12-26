@@ -173,7 +173,7 @@ export function deleteMealLogHandler(service: MealLogService) {
 
 /**
  * The `POST /meal-logs/photo-prediction` handler. Forwards an uploaded
- * photo to apps/ai-server and returns its prediction — does not create a
+ * photo to ai-server and returns its prediction — does not create a
  * meal log itself (ADR-0001's narrow contract). The client reviews the
  * prediction and then calls `POST /meal-logs` with `source: 'ai_photo'` to
  * persist it, same as any other log.

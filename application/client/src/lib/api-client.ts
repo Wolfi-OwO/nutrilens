@@ -1,7 +1,7 @@
 import type { ApiErrorBody } from '@/types/api'
 
-// Unset in production builds on purpose: apps/api now serves the built
-// frontend itself (see apps/api/src/static-frontend.ts), so same-origin is
+// Unset in production builds on purpose: application now serves the built
+// frontend itself (see application/src/static-frontend.ts), so same-origin is
 // the correct default — only local dev (a separate Vite server) needs the
 // explicit override in .env.
 export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || window.location.origin

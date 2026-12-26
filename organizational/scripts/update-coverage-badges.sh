@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Regenerates .github/badges/*.json from a real local test run of both
-# apps/api and apps/ai-server, so the README's coverage badges reflect
+# application and ai-server, so the README's coverage badges reflect
 # reality. Run this and commit the result as part of any PR that changes
-# apps/api or apps/ai-server — see NFR-OBS-02 for why this isn't automated
+# application or ai-server — see NFR-OBS-02 for why this isn't automated
 # on every merge (nutrilens's branch protection blocks CI from pushing to
 # main directly, and a bot-opened PR from the default GITHUB_TOKEN can't
 # trigger its own required checks).
 set -euo pipefail
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/../.."
 
 color_for() {
     local pct="${1%.*}"
@@ -16,7 +16,7 @@ color_for() {
     else echo red; fi
 }
 
-echo "Running apps/api tests (needs a reachable Postgres — see apps/api/docker-compose.yml)..."
+echo "Running application tests (needs a reachable Postgres — see infrastructure/docker-compose.yml)..."
 API_PCT=$(
     npm test --workspace=@nutrilens/api 2>&1 \
         | tee /tmp/nutrilens-api-coverage.log \
@@ -24,9 +24,9 @@ API_PCT=$(
         | awk -F'|' '{gsub(/^[ \t]+|[ \t]+$/,"",$2); print $2}'
 )
 
-echo "Running apps/ai-server tests..."
+echo "Running ai-server tests..."
 AI_PCT=$(
-    make -C apps/ai-server test 2>&1 \
+    make -C ai-server test 2>&1 \
         | tee /tmp/nutrilens-ai-server-coverage.log \
         | awk '/^TOTAL /{print $NF}' \
         | tr -d '%'
@@ -40,5 +40,5 @@ cat > .github/badges/ai-server-coverage.json <<EOF
 {"schemaVersion":1,"label":"ai-server coverage","message":"${AI_PCT}%","color":"$(color_for "$AI_PCT")"}
 EOF
 
-echo "apps/api: ${API_PCT}% · apps/ai-server: ${AI_PCT}%"
+echo "application: ${API_PCT}% · ai-server: ${AI_PCT}%"
 echo "Updated .github/badges/*.json — review and commit."

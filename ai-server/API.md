@@ -1,8 +1,8 @@
-# apps/ai-server API contract
+# ai-server API contract
 
-Internal-only — reachable only from `apps/api`, never from the public
+Internal-only — reachable only from `application`, never from the public
 internet or a browser (ADR-0001). This document is the concrete reference
-for the M5 `apps/api` client wrapper to implement against; FastAPI also
+for the M5 `application` client wrapper to implement against; FastAPI also
 serves an interactive Swagger UI at `/docs` and the same contract as
 machine-readable OpenAPI at `/openapi.json`, but those are only reachable
 from inside the internal network, so this file is the one a developer
@@ -23,8 +23,8 @@ against `AI_SERVER_INTERNAL_SERVICE_TOKEN` whenever that env var is set — a
 service-to-service credential on top of network isolation, not a
 replacement for it. Unset (the default in local dev and this service's own
 test suite) means no check is performed. A missing or wrong token is a
-`401`. `apps/api` sends this on every request via `AiServerClient` — see
-`apps/api/src/lib/ai-server-client.ts` and `config.internalServiceToken`.
+`401`. `application` sends this on every request via `AiServerClient` — see
+`application/src/lib/ai-server-client.ts` and `config.internalServiceToken`.
 
 **Response — `200 OK`**
 
@@ -70,7 +70,7 @@ Always `200` if the process is running at all.
 ## `GET /ready`
 
 Readiness — the model is loaded and `/predict` can serve a real request.
-An orchestrator (or `apps/api`, before routing a user's request) should wait
+An orchestrator (or `application`, before routing a user's request) should wait
 for `200` here, not just `/health`, before sending `/predict` traffic.
 
 - `200 OK` — `{"status": "ready"}`
@@ -84,7 +84,7 @@ slow.
 
 ## Not yet implemented
 
-- Authentication between `apps/api` and `apps/ai-server` (NFR-SEC-01's
+- Authentication between `application` and `ai-server` (NFR-SEC-01's
   "authenticated with a service-to-service credential") — tracked for M5,
   when the two services are actually wired together over a real network
   boundary rather than each developed in isolation.

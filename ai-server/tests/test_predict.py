@@ -56,7 +56,7 @@ def test_correlation_id_reaches_the_prediction_log(
 ) -> None:
     """Issue #63: a caller's X-Correlation-Id must reach log_prediction, not
     just log_request — that's what lets a slow/failed prediction be traced
-    back to the apps/api request that triggered it, not just "some request
+    back to the application request that triggered it, not just "some request
     completed"."""
     captured: dict[str, object] = {}
     monkeypatch.setattr(

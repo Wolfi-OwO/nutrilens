@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { after, before, describe, test } from 'node:test';
 
-import { apiRequest, authHeader, registerAndLogin } from '../helpers/api-client.ts';
-import type { TestServer } from '../helpers/server-harness.ts';
-import { startTestServer } from '../helpers/server-harness.ts';
+import { apiRequest, authHeader, registerAndLogin } from '../common.ts';
+import type { TestServer } from '../common.ts';
+import { startTestServer } from '../common.ts';
 
 describe('weight-entries: CRUD', () => {
     let server: TestServer;
@@ -27,7 +27,7 @@ describe('weight-entries: CRUD', () => {
         assert.equal((body as { weightKg: number }).weightKg, 82.5);
     });
 
-    test('201 sets Location to the new entry\'s own GET route', async () => {
+    test("201 sets Location to the new entry's own GET route", async () => {
         const user = await registerAndLogin(server.baseUrl, 'weight-location');
         const response = await fetch(`${server.baseUrl}/weight-entries`, {
             method: 'POST',
@@ -83,9 +83,13 @@ describe('weight-entries: CRUD', () => {
         });
 
         const today = new Date().toISOString().slice(0, 10);
-        const inRange = await apiRequest(server.baseUrl, `/weight-entries?from=${today}T00:00:00Z`, {
-            headers: authHeader(user),
-        });
+        const inRange = await apiRequest(
+            server.baseUrl,
+            `/weight-entries?from=${today}T00:00:00Z`,
+            {
+                headers: authHeader(user),
+            },
+        );
         assert.equal(inRange.status, 200);
         assert.equal((inRange.body as { items: unknown[] }).items.length, 1);
 
@@ -118,7 +122,9 @@ describe('weight-entries: CRUD', () => {
         });
         assert.equal(del.status, 204);
 
-        const get = await apiRequest(server.baseUrl, `/weight-entries/${entryId}`, { headers: authHeader(user) });
+        const get = await apiRequest(server.baseUrl, `/weight-entries/${entryId}`, {
+            headers: authHeader(user),
+        });
         assert.equal(get.status, 404);
     });
 
@@ -146,12 +152,14 @@ describe('weight-entries: CRUD', () => {
         const updated = update.body as { _links: { self: { href: string } } };
         assert.equal(updated._links.self.href, `/weight-entries/${created.id}`);
 
-        const get = await apiRequest(server.baseUrl, `/weight-entries/${created.id}`, { headers: authHeader(user) });
+        const get = await apiRequest(server.baseUrl, `/weight-entries/${created.id}`, {
+            headers: authHeader(user),
+        });
         const fetched = get.body as { _links: { self: { href: string } } };
         assert.equal(fetched._links.self.href, `/weight-entries/${created.id}`);
     });
 
-    test('a different user cannot delete someone else\'s entry', async () => {
+    test("a different user cannot delete someone else's entry", async () => {
         const owner = await registerAndLogin(server.baseUrl, 'weight-owner');
         const intruder = await registerAndLogin(server.baseUrl, 'weight-intruder');
 

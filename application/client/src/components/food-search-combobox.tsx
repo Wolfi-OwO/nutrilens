@@ -7,7 +7,7 @@ import { useFoodCatalog } from '@/hooks/use-food-catalog';
 import { cn } from '@/lib/utils';
 
 // Structural, not duplicated: pulled from the hook's own return type so this
-// stays in sync with apps/api's catalog response shape without redeclaring
+// stays in sync with application's catalog response shape without redeclaring
 // its fields by hand.
 export type FoodSearchResult = NonNullable<ReturnType<typeof useFoodCatalog>['data']>[number];
 
@@ -55,7 +55,7 @@ export function FoodSearchCombobox({
     const trimmed = value.trim();
 
     // apiRateLimiter caps the whole app — page loads and static assets included —
-    // at 300 req/15min per IP (apps/api/src/middlewares/rate-limit.ts); its own
+    // at 300 req/15min per IP (application/src/middlewares/rate-limit.ts); its own
     // comment records a handful of page loads once 429'ing the app off the page.
     // A per-keystroke search would reproduce that. The 3-char floor plus this
     // 400ms settle delay means one request per pause in typing, not one per key.

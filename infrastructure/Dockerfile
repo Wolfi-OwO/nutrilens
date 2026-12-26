@@ -1,36 +1,36 @@
 # syntax=docker/dockerfile:1
 
 # Builds from the monorepo root so npm workspaces resolves each app's
-# dependencies the same way `npm ci` does locally — see apps/api/docker-compose.yml.
-# Serves apps/frontend's built assets from apps/api itself (single Container
+# dependencies the same way `npm ci` does locally — see infrastructure/docker-compose.yml.
+# Serves application/client's built assets from application itself (single Container
 # App, mirrors portfolio-webpage's Express + client/dist pattern) rather than
-# a second deployable — see apps/api/src/static-frontend.ts.
+# a second deployable — see application/src/static-frontend.ts.
 
 FROM mirror.gcr.io/library/node:22-alpine AS api-builder
 WORKDIR /repo
 
 COPY package.json package-lock.json ./
-COPY apps/api/package.json apps/api/package.json
+COPY application/package.json application/package.json
 RUN npm ci --workspace=@nutrilens/api --include-workspace-root
 
 COPY tsconfig.base.json ./
-COPY apps/api apps/api
+COPY application application
 RUN npm run build --workspace=@nutrilens/api
 
 FROM mirror.gcr.io/library/node:22-alpine AS frontend-builder
 WORKDIR /repo
 
 COPY package.json package-lock.json ./
-COPY apps/frontend/package.json apps/frontend/package.json
+COPY application/client/package.json application/client/package.json
 RUN npm ci --workspace=@nutrilens/frontend --include-workspace-root
 
 COPY tsconfig.base.json ./
-COPY apps/frontend apps/frontend
-# No VITE_API_BASE_URL here on purpose — see apps/frontend/src/lib/api-client.ts:
-# unset resolves to same-origin at runtime, which is correct once apps/api
+COPY application/client application/client
+# No VITE_API_BASE_URL here on purpose — see application/client/src/lib/api-client.ts:
+# unset resolves to same-origin at runtime, which is correct once application
 # serves this same build.
 # Force rebuild to avoid stale build cache (issue #176)
-RUN rm -rf apps/frontend/node_modules/.cache apps/frontend/.vite && npm run build --workspace=@nutrilens/frontend
+RUN rm -rf application/client/node_modules/.cache application/client/.vite && npm run build --workspace=@nutrilens/frontend
 
 FROM mirror.gcr.io/library/node:22-alpine AS runtime
 # The base image's own npm carries unpatched dependencies and the container only ever runs node, so it is removed after the install below; OS packages are upgraded for the same reason.
@@ -39,14 +39,14 @@ WORKDIR /repo
 ENV NODE_ENV=production
 
 COPY package.json package-lock.json ./
-COPY apps/api/package.json apps/api/package.json
+COPY application/package.json application/package.json
 RUN npm ci --workspace=@nutrilens/api --include-workspace-root --omit=dev \
  && rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack
 
-COPY --from=api-builder /repo/apps/api/dist apps/api/dist
-COPY apps/api/database apps/api/database
-COPY apps/api/scripts apps/api/scripts
-COPY --from=frontend-builder /repo/apps/frontend/dist apps/api/public
+COPY --from=api-builder /repo/application/dist application/dist
+COPY application/database application/database
+COPY application/scripts application/scripts
+COPY --from=frontend-builder /repo/application/client/dist application/public
 
 # ═══════════════════════════════════════════════════════════════════════════
 # OCI IMAGE METADATA — build args with defaults, overridable via --build-arg.
@@ -74,7 +74,7 @@ ENV APP_REVISION=${VCS_REF}
 ENV APP_BUILD_DATE=${BUILD_DATE}
 ENV APP_REPOSITORY_URL=${APP_SOURCE}
 
-WORKDIR /repo/apps/api
+WORKDIR /repo/application
 EXPOSE 8080
 
 # Health check probes for startup and liveness detection.

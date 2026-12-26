@@ -4,14 +4,14 @@
 // PR, or tag anything — those still go through the normal
 // branch-protected PR flow, same as any other change to main.
 //
-// Usage: node scripts/cut-release.mjs 0.3.0
+// Usage: node organizational/scripts/cut-release.mjs 0.3.0
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 
 const version = process.argv[2];
 if (!version || !/^\d+\.\d+\.\d+$/.test(version)) {
-    console.error('Usage: node scripts/cut-release.mjs X.Y.Z');
+    console.error('Usage: node organizational/scripts/cut-release.mjs X.Y.Z');
     process.exit(1);
 }
 
@@ -55,27 +55,27 @@ const versionedFiles = [
         replacement: `"version": "${version}"`,
     },
     {
-        path: 'apps/api/package.json',
+        path: 'application/package.json',
         pattern: `"version": "${previousVersion}"`,
         replacement: `"version": "${version}"`,
     },
     {
-        path: 'apps/ai-server/pyproject.toml',
+        path: 'ai-server/pyproject.toml',
         pattern: `version = "${previousVersion}"`,
         replacement: `version = "${version}"`,
     },
-    // apps/frontend/package.json used to be absent from this list, so it never got
+    // application/client/package.json used to be absent from this list, so it never got
     // bumped by the script — it drifted to 0.5.0 while everything else moved on,
     // and nothing caught it until someone diffed package-lock.json by hand.
     {
-        path: 'apps/frontend/package.json',
+        path: 'application/client/package.json',
         pattern: `"version": "${previousVersion}"`,
         replacement: `"version": "${version}"`,
     },
 ];
 
 // A non-matching pattern used to just log a warning and `continue`, which is how
-// apps/frontend/package.json (and, before that, apps/ai-server/pyproject.toml) drifted
+// application/client/package.json (and, before that, ai-server/pyproject.toml) drifted
 // unnoticed in a wall of npm output. A missed bump must stop the release, not scroll past it.
 for (const { path, pattern, replacement } of versionedFiles) {
     const contents = readFileSync(path, 'utf8');

@@ -4,7 +4,7 @@ import { FormattedMessage, useIntl } from 'react-intl';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 
-// EAN-13 and UPC-A, the two formats the barcode lookup accepts (apps/api's route schema).
+// EAN-13 and UPC-A, the two formats the barcode lookup accepts (application's route schema).
 const BARCODE = /^\d{12,13}$/;
 
 interface BarcodeScannerProps {

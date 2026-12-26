@@ -168,7 +168,7 @@ export function createApp(): Express {
     app.use(foodCatalogRouter);
     app.use(storeDiscoveryRouter);
 
-    // apps/frontend's built assets (a no-op if they're not present — see
+    // application/client's built assets (a no-op if they're not present — see
     // static-frontend.ts). Must come after every API router: it falls back
     // to index.html for anything not already matched above — which also
     // means a frontend client-side route sharing a literal path with a

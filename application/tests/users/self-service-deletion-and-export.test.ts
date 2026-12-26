@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import { after, before, describe, test } from 'node:test';
 
-import { apiRequest, authHeader, registerAndLogin } from '../helpers/api-client.ts';
-import type { RegisteredUser } from '../helpers/api-client.ts';
-import type { TestServer } from '../helpers/server-harness.ts';
-import { startTestServer } from '../helpers/server-harness.ts';
+import { apiRequest, authHeader, registerAndLogin } from '../common.ts';
+import type { RegisteredUser } from '../common.ts';
+import type { TestServer } from '../common.ts';
+import { startTestServer } from '../common.ts';
 import type { UserDataExport } from '../../src/repository/user.repository.ts';
 import pg from 'pg';
 
@@ -30,7 +30,10 @@ async function countUserRows(table: string, userId: string): Promise<number> {
 /**
  * Helper: creates a full user profile (diet plan, meal log, weight entry).
  */
-async function createUserProfile(baseUrl: string, prefix: string): Promise<{ user: RegisteredUser; dietPlanId: string }> {
+async function createUserProfile(
+    baseUrl: string,
+    prefix: string,
+): Promise<{ user: RegisteredUser; dietPlanId: string }> {
     const user = await registerAndLogin(baseUrl, prefix);
 
     // Create a diet plan.
@@ -240,10 +243,13 @@ describe('data export (GDPR Art. 20)', () => {
         const disposition = response.headers.get('Content-Disposition');
         assert.ok(disposition, 'Content-Disposition header missing');
         assert.ok(disposition?.includes('attachment'), 'Should be an attachment');
-        assert.ok(disposition?.includes('nutrilens-data-export-'), 'Should include export filename');
+        assert.ok(
+            disposition?.includes('nutrilens-data-export-'),
+            'Should include export filename',
+        );
     });
 
-    test('export only includes the authenticated user\'s data', async () => {
+    test("export only includes the authenticated user's data", async () => {
         const { user } = await createUserProfile(server.baseUrl, 'export-scoped');
 
         // Export the user's data.

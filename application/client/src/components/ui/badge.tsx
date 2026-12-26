@@ -22,7 +22,7 @@ const badgeVariants = cva(
         // repeated down a column. --success has no "-strong" pairing in
         // index.css (only primary/destructive got the full triple), so this
         // uses --success directly; unlike primary/destructive it is not
-        // re-verified by scripts/contrast.mjs, so keep it off raw page
+        // re-verified by organizational/scripts/contrast.mjs, so keep it off raw page
         // backgrounds and only over --card/table surfaces, which is where
         // every named consumer above already places it.
         success: 'bg-success/10 text-success',

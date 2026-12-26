@@ -12,7 +12,7 @@ export function isToday(isoDateString: string): boolean {
 
 /**
  * Consecutive days (including today, if present) with at least one entry in
- * `dateKeys` — walks backward from today until a gap is found. `apps/api`
+ * `dateKeys` — walks backward from today until a gap is found. `application`
  * has no streak concept of its own; this is derived client-side from
  * whatever log dates are actually there.
  */
