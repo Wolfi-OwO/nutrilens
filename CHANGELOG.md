@@ -10,6 +10,8 @@ first release is cut.
 
 - Opened the register page to search engines ([#351](https://github.com/Wolfi-OwO/nutrilens/pull/351))
 
+- Ignored the local .caos folder ([#352](https://github.com/Wolfi-OwO/nutrilens/pull/352))
+
 - pulled base images from mirror.gcr.io because ECR Public hit its data limit ([#349](https://github.com/Wolfi-OwO/nutrilens/pull/349))
 
 - Stopped the API from answering 500 under load: smaller database pool that fits all replicas, queueing with a timeout, 503 instead of 500, a local load check, and draining on SIGTERM so removing a replica cuts no request off ([#348](https://github.com/Wolfi-OwO/nutrilens/pull/348))
