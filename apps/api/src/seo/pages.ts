@@ -22,6 +22,15 @@ export const PAGES: Readonly<Record<string, PageMeta>> = {
         intro: 'NutriLens estimates the food and its nutrition from a picture. You check the numbers and save, and your diet plan shows what is left for the day.',
         lang: 'en',
     },
+    // Indexable on purpose: it is the sign-up page a search for the app should be able to land on.
+    '/register': {
+        title: 'Create a NutriLens account: track meals from a photo',
+        description:
+            'Sign up for NutriLens to log meals from a photo, check the AI estimate and follow your diet plan.',
+        heading: 'Create your NutriLens account',
+        intro: 'With an account you can log meals from a photo, keep a diet plan and follow your weight over time.',
+        lang: 'en',
+    },
     '/about': {
         title: 'About NutriLens: a lean nutrition and weight tracker',
         description:

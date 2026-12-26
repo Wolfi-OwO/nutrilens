@@ -19,9 +19,8 @@ Disallow: /progress
 Disallow: /profile
 Disallow: /admin
 
-# Auth entry points: functional pages, not content.
+# Auth entry points: functional pages, not content. /register is left open so it can be indexed.
 Disallow: /login
-Disallow: /register
 Disallow: /oauth/
 
 # API surface. Not namespaced under /api/*, hence the explicit list.
