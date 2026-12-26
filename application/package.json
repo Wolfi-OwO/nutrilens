@@ -16,12 +16,12 @@
     "database:seed": "node --env-file-if-exists=.env --experimental-strip-types scripts/seed.ts"
   },
   "dependencies": {
-    "@simplewebauthn/server": "^14.1.0",
-    "argon2": "^0.45.2",
+    "@simplewebauthn/server": "^14.2.1",
+    "argon2": "^0.45.3",
     "cors": "^2.8.5",
     "express": "^4.22.3",
-    "express-rate-limit": "^8.7.5",
-    "helmet": "^8.0.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^8.3.1",
     "jsonwebtoken": "^9.0.3",
     "multer": "^2.5.0",
     "pg": "^8.23.1",
