@@ -31,7 +31,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: apps/ai-server
+        working-directory: ai-server
     outputs:
       coverage: ${{ steps.coverage.outputs.percentage }}
     steps:
@@ -58,7 +58,7 @@ jobs:
         if: always()
         run: |
           {
-            echo "### apps/ai-server coverage"
+            echo "### ai-server coverage"
             echo '```'
             grep -E "^(Name\s|-{5,}$|TOTAL\s)" test-output.log || echo "No coverage summary found in test output."
             echo '```'
@@ -73,7 +73,7 @@ jobs:
     outputs:
       coverage: ${{ steps.coverage.outputs.percentage }}
     # The test suite (#29) hits a real database — same postgis/postgis:16-3.4-alpine
-    # image apps/api/docker-compose.yml uses for local development. Switched
+    # image infrastructure/docker-compose.yml uses for local development. Switched
     # from plain postgres:16-alpine in #184: store_locations needs the
     # PostGIS extension for its geography(Point) column. The image is a
     # strict superset of postgres:16-alpine (same base, postgis just isn't
@@ -113,10 +113,10 @@ jobs:
           cache: npm
           cache-dependency-path: package-lock.json
 
-      # npm workspaces: installed from the repo root so apps/api's
+      # npm workspaces: installed from the repo root so application's
       # dependencies resolve the same way they do locally.
       - name: Version files agree
-        run: node scripts/check-version-sync.mjs
+        run: node organizational/scripts/check-version-sync.mjs
       - name: Install
         run: npm ci
 
@@ -140,7 +140,7 @@ jobs:
         if: always()
         run: |
           {
-            echo "### apps/api coverage"
+            echo "### application coverage"
             echo '```'
             grep "all files" test-output.log || echo "No coverage summary found in test output."
             echo '```'
@@ -161,7 +161,7 @@ jobs:
           cache: npm
           cache-dependency-path: package-lock.json
 
-      # npm workspaces: installed from the repo root so apps/frontend's
+      # npm workspaces: installed from the repo root so application/client's
       # dependencies resolve the same way they do locally.
       - name: Install
         run: npm ci
@@ -174,7 +174,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: ui-prototype
+        working-directory: prototype
     steps:
       - uses: actions/checkout@v7
 
@@ -182,7 +182,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: ui-prototype/package-lock.json
+          cache-dependency-path: prototype/package-lock.json
 
       - name: Install
         run: npm ci
@@ -192,9 +192,11 @@ jobs:
 
   e2e:
     name: e2e + accessibility
+    env:
+      COMPOSE_FILE: infrastructure/docker-compose.yml
     runs-on: ubuntu-latest
     # Runs against the REAL stack — docker compose up, same images and
-    # topology as production (apps/api serves apps/frontend's build) — not a
+    # topology as production (application serves application/client's build) — not a
     # mocked frontend or a separate dev server. Covers #58 (registration,
     # login, meal logging, plan editing against a running stack) and #59
     # (WCAG AA scans via @axe-core/playwright on every core page).
@@ -229,7 +231,7 @@ jobs:
             [ "$code" = "200" ] && { echo "Healthy after ${i}0s"; exit 0; }
             sleep 10
           done
-          echo "::error::apps/api never became healthy"
+          echo "::error::application never became healthy"
           docker compose logs
           exit 1
 

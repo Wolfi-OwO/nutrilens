@@ -36,7 +36,7 @@ jobs:
         with: { ref: '${{ inputs.ref }}' }
       - name: Build the API image the way the release does
         run: |
-          docker build -f apps/api/Dockerfile \
+          docker build -f infrastructure/Dockerfile \
             --build-arg APP_VERSION="${{ inputs.ref }}" --build-arg APP_REVISION="${GITHUB_SHA}" \
             --build-arg APP_BUILD_DATE="$(date -u +%Y-%m-%dT%H:%M:%SZ)" -t staging-api .
       - name: Boot it and smoke-test it

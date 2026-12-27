@@ -8,6 +8,24 @@ first release is cut.
 
 ## [Unreleased]
 
+- chore(deps): bump the npm group in /prototype with 6 updates ([#357](https://github.com/Wolfi-OwO/nutrilens/pull/357))
+
+- chore(deps): update opentelemetry-api requirement from <1.46,>=1.44 to >=1.44,<1.47 in /ai-server in the pip group ([#356](https://github.com/Wolfi-OwO/nutrilens/pull/356))
+
+- chore(deps): bump the npm group across 1 directory with 23 updates ([#358](https://github.com/Wolfi-OwO/nutrilens/pull/358))
+
+- Added an icon and a cover picture ([#359](https://github.com/Wolfi-OwO/nutrilens/pull/359))
+
+- Restructured the repository ([#355](https://github.com/Wolfi-OwO/nutrilens/pull/355))
+
+- Opened the register page to search engines ([#351](https://github.com/Wolfi-OwO/nutrilens/pull/351))
+
+- Ignored the local .caos folder ([#352](https://github.com/Wolfi-OwO/nutrilens/pull/352))
+
+- pulled base images from mirror.gcr.io because ECR Public hit its data limit ([#349](https://github.com/Wolfi-OwO/nutrilens/pull/349))
+
+- Stopped the API from answering 500 under load: smaller database pool that fits all replicas, queueing with a timeout, 503 instead of 500, a local load check, and draining on SIGTERM so removing a replica cuts no request off ([#348](https://github.com/Wolfi-OwO/nutrilens/pull/348))
+
 - Filled the legal dates and stated that no trade licence is held ([#347](https://github.com/Wolfi-OwO/nutrilens/pull/347))
 
 - Nutrilens description shortened for search results ([#344](https://github.com/Wolfi-OwO/nutrilens/pull/344))

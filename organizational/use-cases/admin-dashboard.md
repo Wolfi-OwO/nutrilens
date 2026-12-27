@@ -2,7 +2,7 @@
 
 Grounds the M9 milestone (#99-108) in the real domain model before any
 endpoint gets built — `role` is `user` | `coach` | `admin`, `status` is
-`active` | `suspended` | `deleted` (see `apps/api/src/models/user.model.ts`).
+`active` | `suspended` | `deleted` (see `application/src/models/user.model.ts`).
 Continues admin-management.md's UC-60/61/62 numbering.
 
 ## UC-63 — Search and list users

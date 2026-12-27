@@ -28,9 +28,9 @@ Every change starts from an issue.
 Setup instructions live per-component, since the repo hosts three independent
 pieces (API server, AI server, frontend):
 
-- `apps/api/README.md` — main API server (Node.js/TypeScript)
-- `apps/ai-server/README.md` — AI-detection server (Python/FastAPI)
-- `ui-prototype/README.md` — static frontend prototype (no backend)
+- `application/README.md` — main API server (Node.js/TypeScript)
+- `ai-server/README.md` — AI-detection server (Python/FastAPI)
+- `prototype/README.md` — static frontend prototype (no backend)
 
 Until an issue introduces a given component, its README won't exist yet —
 check the [milestones](../../milestones) for what's currently in scope.
@@ -42,12 +42,12 @@ check the [milestones](../../milestones) for what's currently in scope.
 - **Explicit names, no abbreviations** — `authenticationService`, not
   `authSvc`.
 - **The AI server holds no user data.** It receives an image, returns a
-  prediction, keeps nothing. Do not add persistence to `apps/ai-server`
+  prediction, keeps nothing. Do not add persistence to `ai-server`
   without an ADR justifying the exception — see [README.md](README.md#why-a-two-server-architecture).
 - **Tests accompany behaviour.** New use cases ship with tests.
 - **Conventional, imperative commit messages** (e.g. `add meal-log pagination`).
 - **Refresh the coverage badges** (`./scripts/update-coverage-badges.sh`) as
-  part of any PR that changes `apps/api` or `apps/ai-server`, and commit the
+  part of any PR that changes `application` or `ai-server`, and commit the
   result. CI gates on coverage already (see NFR-OBS-02) — this just keeps
   the README's numbers honest. It's a manual step, not automatic on merge:
   main's branch protection blocks CI from pushing to it directly.
@@ -77,11 +77,11 @@ that PR number isn't already present, so a hand-edit sticks.
 
 To cut a release:
 
-1. `node scripts/cut-release.mjs X.Y.Z` — moves the accumulated
+1. `node organizational/scripts/cut-release.mjs X.Y.Z` — moves the accumulated
    `Unreleased` entries under a new `## [X.Y.Z] - YYYY-MM-DD` heading
    (re-adding an empty `Unreleased` above it), and bumps the version in
-   `package.json`, `apps/api/package.json`, `apps/frontend/package.json`,
-   and `apps/ai-server/pyproject.toml`. Refuses to run if `Unreleased` is
+   `package.json`, `application/package.json`, `application/client/package.json`,
+   and `ai-server/pyproject.toml`. Refuses to run if `Unreleased` is
    empty. Review the diff — group entries under `Added`/`Changed`/`Fixed`/
    `Security` per [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
    by hand if the flat list needs it — then open it as a normal PR (same

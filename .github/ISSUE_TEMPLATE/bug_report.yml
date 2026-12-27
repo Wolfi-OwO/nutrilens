@@ -10,9 +10,9 @@ body:
     attributes:
       label: Component
       options:
-        - "apps/api"
-        - "apps/ai-server"
-        - "ui-prototype"
+        - "application"
+        - "ai-server"
+        - "prototype"
         - "not sure"
     validations:
       required: true

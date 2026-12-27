@@ -1,6 +1,6 @@
-# ui-prototype is a standalone Vite app with its own toolchain (oxlint) —
+# prototype is a standalone Vite app with its own toolchain (oxlint) —
 # formatted independently, not by the root Prettier config.
-ui-prototype/
+prototype/
 
 dist/
 build/

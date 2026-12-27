@@ -53,7 +53,7 @@ jobs:
       - uses: docker/build-push-action@v7
         with:
           context: .
-          file: apps/api/Dockerfile
+          file: infrastructure/Dockerfile
           push: true
           provenance: false
           sbom: false

@@ -2,9 +2,9 @@ version: 2
 
 # Monthly, grouped, one open PR per ecosystem. Majors are a decision, not a chore.
 updates:
-  # Root workspace — apps/api's npm dependencies (npm workspaces resolve
+  # Root workspace — application's npm dependencies (npm workspaces resolve
   # from the repo root, so this is the ecosystem entry that actually covers
-  # apps/api, not a separate /apps/api entry).
+  # application, not a separate /application entry).
   - package-ecosystem: npm
     directory: /
     schedule:
@@ -23,7 +23,7 @@ updates:
         update-types: [version-update:semver-major]
 
   - package-ecosystem: npm
-    directory: /ui-prototype
+    directory: /prototype
     schedule:
       interval: monthly
     open-pull-requests-limit: 1
@@ -40,7 +40,7 @@ updates:
         update-types: [version-update:semver-major]
 
   - package-ecosystem: pip
-    directory: /apps/ai-server
+    directory: /ai-server
     schedule:
       interval: monthly
     open-pull-requests-limit: 1

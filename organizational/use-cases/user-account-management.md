@@ -62,5 +62,4 @@
    data per the data-retention policy, revokes all active sessions.
 
 **Notes:** Deletion must cascade to diet plans, meal logs, and weight
-entries — see [non-functional requirements](../requirements/non-functional-requirements.md#data-protection)
-for retention timelines.
+entries.

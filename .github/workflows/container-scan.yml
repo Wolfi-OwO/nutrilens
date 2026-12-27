@@ -33,10 +33,10 @@ jobs:
         include:
           - name: api
             context: .
-            file: apps/api/Dockerfile
+            file: infrastructure/Dockerfile
           - name: ai-server
-            context: apps/ai-server
-            file: apps/ai-server/Dockerfile
+            context: ai-server
+            file: ai-server/Dockerfile
     steps:
       - uses: actions/checkout@v7
 

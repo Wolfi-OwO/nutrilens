@@ -1,6 +1,6 @@
 # Terms of Use — NutriLens
 
-**Last updated:** 2026-12-10 · Canonical, user-facing version: `/agb` inside the app (`apps/frontend/src/pages/agb.tsx`), in German as "Allgemeine Geschäftsbedingungen". This file mirrors it for the repository.
+**Last updated:** 2026-12-10 · Canonical, user-facing version: `/agb` inside the app (`application/client/src/pages/agb.tsx`), in German as "Allgemeine Geschäftsbedingungen". This file mirrors it for the repository.
 
 > Compliance draft, not legal advice.
 
@@ -42,7 +42,7 @@ Use is free of charge and at your own risk. Liability is unlimited for intent an
 
 ## 9. Data Security Measures
 
-`helmet()` HTTP hardening, argon2id password hashing, EXIF/GPS stripping on uploaded photos before AI processing, an internally isolated AI server with no database and no image persistence, and self-service Art 17/20 endpoints — see `apps/api/src/app.ts` and PRIVACY.md.
+`helmet()` HTTP hardening, argon2id password hashing, EXIF/GPS stripping on uploaded photos before AI processing, an internally isolated AI server with no database and no image persistence, and self-service Art 17/20 endpoints — see `application/src/app.ts` and PRIVACY.md.
 
 ## 10. Changes
 
