@@ -320,7 +320,7 @@ export function WeekSparkline({
                                     // day's value sits, so the label collided
                                     // with the mark it annotates.
                                     position: 'insideTopLeft',
-                                    fontSize: 10,
+                                    fontSize: 12,
                                     fill: 'var(--muted-foreground)',
                                 }}
                             />

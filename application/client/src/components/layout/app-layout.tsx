@@ -102,9 +102,9 @@ export function AppLayout() {
                             {/* text-primary here only reached 3.84:1 against the
                                 composited bg-primary/10 tint (measured — see
                                 --primary-strong in index.css), under the 4.5:1 AA
-                                floor for this 10px text. text-primary-strong clears
+                                floor for this small text. text-primary-strong clears
                                 it at 5.56:1+ in every surface this badge sits on. */}
-                            <span className="hidden rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-semibold text-primary-strong sm:inline-block">
+                            <span className="hidden rounded-full bg-primary/10 px-2 py-0.5 text-2xs font-semibold text-primary-strong sm:inline-block">
                                 <FormattedMessage id="nav.beta" />
                             </span>
                         </div>
