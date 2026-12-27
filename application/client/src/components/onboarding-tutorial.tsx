@@ -118,7 +118,7 @@ export function OnboardingTutorial({ open, onOpenChange, userId }: OnboardingTut
             aria-modal="true"
             aria-labelledby="tutorial-title"
             data-testid="onboarding-guide"
-            className="modal-scrim fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-sm"
+            className="modal-scrim fixed inset-0 z-[60] flex items-center justify-center p-4 backdrop-blur-sm"
             onClick={complete}
         >
             <div
@@ -139,7 +139,7 @@ export function OnboardingTutorial({ open, onOpenChange, userId }: OnboardingTut
                         onClick={complete}
                         aria-label={intl.formatMessage({ id: 'onboarding.close' })}
                         data-testid="onboarding-guide-close"
-                        className="flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                        className="flex h-9 w-9 items-center justify-center rounded-md pointer-coarse:h-[44px] pointer-coarse:w-[44px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                     >
                         <X size={18} />
                     </button>

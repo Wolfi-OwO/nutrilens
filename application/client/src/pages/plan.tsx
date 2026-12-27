@@ -249,7 +249,7 @@ export default function PlanPage() {
                         </div>
                         <div className="flex flex-col gap-1.5">
                             <Skeleton className="h-4 w-28" />
-                            <Skeleton className="h-11 w-full rounded-lg sm:max-w-56" />
+                            <Skeleton className="h-11 pointer-coarse:min-h-[44px] w-full rounded-lg sm:max-w-56" />
                         </div>
                         {/* One column below 420px. Measured on a 320px German
                             capture: three equal columns give each macro label
@@ -267,11 +267,11 @@ export default function PlanPage() {
                             {Array.from({ length: 3 }).map((_, i) => (
                                 <div key={i} className="flex flex-col gap-1.5">
                                     <Skeleton className="h-4 w-16" />
-                                    <Skeleton className="h-11 w-full rounded-lg" />
+                                    <Skeleton className="h-11 pointer-coarse:min-h-[44px] w-full rounded-lg" />
                                 </div>
                             ))}
                         </div>
-                        <Skeleton className="h-11 w-32 rounded-lg" />
+                        <Skeleton className="h-11 pointer-coarse:min-h-[44px] w-32 rounded-lg" />
                     </CardContent>
                 </Card>
             )}
@@ -398,7 +398,7 @@ function ExistingPlanCard({
                     <button
                         type="button"
                         onClick={() => setStartingNewPlan(true)}
-                        className="-my-2.5 -mr-2.5 flex h-11 items-center px-2.5 text-sm font-medium text-primary-strong underline-offset-2 hover:underline"
+                        className="-my-2.5 -mr-2.5 flex h-11 pointer-coarse:min-h-[44px] items-center whitespace-nowrap px-2.5 text-sm font-medium text-primary-strong underline-offset-2 hover:underline"
                     >
                         <FormattedMessage id="plan.changeGoal" />
                     </button>
@@ -612,7 +612,7 @@ function CreatePlanCard({ onCancel }: { onCancel?: () => void }) {
                                         // measured under the 4.5:1 AA floor in this palette
                                         // (see button.tsx's own comment on the same failure).
                                         // hover:bg-primary-hover is the solid, measured token.
-                                        'inline-flex min-h-11 cursor-pointer items-center rounded-full border border-input px-4 py-2 text-sm font-medium transition-colors hover:bg-muted',
+                                        'inline-flex min-h-11 pointer-coarse:min-h-[44px] cursor-pointer items-center rounded-full border border-input px-4 py-2 text-sm font-medium transition-colors hover:bg-muted',
                                         goal === option &&
                                             'border-primary bg-primary text-primary-foreground hover:bg-primary-hover',
                                     )}

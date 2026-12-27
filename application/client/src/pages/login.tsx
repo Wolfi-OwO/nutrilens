@@ -116,7 +116,7 @@ export default function LoginPage() {
         // would sit on top of them at the exact moment the form is in use.
         // This is why the footer stays in normal flow (scrolls away) below
         // lg — that is deliberate, not a gap to "fix" later.
-        <div className="flex min-h-dvh flex-col bg-background lg:h-dvh">
+        <div className="auth-screen flex min-h-dvh flex-col bg-background lg:h-dvh">
             <a
                 href="#auth-main"
                 className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-primary-foreground"
@@ -132,7 +132,7 @@ export default function LoginPage() {
                     <main
                         id="auth-main"
                         tabIndex={-1}
-                        className="flex flex-col justify-center px-6 py-12 outline-none sm:px-10 lg:px-16"
+                        className="auth-main flex flex-col justify-center px-6 py-12 outline-none sm:px-10 lg:px-16"
                     >
                         <div className="mx-auto w-full max-w-sm">
                             {/* The brand mark stays lg:hidden — AuthPanel carries it
@@ -143,7 +143,7 @@ export default function LoginPage() {
                             (found by the #219 verification pass: the toggle
                             lives in AppLayout, AdminLayout and LegalPage, none
                             of which wrap these two). */}
-                            <div className="mb-8 flex items-center gap-2.5">
+                            <div className="auth-brand mb-8 flex items-center gap-2.5">
                                 <div className="flex items-center gap-2.5 lg:hidden">
                                     <span className="flex h-9 w-9 items-center justify-center rounded-md bg-primary text-sm font-semibold text-primary-foreground">
                                         N
@@ -155,18 +155,18 @@ export default function LoginPage() {
                                 <LocaleToggle className="-mr-2 ml-auto" />
                             </div>
 
-                            <h1 className="font-display text-3xl font-semibold tracking-tight text-foreground">
+                            <h1 className="auth-title font-display text-3xl font-semibold tracking-tight text-foreground">
                                 <FormattedMessage id="login.title" />
                             </h1>
                             {/* text-base, not text-sm: this is one full sentence of
                         prose under the page h1, not UI chrome — the same
                         "genuine prose" call CardDescription/EmptyState made
                         (see index.css's type-scale comment). */}
-                            <p className="mt-2 text-base text-muted-foreground">
+                            <p className="auth-sub mt-2 text-base text-muted-foreground">
                                 <FormattedMessage id="login.subtitle" />
                             </p>
 
-                            <div className="mt-8 mb-6">
+                            <div className="auth-oauth mt-8 mb-6">
                                 <OAuthButtons>
                                     {/* The provider's own consent screen only covers the
                                 grant to THEM — it says nothing about NutriLens's
@@ -200,7 +200,7 @@ export default function LoginPage() {
 
                             <form
                                 onSubmit={(e) => void handleSubmit(onSubmit)(e)}
-                                className="flex flex-col gap-4"
+                                className="auth-form flex flex-col gap-4"
                                 noValidate
                             >
                                 <div className="flex flex-col gap-1.5">
@@ -308,7 +308,7 @@ export default function LoginPage() {
                                 )}
                             </form>
 
-                            <p className="mt-8 border-t border-border pt-6 text-sm text-muted-foreground">
+                            <p className="auth-alt mt-8 border-t border-border pt-6 text-sm text-muted-foreground">
                                 <FormattedMessage id="login.newHere" />{' '}
                                 {/* text-primary on --background measures 4.36:1 — just under
                             the 4.5:1 AA floor for body text (see contrast notes in

@@ -153,7 +153,7 @@ export function WeightCard({
                             <ResponsiveContainer width="100%" height="100%">
                                 <AreaChart
                                     data={weightTrend}
-                                    margin={{ top: 8, right: 4, left: 4, bottom: 0 }}
+                                    margin={{ top: 8, right: 10, left: 4, bottom: 0 }}
                                 >
                                     <defs>
                                         <linearGradient
@@ -181,6 +181,8 @@ export function WeightCard({
                                         tickLine={false}
                                         axisLine={{ stroke: 'var(--border)' }}
                                         interval="preserveStartEnd"
+                                        // Neighbouring dates ran together on a 390px phone.
+                                        minTickGap={16}
                                     />
                                     <YAxis
                                         domain={['dataMin - 1', 'dataMax + 1']}

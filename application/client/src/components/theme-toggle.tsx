@@ -39,7 +39,7 @@ export function ThemeToggle({ className }: { className?: string }) {
             type="button"
             onClick={() => setTheme(NEXT[theme])}
             aria-label={label}
-            className={`relative flex h-11 w-11 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${className ?? ''}`}
+            className={`relative flex h-11 pointer-coarse:min-h-[44px] w-11 pointer-coarse:min-w-[44px] items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${className ?? ''}`}
         >
             {systemIndicator}
             {isDark ? <Sun size={18} strokeWidth={2} /> : <Moon size={18} strokeWidth={2} />}

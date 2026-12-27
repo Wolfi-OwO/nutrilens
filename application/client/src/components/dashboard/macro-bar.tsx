@@ -63,7 +63,7 @@ export function MacroBar({
               hand-concatenated version cannot express that. */}
           <span
             className={cn(
-              'font-mono text-sm tabular-nums text-muted-foreground',
+              'text-sm tabular-nums text-muted-foreground',
               // "Über Ziel" (WCAG 1.4.1) never rests on hue alone — the fill
               // below carries the hatch, this carries the bold weight, so
               // greyscale/colour-blind/photocopy still reads "exceeded".
@@ -84,13 +84,13 @@ export function MacroBar({
         <div className="relative h-2 w-full overflow-hidden rounded-full bg-muted">
           <div
             className={cn(
-              'relative h-full overflow-hidden rounded-full transition-[width] duration-[var(--motion-standard)] ease-out',
+              'relative h-full overflow-hidden rounded-full transition-[translate] duration-[var(--motion-standard)] ease-out',
               // Over target: the hatch (index.css .over-target) replaces the
               // solid macro-colour fill outright rather than layering on top
               // of it, so "exceeded" is never a colour-plus-overlay guess.
               isOver ? 'over-target' : barClassName,
             )}
-            style={{ width: `${String(pct)}%` }}
+            style={{ translate: `${String(pct - 100)}% 0` }}
             aria-hidden="true"
           />
         </div>
@@ -101,7 +101,7 @@ export function MacroBar({
         {showRemaining && (
         <p
           className={cn(
-            'mt-1.5 text-right font-mono text-xs tabular-nums',
+            'mt-1.5 text-right text-xs tabular-nums',
             isOver ? 'font-bold text-destructive-strong' : 'text-muted-foreground',
           )}
         >

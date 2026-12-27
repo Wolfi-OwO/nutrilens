@@ -38,7 +38,7 @@ export function SortToggle({
             aria-pressed={active}
             aria-label={intl.formatMessage({ id: active && dir === 'desc' ? descId : ascId })}
             className={cn(
-                'inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold transition-colors',
+                'inline-flex items-center gap-1 rounded-full px-3 py-1 pointer-coarse:min-h-[40px] text-xs font-semibold transition-colors',
                 active
                     ? 'bg-primary text-primary-foreground'
                     : 'text-muted-foreground hover:bg-muted hover:text-foreground',
@@ -72,7 +72,7 @@ export function MealSection({
         >
             <div className="mb-2 flex items-baseline justify-between">
                 <h3 className="text-sm font-semibold text-foreground">{mealName}</h3>
-                <span className="font-mono text-xs tabular-nums text-muted-foreground">
+                <span className="text-xs tabular-nums text-muted-foreground">
                     <FormattedMessage id="unit.kcal" values={{ value: kcal }} />
                 </span>
             </div>
@@ -147,7 +147,7 @@ export function MealSection({
                             </div>
                             <div className="flex shrink-0 items-center gap-2 sm:gap-3">
                                 <SourceBadge source={meal.source} />
-                                <span className="whitespace-nowrap text-right font-mono text-sm font-semibold tabular-nums text-foreground">
+                                <span className="whitespace-nowrap text-right text-sm font-semibold tabular-nums text-foreground">
                                     <FormattedMessage
                                         id="unit.kcal"
                                         values={{ value: meal.totalCalories }}

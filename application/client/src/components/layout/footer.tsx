@@ -67,7 +67,7 @@ export function Footer({ className }: FooterProps) {
         : '';
 
     const link =
-        'inline-flex min-h-7 items-center gap-2 whitespace-nowrap rounded-lg transition-colors duration-200 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:min-h-0';
+        'inline-flex min-h-7 items-center gap-2 whitespace-nowrap rounded-lg transition-colors duration-200 pointer-coarse:min-h-[44px] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:min-h-0';
 
     const chip = (
         <span className="inline-flex items-center gap-2 rounded-lg border border-transparent bg-muted/60 px-2.5 py-1 font-mono text-muted-foreground transition-colors duration-200 group-hover:border-primary">
@@ -93,8 +93,7 @@ export function Footer({ className }: FooterProps) {
             <div className="grid w-full grid-cols-2 items-center gap-x-4 text-[12px] lg:h-9 lg:grid-cols-[1fr_auto_1fr]">
                 <p className="order-last col-span-2 flex flex-wrap items-center justify-center gap-x-2 justify-self-center pb-1.5 pt-0.5 text-center text-muted-foreground sm:col-span-1 sm:justify-self-start sm:text-left lg:order-none lg:py-0">
                     <span className="whitespace-nowrap">
-                        <span className="font-mono">&copy; {new Date().getFullYear()}</span>{' '}
-                        Woofi-Developments
+                        <span>&copy; {new Date().getFullYear()}</span> Woofi-Developments
                     </span>
                     <span className="hidden whitespace-nowrap sm:inline">
                         <FormattedMessage id="footer.rights" />

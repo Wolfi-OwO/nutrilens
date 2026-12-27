@@ -10,7 +10,7 @@
     "lint": "oxlint",
     "typecheck": "tsc -b",
     "preview": "vite preview",
-    "contrast": "node organizational/scripts/contrast.mjs"
+    "contrast": "node scripts/contrast.mjs"
   },
   "dependencies": {
     "@fontsource/dm-sans": "^5.3.1",
