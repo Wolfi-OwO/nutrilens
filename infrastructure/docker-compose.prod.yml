@@ -128,7 +128,7 @@ services:
     # lowering this.
     mem_limit: 2048m
     memswap_limit: 2048m
-    cpus: 1.0
+    cpus: 3.0
     # No HEALTHCHECK in the image itself (unlike application's Dockerfile) — the
     # runtime is python:3.11-slim, no curl/wget, so the probe uses Python's
     # own stdlib against the app's real /health route (ai-server/src/ai_server/main.py).
