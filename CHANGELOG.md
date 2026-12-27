@@ -10,6 +10,10 @@ first release is cut.
 
 - chore(deps): bump the npm group in /prototype with 6 updates ([#357](https://github.com/Wolfi-OwO/nutrilens/pull/357))
 
+- chore(deps): bump the npm group across 1 directory with 23 updates ([#358](https://github.com/Wolfi-OwO/nutrilens/pull/358))
+
+- Added an icon and a cover picture ([#359](https://github.com/Wolfi-OwO/nutrilens/pull/359))
+
 - Restructured the repository ([#355](https://github.com/Wolfi-OwO/nutrilens/pull/355))
 
 - Opened the register page to search engines ([#351](https://github.com/Wolfi-OwO/nutrilens/pull/351))
