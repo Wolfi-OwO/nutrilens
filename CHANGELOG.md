@@ -8,6 +8,8 @@ first release is cut.
 
 ## [Unreleased]
 
+- gave the AI container more CPU cores ([#365](https://github.com/Wolfi-OwO/nutrilens/pull/365))
+
 - chore(deps): bump the npm group in /prototype with 6 updates ([#357](https://github.com/Wolfi-OwO/nutrilens/pull/357))
 
 - chore(deps): update opentelemetry-api requirement from <1.46,>=1.44 to >=1.44,<1.47 in /ai-server in the pip group ([#356](https://github.com/Wolfi-OwO/nutrilens/pull/356))
