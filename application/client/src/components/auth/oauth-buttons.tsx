@@ -28,7 +28,7 @@ export function OAuthButtons({ children }: { children?: ReactNode }) {
 
     return (
         <div className="flex flex-col gap-3">
-            <div className="flex flex-col gap-2">
+            <div className="auth-providers flex flex-col gap-2">
                 {ordered.map((name) => {
                     const { label, Icon } = PROVIDER_META[name];
                     return (
@@ -36,6 +36,10 @@ export function OAuthButtons({ children }: { children?: ReactNode }) {
                             key={name}
                             type="button"
                             variant="outline"
+                            aria-label={intl.formatMessage(
+                                { id: 'oauth.continueWith' },
+                                { provider: label },
+                            )}
                             disabled={pending !== null}
                             onClick={() => {
                                 setPending(name);
@@ -43,12 +47,20 @@ export function OAuthButtons({ children }: { children?: ReactNode }) {
                             }}
                         >
                             <Icon className="size-4" />
-                            {pending === name
-                                ? intl.formatMessage({ id: 'oauth.redirecting' })
-                                : intl.formatMessage(
-                                      { id: 'oauth.continueWith' },
-                                      { provider: label },
-                                  )}
+                            {pending === name ? (
+                                intl.formatMessage({ id: 'oauth.redirecting' })
+                            ) : (
+                                <>
+                                    {/* Three side by side on a phone, so the form stays on one screen. */}
+                                    <span className="max-sm:hidden">
+                                        {intl.formatMessage(
+                                            { id: 'oauth.continueWith' },
+                                            { provider: label },
+                                        )}
+                                    </span>
+                                    <span className="sm:hidden">{label}</span>
+                                </>
+                            )}
                         </Button>
                     );
                 })}

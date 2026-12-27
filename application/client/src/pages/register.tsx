@@ -96,7 +96,7 @@ export default function RegisterPage() {
         // the footer only pins from lg: because below that the on-screen
         // keyboard would otherwise sit under a fixed footer while this form
         // is actually being filled in. Deliberate, not incomplete.
-        <div className="flex min-h-dvh flex-col bg-background lg:h-dvh">
+        <div className="auth-screen flex min-h-dvh flex-col bg-background lg:h-dvh">
             <a
                 href="#auth-main"
                 className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-primary-foreground"
@@ -108,7 +108,7 @@ export default function RegisterPage() {
                     <main
                         id="auth-main"
                         tabIndex={-1}
-                        className="flex flex-col justify-center px-6 py-12 outline-none sm:px-10 lg:px-16"
+                        className="auth-main flex flex-col justify-center px-6 py-12 outline-none sm:px-10 lg:px-16"
                     >
                         <div className="mx-auto w-full max-w-sm">
                             {/* The brand mark stays lg:hidden — AuthPanel carries it
@@ -119,7 +119,7 @@ export default function RegisterPage() {
                             (found by the #219 verification pass: the toggle
                             lives in AppLayout, AdminLayout and LegalPage, none
                             of which wrap these two). */}
-                            <div className="mb-8 flex items-center gap-2.5">
+                            <div className="auth-brand mb-8 flex items-center gap-2.5">
                                 <div className="flex items-center gap-2.5 lg:hidden">
                                     <span className="flex h-9 w-9 items-center justify-center rounded-md bg-primary text-sm font-semibold text-primary-foreground">
                                         N
@@ -131,16 +131,16 @@ export default function RegisterPage() {
                                 <LocaleToggle className="-mr-2 ml-auto" />
                             </div>
 
-                            <h1 className="font-display text-3xl font-semibold tracking-tight text-foreground">
+                            <h1 className="auth-title font-display text-3xl font-semibold tracking-tight text-foreground">
                                 <FormattedMessage id="register.title" />
                             </h1>
                             {/* text-base: genuine prose under the h1, same call as
                         login.tsx's subtitle. */}
-                            <p className="mt-2 text-base text-muted-foreground">
+                            <p className="auth-sub mt-2 text-base text-muted-foreground">
                                 <FormattedMessage id="register.subtitle" />
                             </p>
 
-                            <div className="mt-8 mb-6">
+                            <div className="auth-oauth mt-8 mb-6">
                                 <OAuthButtons>
                                     {/* The provider's own consent screen only covers the
                                 grant to THEM — it says nothing about NutriLens's
@@ -174,7 +174,7 @@ export default function RegisterPage() {
 
                             <form
                                 onSubmit={(e) => void handleSubmit(onSubmit)(e)}
-                                className="flex flex-col gap-4"
+                                className="auth-form flex flex-col gap-4"
                                 noValidate
                             >
                                 <div className="flex flex-col gap-1.5">
@@ -349,7 +349,7 @@ export default function RegisterPage() {
                                 </Button>
                             </form>
 
-                            <p className="mt-8 border-t border-border pt-6 text-sm text-muted-foreground">
+                            <p className="auth-alt mt-8 border-t border-border pt-6 text-sm text-muted-foreground">
                                 <FormattedMessage id="register.haveAccount" />{' '}
                                 {/* Same fix as login.tsx's "Create an account" link — see the
                             comment there. text-primary on --background is 4.36:1, under

@@ -133,7 +133,7 @@ export function MacroTable({
                                     <TableHead className="text-right">
                                         <FormattedMessage id="macro.fat" />
                                     </TableHead>
-                                    <TableHead>
+                                    <TableHead className="hidden min-[420px]:table-cell">
                                         <FormattedMessage id="progress.colDistribution" />
                                     </TableHead>
                                 </TableRow>
@@ -186,7 +186,7 @@ export function MacroTable({
                                                 values={{ value: Math.round(day.fat) }}
                                             />
                                         </TableCell>
-                                        <TableCell>
+                                        <TableCell className="hidden min-[420px]:table-cell">
                                             <DistributionBar
                                                 protein={day.protein}
                                                 carb={day.carb}
