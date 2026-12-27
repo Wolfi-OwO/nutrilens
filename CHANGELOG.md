@@ -8,6 +8,8 @@ first release is cut.
 
 ## [Unreleased]
 
+- Polished the phone layout, popups, German texts and added the viewfinder motion ([#366](https://github.com/Wolfi-OwO/nutrilens/pull/366))
+
 - chore(deps): bump the npm group in /prototype with 6 updates ([#357](https://github.com/Wolfi-OwO/nutrilens/pull/357))
 
 - chore(deps): update opentelemetry-api requirement from <1.46,>=1.44 to >=1.44,<1.47 in /ai-server in the pip group ([#356](https://github.com/Wolfi-OwO/nutrilens/pull/356))
