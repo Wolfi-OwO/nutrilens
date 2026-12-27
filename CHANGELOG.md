@@ -8,6 +8,8 @@ first release is cut.
 
 ## [Unreleased]
 
+- Polished the phone layout, popups, German texts and added the viewfinder motion ([#366](https://github.com/Wolfi-OwO/nutrilens/pull/366))
+
 - gave the AI container more CPU cores ([#365](https://github.com/Wolfi-OwO/nutrilens/pull/365))
 
 - chore(deps): bump the npm group in /prototype with 6 updates ([#357](https://github.com/Wolfi-OwO/nutrilens/pull/357))
