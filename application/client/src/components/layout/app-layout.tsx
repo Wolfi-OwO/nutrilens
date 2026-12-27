@@ -230,10 +230,10 @@ export function AppLayout() {
                     anchor scrolls but never moves keyboard focus, so a
                     non-focusable <main> would leave a keyboard user's focus
                     still sitting on the skip link after "using" it. */}
-                <main id="main-content" tabIndex={-1} className="pb-24 lg:pb-10">
-                    <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+                <main id="main-content" tabIndex={-1} className="pb-20 lg:pb-10">
+                    <div className="mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8 lg:py-8">
                         <Outlet />
-                        <Footer className="-mx-4 mt-8 sm:-mx-6 lg:hidden" />
+                        <Footer className="-mx-4 mt-8 pb-[calc(env(safe-area-inset-bottom)+1.5rem)] sm:-mx-6 lg:hidden" />
                     </div>
                 </main>
             </div>
