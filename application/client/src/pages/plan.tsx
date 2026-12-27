@@ -398,7 +398,7 @@ function ExistingPlanCard({
                     <button
                         type="button"
                         onClick={() => setStartingNewPlan(true)}
-                        className="-my-2.5 -mr-2.5 flex h-11 pointer-coarse:min-h-[44px] items-center px-2.5 text-sm font-medium text-primary-strong underline-offset-2 hover:underline"
+                        className="-my-2.5 -mr-2.5 flex h-11 pointer-coarse:min-h-[44px] items-center whitespace-nowrap px-2.5 text-sm font-medium text-primary-strong underline-offset-2 hover:underline"
                     >
                         <FormattedMessage id="plan.changeGoal" />
                     </button>

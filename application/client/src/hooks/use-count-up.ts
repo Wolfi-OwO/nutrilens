@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 
 /**
  * Counts the element's text up from zero to `target` once. The final value is what React renders, so reduced motion,
@@ -7,7 +7,8 @@ import { useEffect, useRef } from 'react';
  */
 export function useCountUp(target: number, delayMs: number, durationMs = 900) {
     const ref = useRef<HTMLSpanElement>(null);
-    useEffect(() => {
+    // Before paint, so the final number is never shown first and then reset to 0.
+    useLayoutEffect(() => {
         const node = ref.current;
         if (!node || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         let frame = 0;

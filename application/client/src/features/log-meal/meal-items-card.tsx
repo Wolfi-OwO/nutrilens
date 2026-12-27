@@ -126,7 +126,7 @@ export function MealItemsCard({
                             <button
                                 type="button"
                                 onClick={() => setScanTarget({ index, fieldId: field.id })}
-                                className="inline-flex w-fit items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                                className="inline-flex w-fit items-center gap-1.5 pointer-coarse:min-h-[44px] text-xs font-medium text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                             >
                                 <ScanBarcode size={14} aria-hidden="true" />
                                 <FormattedMessage id="barcode.scan" />
@@ -235,7 +235,7 @@ export function MealItemsCard({
                             <p className="mb-2 text-xs text-muted-foreground">
                                 <FormattedMessage id="logMeal.macrosHint" />
                             </p>
-                            <div className="grid grid-cols-3 gap-3">
+                            <div className="grid grid-cols-3 items-end gap-2 [&>div]:min-w-0 [&_label]:min-w-0 [&_label]:hyphens-auto [&_label]:break-words">
                                 <div className="flex flex-col gap-1.5">
                                     <Label
                                         htmlFor={`items.${index}.proteinGrams`}

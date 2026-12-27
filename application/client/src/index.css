@@ -808,7 +808,6 @@ button:not(:disabled):not([aria-disabled='true']):active {
 }
 @keyframes enter {
     from {
-        opacity: 0;
         transform: translateY(14px);
     }
 }

@@ -118,7 +118,10 @@ export function TwoFactorCard() {
                         <code className="break-all rounded-md bg-muted px-3 py-2 text-sm">
                             {secret}
                         </code>
-                        <a className="text-sm underline" href={uri}>
+                        <a
+                            className="inline-flex w-fit items-center text-sm underline pointer-coarse:min-h-[44px]"
+                            href={uri}
+                        >
                             <FormattedMessage id="twofactor.openApp" />
                         </a>
                         <div className="flex flex-col gap-1.5">
