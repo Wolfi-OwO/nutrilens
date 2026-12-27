@@ -30,7 +30,7 @@ function initials(name: string): string {
 const SIZE_CLASSES = {
     sm: 'h-8 w-8 text-xs',
     md: 'h-9 w-9 text-sm',
-    lg: 'h-11 w-11 text-base',
+    lg: 'h-11 pointer-coarse:min-h-[44px] w-11 pointer-coarse:min-w-[44px] text-base',
     // Profile-page hero avatar only — every other usage stays sm/md/lg.
     xl: 'h-24 w-24 text-2xl',
 } as const;

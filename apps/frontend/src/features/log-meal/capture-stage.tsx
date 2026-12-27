@@ -1,5 +1,6 @@
 import { FormattedMessage } from 'react-intl';
 import { Aperture, Camera, Search } from 'lucide-react';
+import { Viewfinder } from '@/components/ui/viewfinder';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
@@ -70,22 +71,7 @@ export function CaptureStage({
             >
                 {/* Viewfinder corner brackets — decorative framing that reads as
                 a camera instrument rather than a generic file drop rectangle. */}
-                <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute top-4 left-4 h-6 w-6 rounded-tl-md border-t-2 border-l-2 border-accent/40"
-                />
-                <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute top-4 right-4 h-6 w-6 rounded-tr-md border-t-2 border-r-2 border-accent/40"
-                />
-                <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute bottom-4 left-4 h-6 w-6 rounded-bl-md border-b-2 border-l-2 border-accent/40"
-                />
-                <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute right-4 bottom-4 h-6 w-6 rounded-br-md border-r-2 border-b-2 border-accent/40"
-                />
+                <Viewfinder className="border-accent/40 [--vf-inset:1rem]" />
 
                 <span
                     className={cn(
@@ -101,8 +87,11 @@ export function CaptureStage({
                             id={isDragging ? 'logMeal.dropzone.dragging' : 'logMeal.dropzone.idle'}
                         />
                     </span>
-                    <span className="text-sm text-muted-foreground">
+                    <span className="text-sm text-muted-foreground pointer-coarse:hidden">
                         <FormattedMessage id="logMeal.dropzone.hint" />
+                    </span>
+                    <span className="hidden text-sm text-muted-foreground pointer-coarse:block">
+                        <FormattedMessage id="logMeal.dropzone.hintTouch" />
                     </span>
                 </span>
             </button>

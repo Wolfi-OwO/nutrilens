@@ -84,7 +84,7 @@ export function MealItemsCard({
                             <button
                                 type="button"
                                 onClick={() => remove(index)}
-                                className="absolute -top-2.5 right-0 flex h-11 w-11 items-center justify-center rounded-md text-muted-foreground transition-colors hover:text-destructive focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
+                                className="absolute -top-2.5 right-0 flex h-11 pointer-coarse:min-h-[44px] w-11 pointer-coarse:min-w-[44px] items-center justify-center rounded-md text-muted-foreground transition-colors hover:text-destructive focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
                                 aria-label={intl.formatMessage(
                                     { id: 'logMeal.removeItem' },
                                     { number: index + 1 },

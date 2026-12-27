@@ -28,7 +28,7 @@ export function RangeToggle({
                         onChange(option);
                     }}
                     className={cn(
-                        'rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors',
+                        'rounded-full px-3.5 py-1.5 pointer-coarse:min-h-[40px] text-sm font-medium transition-colors',
                         value === option
                             ? 'bg-primary text-primary-foreground'
                             : 'text-muted-foreground hover:bg-muted hover:text-foreground',
@@ -60,8 +60,8 @@ export function ChartCardSkeleton({
                     <div className="flex flex-col gap-2 border-t border-border pt-4">
                         <Skeleton className="h-3 w-32" />
                         <div className="flex gap-2">
-                            <Skeleton className="h-11 w-32 rounded-md" />
-                            <Skeleton className="h-11 w-24 rounded-md" />
+                            <Skeleton className="h-11 pointer-coarse:min-h-[44px] w-32 rounded-md" />
+                            <Skeleton className="h-11 pointer-coarse:min-h-[44px] w-24 rounded-md" />
                         </div>
                     </div>
                 )}

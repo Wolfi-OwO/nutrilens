@@ -53,7 +53,10 @@ export function LegalPage({ title, lede, updated, contentLang, visual, children 
 
             <header className="border-b border-border bg-card shadow-elev-1">
                 <div className="mx-auto flex h-16 max-w-3xl items-center justify-between px-6 sm:px-8">
-                    <Link to="/" className="flex shrink-0 items-center gap-2.5">
+                    <Link
+                        to="/"
+                        className="flex shrink-0 items-center gap-2.5 pointer-coarse:min-h-[44px]"
+                    >
                         <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-sm font-bold text-primary-foreground">
                             N
                         </span>

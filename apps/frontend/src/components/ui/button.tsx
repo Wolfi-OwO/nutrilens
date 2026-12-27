@@ -42,10 +42,10 @@ const buttonVariants = cva(
                 // Every size meets the 44px touch-target minimum (Apple HIG /
                 // Material) — this app's primary flow is a phone camera, so
                 // mobile-first sizing applies everywhere, not just on small screens.
-                default: 'h-11 px-4 py-2',
-                sm: 'h-11 rounded-md px-3',
-                lg: 'h-11 rounded-lg px-8',
-                icon: 'h-11 w-11',
+                default: 'h-11 pointer-coarse:min-h-[44px] px-4 py-2',
+                sm: 'h-11 pointer-coarse:min-h-[44px] rounded-md px-3',
+                lg: 'h-11 pointer-coarse:min-h-[44px] rounded-lg px-8',
+                icon: 'h-11 pointer-coarse:min-h-[44px] w-11 pointer-coarse:min-w-[44px]',
             },
         },
         defaultVariants: {
