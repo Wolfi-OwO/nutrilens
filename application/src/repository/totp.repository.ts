@@ -50,6 +50,18 @@ export class TotpRepository {
         );
     }
 
+    /**
+     * Marks a time step as spent. False when this step or a later one was already used, so a
+     * code that was seen once (shoulder, phishing page, log) cannot sign in a second time.
+     */
+    public async claimStep(userId: string, step: number): Promise<boolean> {
+        const { rowCount } = await this.#db.query(
+            'UPDATE user_totp SET last_used_step = $2 WHERE user_id = $1 AND (last_used_step IS NULL OR last_used_step < $2)',
+            [userId, step],
+        );
+        return (rowCount ?? 0) > 0;
+    }
+
     /** Removes a recovery hash; returns false if it was already used (or never existed). */
     public async consumeRecoveryHash(userId: string, hash: string): Promise<boolean> {
         const { rowCount } = await this.#db.query(

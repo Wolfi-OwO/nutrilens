@@ -12,6 +12,9 @@ import io
 import numpy as np
 from PIL import Image, UnidentifiedImageError
 
+# Same ceiling as the API's MAX_DECODED_PIXELS (lib/image-limits.ts).
+MAX_PIXELS = 40_000_000
+
 
 class InvalidImageError(ValueError):
     """A photo that can't be decoded, or is too large to bother trying."""
@@ -48,12 +51,17 @@ def preprocess_image(
 
     try:
         with Image.open(io.BytesIO(image_bytes)) as image:
+            # The header gives the size; decoding first would already have spent the memory.
+            if image.width * image.height > MAX_PIXELS:
+                raise InvalidImageError("Uploaded image has too many pixels.")
             image.load()  # Forces the decode now, inside this try block.
             # Match the model's own preprocessor config: BICUBIC (resample=3) not
             # BILINEAR. Swin models specify BICUBIC in their preprocessor_config.json,
             # and this resampling filter directly affects classification confidence.
             rgb = image.convert("RGB").resize((target_size, target_size), Image.Resampling.BICUBIC)
-    except (UnidentifiedImageError, OSError, ValueError) as error:
+    except InvalidImageError:
+        raise
+    except (UnidentifiedImageError, Image.DecompressionBombError, OSError, ValueError) as error:
         raise InvalidImageError("Uploaded file is not a readable image.") from error
 
     pixels = np.asarray(rgb, dtype=np.float32) / 255.0

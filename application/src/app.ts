@@ -136,7 +136,9 @@ export function createApp(): Express {
             const route = req.route as { path?: string } | undefined;
             stop({
                 method: req.method,
-                route: route?.path ?? req.path,
+                // A request no route matched must not put its own path into a label: every distinct
+                // path would become a new time series, so anyone could grow the process's memory.
+                route: route?.path ?? 'unmatched',
                 status_code: res.statusCode,
             });
         });

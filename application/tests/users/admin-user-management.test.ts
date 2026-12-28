@@ -5,6 +5,9 @@ import { apiRequest, authHeader, registerAndLogin } from '../common.ts';
 import { promoteToAdmin, suspendOtherActiveAdmins } from '../common.ts';
 import type { TestServer } from '../common.ts';
 import { startTestServer } from '../common.ts';
+import { UserService } from '../../src/services/user-service.ts';
+import { UserRepository } from '../../src/repository/user.repository.ts';
+import { getPool } from '../../src/database/connection.ts';
 
 interface RegisteredUser {
     id: string;
@@ -220,16 +223,21 @@ describe('admin: lockout guards (organizational/access-control.md)', () => {
         // doc comment.
         await suspendOtherActiveAdmins([lastAdmin.id]);
 
-        // otherAdmin is now suspended (not counted as active) — lastAdmin's
-        // own token is still valid for this request (no re-login needed,
-        // suspension only blocks future logins), so demoting lastAdmin via
-        // its own token would leave zero active admins.
-        const demoteLast = await apiRequest(server.baseUrl, `/users/${lastAdmin.id}`, {
+        // otherAdmin is now suspended, so its token is refused outright ...
+        const refused = await apiRequest(server.baseUrl, `/users/${lastAdmin.id}`, {
             method: 'PATCH',
             headers: { Authorization: `Bearer ${otherAdmin.token}` },
             body: JSON.stringify({ role: 'user' }),
         });
-        assert.equal(demoteLast.status, 409);
+        assert.equal(refused.status, 401);
+
+        // ... and the guard itself, which still matters for two requests racing, is
+        // checked on the service: demoting the only active admin is refused.
+        const service = new UserService(new UserRepository(getPool()), getPool());
+        await assert.rejects(
+            service.changeUserRoleStatus(otherAdmin.id, lastAdmin.id, { role: 'user' }),
+            /last active admin/,
+        );
     });
 
     test('promoting a user to admin first, so an existing admin CAN be safely demoted', async () => {

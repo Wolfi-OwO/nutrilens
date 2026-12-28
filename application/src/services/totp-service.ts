@@ -5,6 +5,7 @@ import {
     generateSecret,
     hashRecoveryCode,
     otpauthUri,
+    matchTotpStep,
     verifyTotp,
 } from '../lib/totp.ts';
 import { BadRequestError, ConflictError, TwoFactorRequiredError, UnauthorizedError } from '../lib/errors.ts';
@@ -95,7 +96,8 @@ export class TotpService {
     async #checkCode(userId: string, code: string): Promise<boolean> {
         const record = await this.#repository.find(userId);
         if (!record?.enabled) return false;
-        if (verifyTotp(decryptSecret(record.secretEncrypted), code)) return true;
+        const step = matchTotpStep(decryptSecret(record.secretEncrypted), code);
+        if (step !== null) return this.#repository.claimStep(userId, step);
         // A recovery code works once.
         return this.#repository.consumeRecoveryHash(userId, hashRecoveryCode(code));
     }

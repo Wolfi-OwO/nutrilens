@@ -104,7 +104,9 @@ describe('auth: two-factor enrolment and login', () => {
 
     test('a wrong code is refused and a right one signs in', async () => {
         assert.equal((await login('000000')).status, 401);
-        assert.equal((await login(currentCode(secret))).status, 200);
+        const code = currentCode(secret);
+        assert.equal((await login(code)).status, 200);
+        assert.equal((await login(code)).status, 401, 'the same code must not sign in twice');
     });
 
     test('a recovery code signs in exactly once', async () => {
@@ -124,7 +126,8 @@ describe('auth: two-factor enrolment and login', () => {
         const off = await apiRequest(server.baseUrl, '/users/me/2fa/disable', {
             method: 'POST',
             headers: authHeader(user),
-            body: JSON.stringify({ code: currentCode(secret), password: user.password }),
+            // The current code was just spent on a sign-in above, so use a recovery code.
+            body: JSON.stringify({ code: recoveryCodes[1], password: user.password }),
         });
         assert.equal(off.status, 204);
         assert.equal((await login()).status, 200);

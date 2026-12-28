@@ -26,7 +26,8 @@ const mealLogService = new MealLogService(mealLogRepository, dietPlanRepository,
 
 // In-memory only — never spooled to disk — matching ai-server's own
 // no-persistence guarantee on the receiving end (ADR-0001).
-const photoUpload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 10 * 1024 * 1024 } });
+const photoUpload = multer({ storage: multer.memoryStorage(), // Without fields/parts limits multer buffers any number of 1 MB text fields in memory.
+    limits: { fileSize: 10 * 1024 * 1024, files: 1, fields: 4, parts: 5 } });
 
 /** The `/meal-logs` endpoints. */
 export const mealLogsRouter = Router();

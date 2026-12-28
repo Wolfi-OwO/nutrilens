@@ -58,9 +58,15 @@ describe('stopping the server (SIGTERM)', () => {
             // A table lock keeps the request in flight until the test lets go of it.
             const blocker = new pg.Client({ connectionString: process.env.DATABASE_URL });
             await blocker.connect();
+            const account = await blocker.query<{ id: string }>(
+                'INSERT INTO users (email, display_name) VALUES ($1, $2) RETURNING id',
+                [`shutdown-${randomUUID()}@example.test`, 'Shutdown'],
+            );
+            // Commit it now; the lock below is what has to stay open.
+            await blocker.query('COMMIT');
             await blocker.query('BEGIN');
             await blocker.query('LOCK TABLE weight_entries IN ACCESS EXCLUSIVE MODE');
-            const token = signAccessToken({ sub: randomUUID(), role: 'user' });
+            const token = signAccessToken({ sub: account.rows[0]?.id ?? '', role: 'user' });
             const request = fetch(`${base}/weight-entries`, {
                 headers: { authorization: `Bearer ${token}` },
             }).then(
