@@ -5,7 +5,7 @@ import { apiRequest, registerAndLogin, startTestServer } from '../common.ts';
 import type { RegisteredUser, TestServer } from '../common.ts';
 import { getPool } from '../../src/database/connection.ts';
 import { registry } from '../../src/lib/metrics.ts';
-import { newOAuthNonce, signOAuthState, verifyOAuthState } from '../../src/lib/oauth-state.ts';
+import { newBrowserBinding, signOAuthState, verifyOAuthState } from '../../src/lib/oauth-state.ts';
 
 const bearer = (user: RegisteredUser) => ({ authorization: `Bearer ${user.token}` });
 const setStatus = (user: RegisteredUser, status: string) =>
@@ -47,11 +47,11 @@ describe('security hardening', () => {
     });
 
     test('an OAuth state is only accepted from the browser it was issued to', () => {
-        const nonce = newOAuthNonce();
-        const state = signOAuthState('github', nonce);
-        verifyOAuthState(state, 'github', nonce);
+        const binding = newBrowserBinding();
+        const state = signOAuthState('github', binding);
+        verifyOAuthState(state, 'github', binding);
         assert.throws(() => verifyOAuthState(state, 'github', undefined), /this browser/);
-        assert.throws(() => verifyOAuthState(state, 'github', newOAuthNonce()), /this browser/);
+        assert.throws(() => verifyOAuthState(state, 'github', newBrowserBinding()), /this browser/);
     });
 
     test('an avatar upload with extra multipart fields is refused', async () => {

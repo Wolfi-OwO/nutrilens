@@ -28,7 +28,7 @@ interface OAuthStatePayload {
 export const OAUTH_STATE_COOKIE = 'nutrilens_oauth_state';
 export const OAUTH_STATE_COOKIE_MAX_AGE_MS = 10 * 60 * 1000;
 
-export function newOAuthNonce(): string {
+export function newBrowserBinding(): string {
     return randomBytes(16).toString('base64url');
 }
 

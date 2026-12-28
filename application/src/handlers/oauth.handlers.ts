@@ -5,7 +5,7 @@ import { signAccessToken } from '../lib/jwt.ts';
 import { BadRequestError, NotFoundError } from '../lib/errors.ts';
 import { buildAuthorizeUrl, getProvider, isProviderConfigured } from '../lib/oauth-providers.ts';
 import {
-    newOAuthNonce,
+    newBrowserBinding,
     OAUTH_STATE_COOKIE,
     OAUTH_STATE_COOKIE_MAX_AGE_MS,
     signOAuthState,
@@ -50,10 +50,10 @@ function callbackUrl(req: Request, provider: OAuthProviderName): string {
 export function oauthStartHandler() {
     return function oauthStart(req: Request, res: Response): void {
         const provider = parseProvider(req.params.provider ?? '');
-        const nonce = newOAuthNonce();
-        const state = signOAuthState(provider, nonce);
+        const binding = newBrowserBinding();
+        const state = signOAuthState(provider, binding);
         // Lax, not Strict: the provider's redirect back is a cross-site navigation.
-        res.cookie(OAUTH_STATE_COOKIE, nonce, {
+        res.cookie(OAUTH_STATE_COOKIE, binding, {
             httpOnly: true,
             secure: isProduction,
             sameSite: 'lax',
