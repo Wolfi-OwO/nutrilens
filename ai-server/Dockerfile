@@ -38,8 +38,9 @@ RUN apt-get update && apt-get upgrade -y --no-install-recommends && rm -rf /var/
 RUN useradd --create-home --uid 1000 appuser
 COPY --from=builder /usr/local/lib/python3.11/site-packages /usr/local/lib/python3.11/site-packages
 COPY --from=builder /usr/local/bin /usr/local/bin
-# After the copy above, which brings the builder's older packaging tools along.
-RUN pip install --no-cache-dir --upgrade pip setuptools wheel \
+# The server only runs uvicorn, so the installers go: pip also carries a copy of an old setuptools that
+# scanners rightly report.
+RUN pip uninstall -y setuptools wheel pip \
  && rm -rf /usr/local/lib/python3.11/ensurepip/_bundled
 # Matches Settings.model_cache_dir (tempfile.gettempdir() / "nutrilens-ai-server" / "model-cache").
 COPY --from=builder /tmp/nutrilens-ai-server /tmp/nutrilens-ai-server

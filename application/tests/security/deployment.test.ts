@@ -9,6 +9,10 @@ describe('deployment hardening', () => {
         assert.match(read('infrastructure/Dockerfile'), /^USER node$/m);
     });
 
+    test('the AI image ships without the Python installers', () => {
+        assert.match(read('ai-server/Dockerfile'), /pip uninstall -y setuptools wheel pip/);
+    });
+
     test('the development stacks publish their ports on loopback only', () => {
         for (const file of ['infrastructure/docker-compose.yml', 'application/docker-compose.yml']) {
             const published = read(file).match(/^\s+- ["'][\d.:]*\d+:\d+["']/gm) ?? [];
