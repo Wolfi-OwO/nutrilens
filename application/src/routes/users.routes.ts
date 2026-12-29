@@ -35,7 +35,8 @@ const userService = new UserService(userRepository, pool);
 // spooled to disk. Capped lower (2MB) than the meal-photo upload (10MB):
 // an avatar is normalized down to a fixed 256x256 webp regardless of input
 // size, so there's no reason to accept anything large.
-const avatarUpload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 2 * 1024 * 1024 } });
+const avatarUpload = multer({ storage: multer.memoryStorage(), // Without fields/parts limits multer buffers any number of 1 MB text fields in memory.
+    limits: { fileSize: 2 * 1024 * 1024, files: 1, fields: 4, parts: 5 } });
 
 /** The `/users` endpoints. */
 export const usersRouter = Router();

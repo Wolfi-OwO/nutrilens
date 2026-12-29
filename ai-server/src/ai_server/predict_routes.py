@@ -1,3 +1,4 @@
+import hmac
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Request, UploadFile
@@ -27,7 +28,9 @@ def verify_internal_service_token(
     dev, ai-server's own test suite) — see config.py's doc comment."""
     if settings.internal_service_token is None:
         return
-    if x_internal_service_token != settings.internal_service_token:
+    if not hmac.compare_digest(
+        (x_internal_service_token or "").encode(), settings.internal_service_token.encode()
+    ):
         raise HTTPException(status_code=401, detail="Missing or invalid internal service token.")
 
 

@@ -73,17 +73,21 @@ export function hotp(secret: string, counter: number): string {
  * @param now - Epoch milliseconds; a parameter so tests can pin the clock.
  * @returns Whether the code is valid within the drift window.
  */
-export function verifyTotp(secret: string, code: string, now: number = Date.now()): boolean {
+export function matchTotpStep(secret: string, code: string, now: number = Date.now()): number | null {
     const clean = code.replace(/\s+/g, '');
-    if (!/^\d{6}$/.test(clean)) return false;
+    if (!/^\d{6}$/.test(clean)) return null;
     const counter = Math.floor(now / 1000 / STEP_SECONDS);
-    let matched = false;
+    let matched: number | null = null;
     // No early return: every step is compared so timing does not reveal which one matched.
     for (let drift = -WINDOW; drift <= WINDOW; drift += 1) {
         const expected = Buffer.from(hotp(secret, counter + drift));
-        if (timingSafeEqual(expected, Buffer.from(clean))) matched = true;
+        if (timingSafeEqual(expected, Buffer.from(clean))) matched = counter + drift;
     }
     return matched;
+}
+
+export function verifyTotp(secret: string, code: string, now: number = Date.now()): boolean {
+    return matchTotpStep(secret, code, now) !== null;
 }
 
 /**

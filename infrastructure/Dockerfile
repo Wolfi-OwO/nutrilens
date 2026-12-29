@@ -75,6 +75,8 @@ ENV APP_BUILD_DATE=${BUILD_DATE}
 ENV APP_REPOSITORY_URL=${APP_SOURCE}
 
 WORKDIR /repo/application
+# The server only reads its files, so it needs no root.
+USER node
 EXPOSE 8080
 
 # Health check probes for startup and liveness detection.

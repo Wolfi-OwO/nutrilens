@@ -1,5 +1,8 @@
+import io
+
 import numpy as np
 import pytest
+from PIL import Image
 
 from ai_server.preprocessing import InvalidImageError, preprocess_image
 from tests.conftest import tiny_jpeg_bytes
@@ -43,3 +46,16 @@ def test_rejects_a_truncated_image() -> None:
     truncated = tiny_jpeg_bytes()[:20]
     with pytest.raises(InvalidImageError, match="not a readable image"):
         preprocess_image(truncated, max_bytes=10_000_000, target_size=8, mean=MEAN, std=STD)
+
+
+def test_rejects_an_image_with_too_many_pixels_before_decoding() -> None:
+    buffer = io.BytesIO()
+    Image.new("1", (7000, 6000)).save(buffer, format="PNG")
+    with pytest.raises(InvalidImageError, match="too many pixels"):
+        preprocess_image(
+            buffer.getvalue(),
+            max_bytes=10_000_000,
+            target_size=224,
+            mean=(0.5,) * 3,
+            std=(0.5,) * 3,
+        )

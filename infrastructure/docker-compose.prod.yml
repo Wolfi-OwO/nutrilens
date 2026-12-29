@@ -78,6 +78,8 @@ name: nutrilens
 #     of it, same as before.
 
 x-nutrilens: &nutrilens-base
+  security_opt: ['no-new-privileges:true']
+  cap_drop: [ALL]
   image: ${REGISTRY:-ghcr.io/wolfi-owo}/nutrilens:${IMAGE_TAG:-v0.9.0}
   restart: unless-stopped
   env_file:
@@ -111,6 +113,8 @@ services:
     <<: *nutrilens-base
 
   nutrilens-ai:
+    security_opt: ['no-new-privileges:true']
+    cap_drop: [ALL]
     image: ${REGISTRY:-ghcr.io/wolfi-owo}/nutrilens-ai-server:${IMAGE_TAG:-v0.9.0}
     restart: unless-stopped
     env_file:

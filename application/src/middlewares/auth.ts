@@ -37,6 +37,16 @@ export function refuseInTestMode(_req: Request, _res: Response, next: NextFuncti
 }
 
 /**
+ * A signed token only says what was true when it was issued. Reading the account
+ * on each request makes a suspension, demotion or deletion take effect at once
+ * instead of when the token expires.
+ */
+async function currentClaims(claims: AccessTokenPayload): Promise<AccessTokenPayload | undefined> {
+    const user = await new UserRepository(getPool()).findById(claims.sub);
+    return user?.status === 'active' ? { sub: user.id, role: user.role } : undefined;
+}
+
+/**
  * Authenticates the caller from either the `Authorization: Bearer <token>`
  * header (API clients, tests) or the HttpOnly session cookie (the browser app)
  * and attaches the decoded claims to `req.user`. Mount this before any route
@@ -75,14 +85,22 @@ export function requireAuth(req: Request, _res: Response, next: NextFunction): v
         return;
     }
 
+    let claims: AccessTokenPayload;
     try {
-        req.user = verifyAccessToken(token);
+        claims = verifyAccessToken(token);
     } catch {
         next(new UnauthorizedError('Invalid or expired token.'));
         return;
     }
 
-    next();
+    currentClaims(claims).then((current) => {
+        if (!current) {
+            next(new UnauthorizedError('Invalid or expired token.'));
+            return;
+        }
+        req.user = current;
+        next();
+    }, next);
 }
 
 /**

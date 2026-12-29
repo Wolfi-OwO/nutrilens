@@ -8,6 +8,8 @@ first release is cut.
 
 ## [Unreleased]
 
+- Updated dependencies and closed security gaps ([#368](https://github.com/Wolfi-OwO/nutrilens/pull/368))
+
 - Polished the phone layout, popups, German texts and added the viewfinder motion ([#366](https://github.com/Wolfi-OwO/nutrilens/pull/366))
 
 - gave the AI container more CPU cores ([#365](https://github.com/Wolfi-OwO/nutrilens/pull/365))

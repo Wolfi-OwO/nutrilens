@@ -1,11 +1,17 @@
 import type { Request, Response } from 'express';
 
-import { config } from '../config/index.ts';
+import { config, isProduction } from '../config/index.ts';
 import { signAccessToken } from '../lib/jwt.ts';
 import { BadRequestError, NotFoundError } from '../lib/errors.ts';
 import { buildAuthorizeUrl, getProvider, isProviderConfigured } from '../lib/oauth-providers.ts';
-import { signOAuthState, verifyOAuthState } from '../lib/oauth-state.ts';
-import { setSessionCookie } from '../lib/session-cookie.ts';
+import {
+    newBrowserBinding,
+    OAUTH_STATE_COOKIE,
+    OAUTH_STATE_COOKIE_MAX_AGE_MS,
+    signOAuthState,
+    verifyOAuthState,
+} from '../lib/oauth-state.ts';
+import { readCookie, setSessionCookie } from '../lib/session-cookie.ts';
 import type { OAuthProviderName } from '../models/auth-provider.model.ts';
 import type { OAuthService } from '../services/oauth-service.ts';
 
@@ -44,7 +50,16 @@ function callbackUrl(req: Request, provider: OAuthProviderName): string {
 export function oauthStartHandler() {
     return function oauthStart(req: Request, res: Response): void {
         const provider = parseProvider(req.params.provider ?? '');
-        const state = signOAuthState(provider);
+        const binding = newBrowserBinding();
+        const state = signOAuthState(provider, binding);
+        // Lax, not Strict: the provider's redirect back is a cross-site navigation.
+        res.cookie(OAUTH_STATE_COOKIE, binding, {
+            httpOnly: true,
+            secure: isProduction,
+            sameSite: 'lax',
+            path: '/auth',
+            maxAge: OAUTH_STATE_COOKIE_MAX_AGE_MS,
+        });
         const url = buildAuthorizeUrl(provider, callbackUrl(req, provider), state);
         res.redirect(url);
     };
@@ -93,7 +108,12 @@ export function oauthCallbackHandler(oauthService: OAuthService) {
         }
 
         try {
-            verifyOAuthState(typeof req.query.state === 'string' ? req.query.state : undefined, provider);
+            verifyOAuthState(
+                typeof req.query.state === 'string' ? req.query.state : undefined,
+                provider,
+                readCookie(req, OAUTH_STATE_COOKIE),
+            );
+            res.clearCookie(OAUTH_STATE_COOKIE, { path: '/auth' });
 
             const code = req.query.code;
             if (typeof code !== 'string' || code.length === 0) {
