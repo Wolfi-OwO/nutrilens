@@ -1,8 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { FormattedMessage } from 'react-intl';
-import { Link } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import { AlertCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import { api } from '@/lib/api-client';
 
 // oauth.handlers.ts sets the HttpOnly session cookie and redirects here with
@@ -16,7 +18,69 @@ import { api } from '@/lib/api-client';
 // failure this page can genuinely reach on its own is a session that did not
 // stick (cookies blocked, a stale link opened later) — that case gets an
 // explicit, designed failure state instead of a silent redirect home.
+// An account with two-factor on gets no session from the provider alone: the code finishes the sign-in.
+function TwoFactorStep() {
+    const [code, setCode] = useState('');
+    const [error, setError] = useState<string | null>(null);
+    const [busy, setBusy] = useState(false);
+
+    const submit = (event: FormEvent) => {
+        event.preventDefault();
+        setBusy(true);
+        setError(null);
+        api.post('/auth/2fa/oauth', { code: code.trim() })
+            .then(() => {
+                window.location.replace('/');
+            })
+            .catch((cause: unknown) => {
+                setError(cause instanceof Error ? cause.message : String(cause));
+                setBusy(false);
+            });
+    };
+
+    return (
+        <div className="page-enter flex min-h-dvh flex-col items-center justify-center bg-background px-6">
+            <form onSubmit={submit} className="flex w-full max-w-xs flex-col gap-3">
+                <p className="text-sm text-muted-foreground">
+                    <FormattedMessage id="twofactor.loginPrompt" />
+                </p>
+                <Label htmlFor="oauth-code">
+                    <FormattedMessage id="twofactor.loginLabel" />
+                </Label>
+                <Input
+                    id="oauth-code"
+                    autoComplete="one-time-code"
+                    autoFocus
+                    value={code}
+                    onChange={(e) => setCode(e.target.value)}
+                />
+                {error && (
+                    <p
+                        role="alert"
+                        className="rounded-md bg-destructive/10 px-3 py-2 text-sm text-destructive-strong"
+                    >
+                        {error}
+                    </p>
+                )}
+                <Button type="submit" disabled={busy || code.trim() === ''}>
+                    <FormattedMessage id={busy ? 'login.submitting' : 'login.submit'} />
+                </Button>
+                <Button asChild variant="ghost">
+                    <Link to="/login">
+                        <FormattedMessage id="oauth.callback.backToLogin" />
+                    </Link>
+                </Button>
+            </form>
+        </div>
+    );
+}
+
 export default function OAuthCallbackPage() {
+    const [params] = useSearchParams();
+    return params.get('step') === '2fa' ? <TwoFactorStep /> : <SessionCheck />;
+}
+
+function SessionCheck() {
     const [failed, setFailed] = useState(false);
 
     useEffect(() => {

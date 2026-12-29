@@ -1,8 +1,15 @@
 import type { Request, Response } from 'express';
 
+import {
+    clearPendingTwoFactorCookie,
+    readPendingTwoFactor,
+    setPendingTwoFactorCookie,
+} from '../lib/pending-two-factor.ts';
+import type { UserRepository } from '../repository/user.repository.ts';
+import type { TotpService } from '../services/totp-service.ts';
 import { config, isProduction } from '../config/index.ts';
 import { signAccessToken } from '../lib/jwt.ts';
-import { BadRequestError, NotFoundError } from '../lib/errors.ts';
+import { BadRequestError, NotFoundError, UnauthorizedError } from '../lib/errors.ts';
 import { buildAuthorizeUrl, getProvider, isProviderConfigured } from '../lib/oauth-providers.ts';
 import {
     newBrowserBinding,
@@ -99,7 +106,7 @@ export function resolveFrontendBase(req: Request, fallback: string): string {
  * error — the caller is a browser mid-redirect, not an API client that can
  * do anything useful with a bare 400/500 response.
  */
-export function oauthCallbackHandler(oauthService: OAuthService) {
+export function oauthCallbackHandler(oauthService: OAuthService, totpService: TotpService) {
     return async function oauthCallback(req: Request, res: Response): Promise<void> {
         const provider = parseProvider(req.params.provider ?? '');
         const frontendBase = resolveFrontendBase(req, config.oauth.frontendBaseUrl ?? '');
@@ -121,9 +128,16 @@ export function oauthCallbackHandler(oauthService: OAuthService) {
             }
 
             const adapter = getProvider(provider);
-            const accessToken = await adapter.exchangeCode(code, callbackUrl(req, provider));
-            const profile = await adapter.fetchProfile(accessToken);
-            const user = await oauthService.resolveAccount(provider, profile, accessToken);
+            const tokens = await adapter.exchangeCode(code, callbackUrl(req, provider));
+            const profile = await adapter.fetchProfile(tokens);
+            const user = await oauthService.resolveAccount(provider, profile, tokens.accessToken);
+
+            // The provider replaces the password, not the second factor: no session until the code is in.
+            if (await totpService.isEnabled(user.id)) {
+                setPendingTwoFactorCookie(res, user.id);
+                res.redirect(`${frontendBase}/oauth/callback?step=2fa`);
+                return;
+            }
 
             const token = signAccessToken({ sub: user.id, role: user.role });
             // Not /auth/callback: that path collides with this same router's
@@ -138,8 +152,30 @@ export function oauthCallbackHandler(oauthService: OAuthService) {
             setSessionCookie(res, token);
             res.redirect(`${frontendBase}/oauth/callback`);
         } catch (error) {
-            const message = error instanceof BadRequestError ? error.message : 'Sign-in failed. Please try again.';
+            const message =
+                error instanceof BadRequestError
+                    ? error.message
+                    : 'Sign-in failed. Please try again.';
             res.redirect(`${frontendBase}/login?error=${encodeURIComponent(message)}`);
         }
+    };
+}
+
+/**
+ * `POST /auth/2fa/oauth`: finishes a social sign-in that stopped for the two-factor code.
+ *
+ * @returns A handler that starts the session once the code checks out.
+ */
+export function oauthTwoFactorHandler(totpService: TotpService, users: UserRepository) {
+    return async function oauthTwoFactor(req: Request, res: Response): Promise<void> {
+        const userId = readPendingTwoFactor(req);
+        const user = userId ? await users.findById(userId) : null;
+        if (!user || user.status !== 'active') {
+            throw new UnauthorizedError('That sign-in has expired. Start again.');
+        }
+        await totpService.assertLoginCode(user.id, (req.body as { code: string }).code);
+        clearPendingTwoFactorCookie(res);
+        setSessionCookie(res, signAccessToken({ sub: user.id, role: user.role }));
+        res.status(204).end();
     };
 }

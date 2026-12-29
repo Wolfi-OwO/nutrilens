@@ -8,6 +8,8 @@ first release is cut.
 
 ## [Unreleased]
 
+- Asked for the two-factor code after social sign-in and stopped unsafe account linking ([#369](https://github.com/Wolfi-OwO/nutrilens/pull/369))
+
 - Updated dependencies and closed security gaps ([#368](https://github.com/Wolfi-OwO/nutrilens/pull/368))
 
 - Polished the phone layout, popups, German texts and added the viewfinder motion ([#366](https://github.com/Wolfi-OwO/nutrilens/pull/366))

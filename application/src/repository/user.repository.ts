@@ -84,7 +84,10 @@ export class UserRepository {
      * @returns The matching user, or `undefined` if no account exists.
      */
     public async findByEmail(email: string): Promise<User | undefined> {
-        const { rows } = await this.#db.query<UserRow>(`SELECT ${COLUMNS} FROM users WHERE email = $1`, [email]);
+        const { rows } = await this.#db.query<UserRow>(
+            `SELECT ${COLUMNS} FROM users WHERE email = $1`,
+            [email],
+        );
         return rows[0] ? toUser(rows[0]) : undefined;
     }
 
@@ -93,7 +96,10 @@ export class UserRepository {
      * @returns The matching user, or `undefined` if no account exists.
      */
     public async findById(id: string): Promise<User | undefined> {
-        const { rows } = await this.#db.query<UserRow>(`SELECT ${COLUMNS} FROM users WHERE id = $1`, [id]);
+        const { rows } = await this.#db.query<UserRow>(
+            `SELECT ${COLUMNS} FROM users WHERE id = $1`,
+            [id],
+        );
         return rows[0] ? toUser(rows[0]) : undefined;
     }
 
@@ -113,7 +119,9 @@ export class UserRepository {
 
         if (filters.q) {
             values.push(`%${filters.q}%`);
-            conditions.push(`(email ILIKE $${String(values.length)} OR display_name ILIKE $${String(values.length)})`);
+            conditions.push(
+                `(email ILIKE $${String(values.length)} OR display_name ILIKE $${String(values.length)})`,
+            );
         }
         if (filters.role) {
             values.push(filters.role);
@@ -172,7 +180,10 @@ export class UserRepository {
      * @param fields - The field(s) to change.
      * @returns The updated user, or `undefined` if no account with `id` exists.
      */
-    public async updateRoleStatus(id: string, fields: UpdateRoleStatusInput): Promise<User | undefined> {
+    public async updateRoleStatus(
+        id: string,
+        fields: UpdateRoleStatusInput,
+    ): Promise<User | undefined> {
         const { rows } = await this.#db.query<UserRow>(
             `UPDATE users
              SET role = COALESCE($2, role), status = COALESCE($3, status), updated_at = now()
@@ -208,6 +219,15 @@ export class UserRepository {
         return rows[0]?.yes === true;
     }
 
+    /** Whether a sign-in provider ever proved the account's address (see migration 0021). */
+    public async isEmailVerified(id: string): Promise<boolean> {
+        const { rows } = await this.#db.query<{ verified: boolean }>(
+            'SELECT email_verified_at IS NOT NULL AS verified FROM users WHERE id = $1',
+            [id],
+        );
+        return rows[0]?.verified === true;
+    }
+
     /**
      * Inserts a new user row. Throws (with Postgres error code `23505`) if
      * `input.email` already exists — see `users.email`'s UNIQUE constraint.
@@ -220,18 +240,21 @@ export class UserRepository {
     public async create(input: {
         email: string;
         passwordHash?: string;
+        /** Set only when a sign-in provider proved the address. */
+        emailVerified?: boolean;
         passwordScheme?: 'legacy' | 'v1';
         displayName: string;
     }): Promise<User> {
         const { rows } = await this.#db.query<UserRow>(
-            `INSERT INTO users (email, password_hash, password_scheme, display_name)
-             VALUES ($1, $2, $3, $4)
+            `INSERT INTO users (email, password_hash, password_scheme, display_name, email_verified_at)
+             VALUES ($1, $2, $3, $4, CASE WHEN $5 THEN now() END)
              RETURNING ${COLUMNS}`,
             [
                 input.email,
                 input.passwordHash ?? null,
                 input.passwordScheme ?? 'legacy',
                 input.displayName,
+                input.emailVerified ?? false,
             ],
         );
         const row = rows[0];
@@ -316,7 +339,10 @@ export class UserRepository {
      * @param bytes - The normalized image bytes.
      */
     public async setProviderAvatarImage(id: string, bytes: Buffer): Promise<void> {
-        await this.#db.query('UPDATE users SET avatar_provider_image = $2 WHERE id = $1', [id, bytes]);
+        await this.#db.query('UPDATE users SET avatar_provider_image = $2 WHERE id = $1', [
+            id,
+            bytes,
+        ]);
     }
 
     /**

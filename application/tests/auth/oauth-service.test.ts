@@ -57,9 +57,13 @@ describe('OAuthService.resolveAccount', () => {
         assert.equal(second.id, first.id);
     });
 
-    test('links to an existing account when the verified email matches', async () => {
+    test('links to an existing account whose address a provider had proved', async () => {
         const email = uniqueEmail('link-verified');
-        const existing = await users.create({ email, displayName: 'Existing User' });
+        const existing = await users.create({
+            email,
+            displayName: 'Existing User',
+            emailVerified: true,
+        });
 
         const profile = makeProfile({ email, emailVerified: true });
         const linked = await service.resolveAccount('google', profile, FAKE_ACCESS_TOKEN);
@@ -67,6 +71,19 @@ describe('OAuthService.resolveAccount', () => {
         assert.equal(linked.id, existing.id);
         const link = await authProviders.findByProviderUserId('google', profile.providerUserId);
         assert.equal(link?.userId, existing.id);
+    });
+
+    test('does not join an account whose address was never proved, such as one pre-registered by someone else', async () => {
+        const email = uniqueEmail('pre-registered');
+        await users.create({ email, passwordHash: 'x', displayName: 'Squatter' });
+
+        const profile = makeProfile({ email, emailVerified: true });
+        await assert.rejects(
+            () => service.resolveAccount('google', profile, FAKE_ACCESS_TOKEN),
+            /sign in with your password/i,
+        );
+        const link = await authProviders.findByProviderUserId('google', profile.providerUserId);
+        assert.ok(!link);
     });
 
     test('refuses to link OR silently create when an unverified email collides with an existing account', async () => {
