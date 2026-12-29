@@ -11,7 +11,12 @@ import type { UserRepository } from '../repository/user.repository.ts';
 const UNIQUE_VIOLATION = '23505';
 
 function isUniqueViolation(error: unknown): boolean {
-    return typeof error === 'object' && error !== null && 'code' in error && error.code === UNIQUE_VIOLATION;
+    return (
+        typeof error === 'object' &&
+        error !== null &&
+        'code' in error &&
+        error.code === UNIQUE_VIOLATION
+    );
 }
 
 function toPublicUser<T extends { passwordHash: string | null }>(user: T): Omit<T, 'passwordHash'> {
@@ -68,11 +73,16 @@ export class OAuthService {
         profile: OAuthProfile,
         accessToken: string,
     ): Promise<PublicUser> {
-        const existingLink = await this.#authProviders.findByProviderUserId(provider, profile.providerUserId);
+        const existingLink = await this.#authProviders.findByProviderUserId(
+            provider,
+            profile.providerUserId,
+        );
         if (existingLink) {
             const user = await this.#users.findById(existingLink.userId);
             if (!user) {
-                throw new Error(`auth_providers row references a deleted user (id ${existingLink.userId}).`);
+                throw new Error(
+                    `auth_providers row references a deleted user (id ${existingLink.userId}).`,
+                );
             }
             await this.#captureProviderAvatar(user.id, provider, profile, accessToken);
             return toPublicUser(user);
@@ -95,9 +105,16 @@ export class OAuthService {
         // the email was never verified. That was a real bug here once,
         // caught by a test with this exact shape (unverified email
         // colliding with a pre-existing account must be rejected outright).
+        // The provider proving the address is only half: the account that holds it must have been proved too,
+        // or whoever registered it first with someone else's address would share it with the real owner.
         if (profile.emailVerified) {
             const existingUser = await this.#users.findByEmail(profile.email);
             if (existingUser) {
+                if (!(await this.#users.isEmailVerified(existingUser.id))) {
+                    throw new BadRequestError(
+                        `An account with email ${profile.email} already exists. Sign in with your password instead.`,
+                    );
+                }
                 await this.#linkIfNotAlready(existingUser.id, provider, profile.providerUserId);
                 await this.#captureProviderAvatar(existingUser.id, provider, profile, accessToken);
                 return toPublicUser(existingUser);
@@ -109,6 +126,7 @@ export class OAuthService {
             user = await this.#users.create({
                 email: profile.email,
                 displayName: profile.displayName,
+                emailVerified: profile.emailVerified,
                 // passwordHash omitted — see migration 0004.
             });
         } catch (error) {
@@ -131,8 +149,15 @@ export class OAuthService {
             // just created the exact account we were about to create" is
             // legitimate, not an attack.
             const winner = await this.#users.findByEmail(profile.email);
+            if (winner && !(await this.#users.isEmailVerified(winner.id))) {
+                throw new ConflictError(
+                    `An account with email ${profile.email} already exists. Sign in another way.`,
+                );
+            }
             if (!winner) {
-                throw new Error(`Unique violation on users.email but no matching row found (${profile.email}).`);
+                throw new Error(
+                    `Unique violation on users.email but no matching row found (${profile.email}).`,
+                );
             }
             user = winner;
         }
@@ -142,7 +167,11 @@ export class OAuthService {
         return toPublicUser(user);
     }
 
-    async #linkIfNotAlready(userId: string, provider: OAuthProviderName, providerUserId: string): Promise<void> {
+    async #linkIfNotAlready(
+        userId: string,
+        provider: OAuthProviderName,
+        providerUserId: string,
+    ): Promise<void> {
         try {
             await this.#authProviders.link({ userId, provider, providerUserId });
         } catch (error) {

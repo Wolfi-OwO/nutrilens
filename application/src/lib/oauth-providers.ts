@@ -25,14 +25,33 @@ export interface OAuthProfile {
     pictureUrl: string | null;
 }
 
+/** What a code exchange yields. The ID token is only kept where the profile call alone cannot be trusted. */
+export interface OAuthTokens {
+    accessToken: string;
+    idToken?: string;
+}
+
+/** Personal Microsoft accounts all live in this one tenant. */
+const MICROSOFT_CONSUMER_TENANT = '9188040d-6c67-4c5b-b112-36a304b66dad';
+
+/** Reads an ID token's claims. It came straight from the token endpoint over TLS, so the signature is not re-checked. */
+function claimsOf(idToken: string | undefined): Record<string, unknown> {
+    try {
+        const payload = Buffer.from(idToken?.split('.')[1] ?? '', 'base64url').toString('utf8');
+        return JSON.parse(payload) as Record<string, unknown>;
+    } catch {
+        return {};
+    }
+}
+
 interface OAuthProviderAdapter {
     clientId: string | undefined;
     clientSecret: string | undefined;
     scope: string;
     authorizeUrl: string;
     buildAuthorizeParams: (redirectUri: string, state: string) => Record<string, string>;
-    exchangeCode: (code: string, redirectUri: string) => Promise<string>;
-    fetchProfile: (accessToken: string) => Promise<OAuthProfile>;
+    exchangeCode: (code: string, redirectUri: string) => Promise<OAuthTokens>;
+    fetchProfile: (tokens: OAuthTokens) => Promise<OAuthProfile>;
     /**
      * Best-effort binary photo fetch for providers with no public avatar
      * URL in their profile response. Only `microsoft` implements this
@@ -60,10 +79,16 @@ const PROVIDER_TIMEOUT_MS = 5000;
  */
 const MAX_AVATAR_BYTES = 2 * 1024 * 1024;
 
-async function postForm(url: string, body: Record<string, string>): Promise<Record<string, unknown>> {
+async function postForm(
+    url: string,
+    body: Record<string, string>,
+): Promise<Record<string, unknown>> {
     const response = await fetch(url, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
+        headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+            Accept: 'application/json',
+        },
         body: new URLSearchParams(body),
         signal: AbortSignal.timeout(PROVIDER_TIMEOUT_MS),
     });
@@ -105,14 +130,17 @@ const github: OAuthProviderAdapter = {
         if (typeof body.access_token !== 'string') {
             throw new Error('GitHub token response missing access_token.');
         }
-        return body.access_token;
+        return { accessToken: body.access_token };
     },
-    fetchProfile: async (accessToken) => {
+    fetchProfile: async ({ accessToken }) => {
         const user = await getJson('https://api.github.com/user', accessToken);
         // GitHub's /user.email is null when the user's email is private —
         // /user/emails (needs the same user:email scope) always has the
         // verified primary, which is what account linking actually needs.
-        const emails = (await getJson('https://api.github.com/user/emails', accessToken)) as unknown as {
+        const emails = (await getJson(
+            'https://api.github.com/user/emails',
+            accessToken,
+        )) as unknown as {
             email: string;
             primary: boolean;
             verified: boolean;
@@ -122,7 +150,10 @@ const github: OAuthProviderAdapter = {
             providerUserId: String(user.id),
             email: primary?.email ?? null,
             emailVerified: primary?.verified ?? false,
-            displayName: typeof user.name === 'string' && user.name.length > 0 ? user.name : String(user.login),
+            displayName:
+                typeof user.name === 'string' && user.name.length > 0
+                    ? user.name
+                    : String(user.login),
             pictureUrl: typeof user.avatar_url === 'string' ? user.avatar_url : null,
         };
     },
@@ -151,10 +182,13 @@ const google: OAuthProviderAdapter = {
         if (typeof body.access_token !== 'string') {
             throw new Error('Google token response missing access_token.');
         }
-        return body.access_token;
+        return { accessToken: body.access_token };
     },
-    fetchProfile: async (accessToken) => {
-        const profile = await getJson('https://openidconnect.googleapis.com/v1/userinfo', accessToken);
+    fetchProfile: async ({ accessToken }) => {
+        const profile = await getJson(
+            'https://openidconnect.googleapis.com/v1/userinfo',
+            accessToken,
+        );
         const email = typeof profile.email === 'string' ? profile.email : null;
         return {
             providerUserId: String(profile.sub),
@@ -192,21 +226,26 @@ const microsoft: OAuthProviderAdapter = {
         if (typeof body.access_token !== 'string') {
             throw new Error('Microsoft token response missing access_token.');
         }
-        return body.access_token;
+        return {
+            accessToken: body.access_token,
+            ...(typeof body.id_token === 'string' ? { idToken: body.id_token } : {}),
+        };
     },
-    fetchProfile: async (accessToken) => {
+    fetchProfile: async ({ accessToken, idToken }) => {
         const profile = await getJson('https://graph.microsoft.com/oidc/userinfo', accessToken);
         const email = typeof profile.email === 'string' ? profile.email : null;
         return {
             providerUserId: String(profile.sub),
-            // Microsoft's OIDC userinfo doesn't expose an explicit
-            // email_verified claim; a Microsoft account's primary email is
-            // verified by definition (it's the sign-in identifier itself),
-            // unlike GitHub/Google where a secondary, unverified address
-            // could otherwise be attached.
+            // Microsoft sends no email_verified. In a work or school tenant the admin can set any address, so a
+            // hostile tenant could claim someone else's and be joined to their account ("nOAuth"). Only a
+            // personal account, or a tenant that proved it owns the domain (xms_edov), is believed.
             email,
-            emailVerified: email !== null,
-            displayName: typeof profile.name === 'string' ? profile.name : (email ?? 'Microsoft user'),
+            emailVerified:
+                email !== null &&
+                (claimsOf(idToken).tid === MICROSOFT_CONSUMER_TENANT ||
+                    claimsOf(idToken).xms_edov === true),
+            displayName:
+                typeof profile.name === 'string' ? profile.name : (email ?? 'Microsoft user'),
             // Microsoft's OIDC userinfo has no picture claim — a real photo
             // only exists via fetchAvatarImage's separate Graph call, below.
             pictureUrl: null,
@@ -258,7 +297,11 @@ export function configuredProviders(): OAuthProviderName[] {
     return (Object.keys(PROVIDERS) as OAuthProviderName[]).filter(isProviderConfigured);
 }
 
-export function buildAuthorizeUrl(name: OAuthProviderName, redirectUri: string, state: string): string {
+export function buildAuthorizeUrl(
+    name: OAuthProviderName,
+    redirectUri: string,
+    state: string,
+): string {
     const provider = getProvider(name);
     const params = new URLSearchParams(provider.buildAuthorizeParams(redirectUri, state));
     return `${provider.authorizeUrl}?${params.toString()}`;

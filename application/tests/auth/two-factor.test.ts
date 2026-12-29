@@ -1,3 +1,4 @@
+import jwt from 'jsonwebtoken';
 import assert from 'node:assert/strict';
 import { after, before, describe, test } from 'node:test';
 
@@ -113,6 +114,30 @@ describe('auth: two-factor enrolment and login', () => {
         const code = recoveryCodes[0] ?? '';
         assert.equal((await login(code)).status, 200);
         assert.equal((await login(code)).status, 401);
+    });
+
+    test('a social sign-in waiting for its code finishes only with a valid one', async () => {
+        const post = (cookie: string, code: string): Promise<{ status: number }> =>
+            apiRequest(server.baseUrl, '/auth/2fa/oauth', {
+                method: 'POST',
+                headers: { cookie, 'x-requested-with': 'fetch' },
+                body: JSON.stringify({ code }),
+            });
+        const pending = jwt.sign(
+            { sub: user.id, purpose: '2fa' },
+            process.env.JWT_SECRET as string,
+        );
+        const cookie = `nutrilens_2fa=${pending}`;
+
+        assert.equal((await post('', '000000')).status, 401);
+        assert.equal((await post(cookie, '000000')).status, 401);
+        // A recovery code, so the test does not depend on a fresh time step.
+        assert.equal((await post(cookie, recoveryCodes[9] as string)).status, 204);
+        // The waiting cookie is no access token.
+        const me = await apiRequest(server.baseUrl, '/users/me', {
+            headers: { Authorization: `Bearer ${pending}` },
+        });
+        assert.equal(me.status, 401);
     });
 
     test('disabling needs the password and a code, then login is back to normal', async () => {
