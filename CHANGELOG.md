@@ -8,6 +8,8 @@ first release is cut.
 
 ## [Unreleased]
 
+- Fixed the meal photo preview on the live site ([#373](https://github.com/Wolfi-OwO/nutrilens/pull/373))
+
 - Fixed problems found by persona testing and made the app installable ([#371](https://github.com/Wolfi-OwO/nutrilens/pull/371))
 
 - Asked for the two-factor code after social sign-in and stopped unsafe account linking ([#369](https://github.com/Wolfi-OwO/nutrilens/pull/369))

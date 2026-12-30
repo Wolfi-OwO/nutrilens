@@ -80,15 +80,6 @@ export default function LogMealPage() {
         [mealLogs.data],
     );
 
-    // Revokes the PREVIOUS object URL whenever it changes, and the current
-    // one on unmount — the cleanup closure captures whichever URL was current
-    // when the effect last ran, so this never revokes a URL still in use.
-    useEffect(() => {
-        return () => {
-            if (photoPreviewUrl) URL.revokeObjectURL(photoPreviewUrl);
-        };
-    }, [photoPreviewUrl]);
-
     const {
         control,
         register,
@@ -238,13 +229,19 @@ export default function LogMealPage() {
             return;
         }
 
-        const objectUrl = URL.createObjectURL(file);
-        if (!objectUrl.startsWith('blob:')) {
+        // A data: URL, not a blob: one. The gateway in front of the app sets its own CSP, which allows data: images only.
+        const previewUrl = await new Promise<string>((resolve) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(String(reader.result));
+            reader.onerror = () => resolve('');
+            reader.readAsDataURL(file);
+        });
+        if (!previewUrl.startsWith('data:image/')) {
             setSubmitError(intl.formatMessage({ id: 'logMeal.error.unsafePreview' }));
             return;
         }
 
-        setPhotoPreviewUrl(objectUrl);
+        setPhotoPreviewUrl(previewUrl);
         setStage('analyzing');
         try {
             const result = await photoPrediction.mutateAsync(file);
