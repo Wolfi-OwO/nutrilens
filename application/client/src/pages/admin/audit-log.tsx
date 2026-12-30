@@ -214,7 +214,7 @@ export default function AdminAuditLogPage() {
                                                             d === 'asc' ? 'desc' : 'asc',
                                                         )
                                                     }
-                                                    className="inline-flex items-center gap-1"
+                                                    className="inline-flex items-center gap-1 pointer-coarse:min-h-11"
                                                     aria-label={intl.formatMessage(
                                                         { id: 'admin.sort.by' },
                                                         {
