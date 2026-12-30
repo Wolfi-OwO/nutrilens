@@ -108,13 +108,13 @@ export function PredictionCard({
                 </dl>
             )}
 
-            {predictions.length > 1 && (
+            {predictions.slice(1).some((p) => Math.round(p.confidence * 100) > 0) && (
                 <div className="mt-5">
                     <p className="mb-2 text-xs font-semibold text-muted-foreground">
                         <FormattedMessage id="logMeal.notQuiteRight" />
                     </p>
                     <ul className="flex flex-col gap-1.5">
-                        {predictions.slice(1).map((prediction) => (
+                        {predictions.slice(1).filter((p) => Math.round(p.confidence * 100) > 0).map((prediction) => (
                             <li key={prediction.label}>
                                 <button
                                     type="button"

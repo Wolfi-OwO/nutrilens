@@ -492,7 +492,7 @@ export default function AdminUsersPage() {
                                                     <button
                                                         type="button"
                                                         onClick={() => toggleSort('name')}
-                                                        className="inline-flex items-center gap-1"
+                                                        className="inline-flex items-center gap-1 pointer-coarse:min-h-11"
                                                         aria-label={intl.formatMessage(
                                                             { id: 'admin.sort.by' },
                                                             {
@@ -519,7 +519,7 @@ export default function AdminUsersPage() {
                                                     <button
                                                         type="button"
                                                         onClick={() => toggleSort('joined')}
-                                                        className="inline-flex items-center gap-1"
+                                                        className="inline-flex items-center gap-1 pointer-coarse:min-h-11"
                                                         aria-label={intl.formatMessage(
                                                             { id: 'admin.sort.by' },
                                                             {

@@ -13,16 +13,28 @@ import type { PhotoPrediction } from '@/types/api';
 // this module was first evaluated. Same reasoning as login.tsx and plan.tsx.
 export function buildFormSchema(intl: IntlShape) {
     const itemSchema = z.object({
-        foodName: z.string().min(1, intl.formatMessage({ id: 'logMeal.validation.foodName' })),
+        foodName: z
+            .string()
+            .trim()
+            .min(1, intl.formatMessage({ id: 'logMeal.validation.foodName' }))
+            .max(200, intl.formatMessage({ id: 'logMeal.validation.foodNameLong' })),
         portionGrams: z
             .string()
             .pipe(z.coerce.number())
-            .pipe(z.number().positive(intl.formatMessage({ id: 'logMeal.validation.portion' }))),
+            .pipe(
+                z
+                    .number()
+                    .positive(intl.formatMessage({ id: 'logMeal.validation.portion' }))
+                    .max(20_000, intl.formatMessage({ id: 'logMeal.validation.tooManyGrams' })),
+            ),
         calories: z
             .string()
             .pipe(z.coerce.number())
             .pipe(
-                z.number().nonnegative(intl.formatMessage({ id: 'logMeal.validation.calories' })),
+                z
+                    .number()
+                    .nonnegative(intl.formatMessage({ id: 'logMeal.validation.calories' }))
+                    .max(20_000, intl.formatMessage({ id: 'logMeal.validation.tooManyCalories' })),
             ),
         // Each optional macro carries its own message. They used to share zod's
         // default ("Number must be greater than or equal to 0") and, worse, no
@@ -34,7 +46,8 @@ export function buildFormSchema(intl: IntlShape) {
             .pipe(
                 z
                     .number()
-                    .nonnegative(intl.formatMessage({ id: 'logMeal.validation.proteinNegative' })),
+                    .nonnegative(intl.formatMessage({ id: 'logMeal.validation.proteinNegative' }))
+                    .max(20_000, intl.formatMessage({ id: 'logMeal.validation.tooManyGrams' })),
             )
             .optional(),
         carbGrams: z
@@ -43,7 +56,8 @@ export function buildFormSchema(intl: IntlShape) {
             .pipe(
                 z
                     .number()
-                    .nonnegative(intl.formatMessage({ id: 'logMeal.validation.carbsNegative' })),
+                    .nonnegative(intl.formatMessage({ id: 'logMeal.validation.carbsNegative' }))
+                    .max(20_000, intl.formatMessage({ id: 'logMeal.validation.tooManyGrams' })),
             )
             .optional(),
         fatGrams: z
@@ -52,7 +66,8 @@ export function buildFormSchema(intl: IntlShape) {
             .pipe(
                 z
                     .number()
-                    .nonnegative(intl.formatMessage({ id: 'logMeal.validation.fatNegative' })),
+                    .nonnegative(intl.formatMessage({ id: 'logMeal.validation.fatNegative' }))
+                    .max(20_000, intl.formatMessage({ id: 'logMeal.validation.tooManyGrams' })),
             )
             .optional(),
     });

@@ -101,7 +101,9 @@ export function OnboardingTutorial({ open, onOpenChange, userId }: OnboardingTut
         document.addEventListener('keydown', onKeyDown);
         return () => {
             document.removeEventListener('keydown', onKeyDown);
-            previouslyFocused.current?.focus();
+            // It opens by itself on first login, so there is often no opener: <main> beats dropping to <body>.
+            const opener = previouslyFocused.current;
+            (opener && opener !== document.body ? opener : document.getElementById('main-content'))?.focus();
         };
     }, [open, complete]);
 

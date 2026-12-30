@@ -1,3 +1,4 @@
+import { assertPlausibleDate, MAX_FOOD_NAME_LENGTH, MAX_ITEM_CALORIES, MAX_ITEM_GRAMS } from '../lib/input-limits.ts';
 import type { DatabaseConnectionPool } from '../database/connection.ts';
 import { BadRequestError, ConflictError, ForbiddenError, NotFoundError } from '../lib/errors.ts';
 import type { MealLog, MealLogSource } from '../models/meal-log.model.ts';
@@ -58,8 +59,11 @@ function parseItems(items: MealLogItemFields[]): MealLogItemInput[] {
         if (!foodName) {
             throw new BadRequestError(`${label}.foodName is required.`);
         }
-        if (!Number.isFinite(item.portionGrams) || item.portionGrams <= 0) {
-            throw new BadRequestError(`${label}.portionGrams must be a positive number.`);
+        if (foodName.length > MAX_FOOD_NAME_LENGTH) {
+            throw new BadRequestError(`${label}.foodName must be at most ${MAX_FOOD_NAME_LENGTH} characters.`);
+        }
+        if (!Number.isFinite(item.portionGrams) || item.portionGrams <= 0 || item.portionGrams > MAX_ITEM_GRAMS) {
+            throw new BadRequestError(`${label}.portionGrams must be a positive number up to ${MAX_ITEM_GRAMS}.`);
         }
         const confidence = item.confidence ?? 1;
         if (!Number.isFinite(confidence) || confidence < MIN_CONFIDENCE || confidence > MAX_CONFIDENCE) {
@@ -72,6 +76,9 @@ function parseItems(items: MealLogItemFields[]): MealLogItemInput[] {
         assertNonNegativeInteger(`${label}.proteinGrams`, proteinGrams);
         assertNonNegativeInteger(`${label}.carbGrams`, carbGrams);
         assertNonNegativeInteger(`${label}.fatGrams`, fatGrams);
+        if (item.calories > MAX_ITEM_CALORIES || Math.max(proteinGrams, carbGrams, fatGrams) > MAX_ITEM_GRAMS) {
+            throw new BadRequestError(`${label} has a value above the allowed maximum.`);
+        }
         return {
             foodName,
             portionGrams: item.portionGrams,
@@ -109,6 +116,7 @@ function parseOptionalDate(value: string | undefined): Date | undefined {
     if (Number.isNaN(date.getTime())) {
         throw new BadRequestError('loggedAt must be a valid date.');
     }
+    assertPlausibleDate('loggedAt', date);
     return date;
 }
 

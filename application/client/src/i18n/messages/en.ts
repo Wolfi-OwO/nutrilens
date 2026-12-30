@@ -19,6 +19,13 @@
 //   - food names from the catalogue (they are data, not UI).
 export default {
     // --- shared ---
+    'offline.title': 'You are offline',
+    'offline.body': 'NutriLens cannot reach the server. Check your connection and try again. Your data is safe.',
+    'logMeal.validation.foodNameLong': 'Use at most 200 characters.',
+    'logMeal.validation.tooManyGrams': 'Enter at most 20,000 g.',
+    'logMeal.validation.tooManyCalories': 'Enter at most 20,000 kcal.',
+    'update.ready': 'A new version is ready.',
+    'update.reload': 'Reload',
     'common.retry': 'Retry',
     'common.cancel': 'Cancel',
     'common.saving': 'Saving…',
@@ -334,7 +341,8 @@ export default {
     'logMeal.confident': '{percent, number, percent} confident',
     'logMeal.lowConfidence': 'Not confident about this one. Double check before confirming.',
     'logMeal.useItAnyway': 'Use it anyway',
-    'logMeal.filledIn': 'Filled in below. Check it over.',
+    'logMeal.filledIn': 'Estimated for 100 g. Change the grams and the numbers follow.',
+    'logMeal.photoPrivacy': 'Analyzed on NutriLens’s own server. The photo is not stored.',
     'logMeal.notQuiteRight': 'Not quite right?',
     'logMeal.nutrient.cal': 'Cal',
     'logMeal.fallback.unreachableTitle': 'Could not reach the AI service',

@@ -36,6 +36,18 @@ html {
     font-size: 87.5%;
 }
 
+/* TVs and big monitors at 100% scaling: a 14px root left a small, unreadable column in a mostly empty screen.
+   Gated on height too, so a short ultrawide or a half-height window keeps the desktop size. Everything is in rem. */
+@media (min-width: 2400px) and (min-height: 1300px) {
+    html { font-size: 112.5%; }
+}
+@media (min-width: 3400px) and (min-height: 1900px) {
+    html { font-size: 150%; }
+}
+@media (min-width: 6800px) and (min-height: 3800px) {
+    html { font-size: 275%; }
+}
+
 :root {
     color-scheme: light;
 
@@ -920,4 +932,13 @@ button:not(:disabled):not([aria-disabled='true']):active {
     .auth-screen input,
     .auth-screen .auth-form > button,
     .auth-screen .auth-providers > button { height: 36px; min-height: 36px; }
+}
+
+/* The mobile tab bar (with its raised camera button) owns the bottom edge inside the app; the consent banner
+   sits above it instead of covering it. */
+@media (max-width: 63.999rem) {
+  body[data-tab-bar] [data-testid='consent-banner'] {
+    bottom: calc(5.75rem + env(safe-area-inset-bottom));
+    border-bottom-width: 1px;
+  }
 }

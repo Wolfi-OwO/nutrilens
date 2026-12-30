@@ -13,6 +13,13 @@ export type MessageKey = keyof typeof en;
 // either register used consistently.
 const de: Record<MessageKey, string> = {
     // --- shared ---
+    'offline.title': 'Sie sind offline',
+    'offline.body': 'NutriLens erreicht den Server nicht. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut. Ihre Daten sind sicher.',
+    'logMeal.validation.foodNameLong': 'Höchstens 200 Zeichen.',
+    'logMeal.validation.tooManyGrams': 'Höchstens 20.000 g eingeben.',
+    'logMeal.validation.tooManyCalories': 'Höchstens 20.000 kcal eingeben.',
+    'update.ready': 'Eine neue Version ist bereit.',
+    'update.reload': 'Neu laden',
     'common.retry': 'Erneut versuchen',
     'common.cancel': 'Abbrechen',
     'common.saving': 'Wird gespeichert…',
@@ -82,7 +89,7 @@ const de: Record<MessageKey, string> = {
         'Mahlzeit fotografieren, KI-Schätzung prüfen und Kalorien und Makros gegen einen Ernährungsplan tracken. Eigene Lebensmitteldatenbank auf USDA-Daten, Fotos ohne Standortdaten.',
     'landing.h1': 'Mahlzeit fotografieren. Beim Plan bleiben.',
     'landing.lede':
-        'NutriLens schätzt Essen und Nährwerte aus einem Foto. Du prüfst die Zahlen und speicherst, und dein Ernährungsplan zeigt, was für den Tag noch übrig ist.',
+        'NutriLens schätzt Essen und Nährwerte aus einem Foto. Sie prüfen die Zahlen und speichern, und Ihr Ernährungsplan zeigt, was für den Tag noch übrig ist.',
     'landing.cta.register': 'Konto erstellen',
     'landing.cta.login': 'Anmelden',
     'landing.note': 'Ein unabhängiges Projekt aus Österreich. Kein Medizinprodukt.',
@@ -103,7 +110,7 @@ const de: Record<MessageKey, string> = {
         'Erkanntes Essen samt Kalorien und Makros erscheint zur Kontrolle. Portion anpassen oder Zutat tauschen, dann speichern.',
     'landing.step.plan.title': 'Gegen den Plan tracken',
     'landing.step.plan.body':
-        'Dein Ernährungsplan legt Kalorien- und Makroziele für dein Ziel fest, der Verlauf zeigt, wie sich das Gewicht entwickelt.',
+        'Ihr Ernährungsplan legt Kalorien- und Makroziele für Ihr Ziel fest, der Verlauf zeigt, wie sich das Gewicht entwickelt.',
     'landing.why.heading': 'Sorgfältig in den Details',
     'landing.limits.body':
         'Die Werte sind automatisch erzeugte Schätzungen, keine medizinische oder Ernährungsberatung.',
@@ -145,7 +152,7 @@ const de: Record<MessageKey, string> = {
     'passkey.signIn': 'Mit Passkey anmelden',
     'passkey.title': 'Passkeys',
     'passkey.description':
-        'Ein Passkey meldet dich per Fingerabdruck, Gesicht, Bildschirmsperre oder Sicherheitsschlüssel an. Es wird kein Passwort getippt oder gesendet.',
+        'Ein Passkey meldet Sie per Fingerabdruck, Gesicht, Bildschirmsperre oder Sicherheitsschlüssel an. Es wird kein Passwort getippt oder gesendet.',
     'passkey.add': 'Passkey hinzufügen',
     'passkey.remove': 'Entfernen',
     'passkey.nameLabel': 'Name des Passkeys',
@@ -153,7 +160,7 @@ const de: Record<MessageKey, string> = {
     'passkey.defaultName': 'Dieses Gerät',
     'auth.password': 'Passwort',
     'auth.name': 'Name',
-    'auth.emailPlaceholder': 'du@beispiel.at',
+    'auth.emailPlaceholder': 'name@beispiel.at',
     'auth.namePlaceholder': 'Alex Rivera',
     'auth.validation.emailRequired': 'E-Mail-Adresse ist erforderlich.',
     'auth.validation.emailInvalid': 'Bitte geben Sie eine gültige E-Mail-Adresse ein.',
@@ -333,7 +340,8 @@ const de: Record<MessageKey, string> = {
     'logMeal.confident': '{percent, number, percent} sicher',
     'logMeal.lowConfidence': 'Hier ist die Erkennung unsicher. Bitte vor dem Bestätigen prüfen.',
     'logMeal.useItAnyway': 'Trotzdem übernehmen',
-    'logMeal.filledIn': 'Unten eingetragen. Bitte kurz prüfen.',
+    'logMeal.filledIn': 'Schätzung für 100 g. Ändern Sie die Gramm, die Werte rechnen mit.',
+    'logMeal.photoPrivacy': 'Auswertung auf dem eigenen Server von NutriLens. Das Foto wird nicht gespeichert.',
     'logMeal.notQuiteRight': 'Nicht ganz richtig?',
     'logMeal.nutrient.cal': 'Kal',
     'logMeal.fallback.unreachableTitle': 'KI-Dienst nicht erreichbar',
@@ -730,7 +738,7 @@ const de: Record<MessageKey, string> = {
     'checklist.meal.title': 'Erste Mahlzeit eintragen',
     'checklist.meal.hint': 'Etikett scannen oder das Lebensmittel suchen.',
     'checklist.weight.title': 'Gewicht eintragen',
-    'checklist.weight.hint': 'Ein Eintrag startet dein Fortschrittsdiagramm.',
+    'checklist.weight.hint': 'Ein Eintrag startet Ihr Fortschrittsdiagramm.',
 };
 
 export default de;

@@ -9,6 +9,7 @@ import { config, isProduction } from './config/index.ts';
 import { correlationId, logger } from './lib/logger.ts';
 import { httpRequestDuration } from './lib/metrics.ts';
 import { errorHandler, notFound } from './middlewares/error-handler.ts';
+import { rejectNulBytes } from './middlewares/reject-nul-bytes.ts';
 import { apiRateLimiter } from './middlewares/rate-limit.ts';
 import { adminRouter } from './routes/admin.routes.ts';
 import { apiRootRouter } from './routes/api-root.routes.ts';
@@ -93,6 +94,9 @@ export function createApp(): Express {
                 'img-src': [
                     "'self'",
                     'data:',
+                    // The meal-photo preview and the local avatar preview are object URLs; without blob: the
+                    // browser refuses them and the user reviews a broken image.
+                    'blob:',
                     'avatars.githubusercontent.com',
                     '*.googleusercontent.com',
                 ],
@@ -120,6 +124,7 @@ export function createApp(): Express {
     // end-to-end instead of getting a new id at every hop.
     app.use(pinoHttp({ logger, genReqId: (req) => correlationId(req.headers) }));
     app.use(express.json());
+    app.use(rejectNulBytes);
 
     // issue #64: observes every request's latency, labeled once the router
     // has matched it to a route pattern (req.route), not the raw path — so

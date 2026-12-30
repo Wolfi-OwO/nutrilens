@@ -65,7 +65,7 @@ export function AdminLayout() {
                     and every destination label is short enough in both locales
                     (checked against de.ts/en.ts) to read as one or two centered
                     lines rather than truncating. */}
-                <aside className="hidden lg:flex lg:w-[92px] lg:shrink-0 lg:flex-col lg:items-center lg:border-r lg:border-border lg:bg-card lg:py-4">
+                <aside className="hidden lg:flex lg:w-[6.571rem] lg:shrink-0 lg:flex-col lg:items-center lg:border-r lg:border-border lg:bg-card lg:py-4">
                     <Link
                         to="/"
                         aria-label="NutriLens"

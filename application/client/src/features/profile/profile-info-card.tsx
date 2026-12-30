@@ -98,6 +98,7 @@ export function ProfileInfoCard({
                         </Label>
                         <Input
                             id="displayName"
+                            maxLength={100}
                             autoComplete="name"
                             aria-invalid={!!errors.displayName}
                             aria-describedby={errors.displayName ? 'displayName-error' : undefined}
