@@ -48,4 +48,9 @@ describe('input limits', () => {
         });
         assert.equal(status, 400);
     });
+    test('loads styles, fonts and requests from its own origin only', async () => {
+        const csp = (await fetch(`${server.baseUrl}/health`)).headers.get('content-security-policy') ?? '';
+        for (const directive of ["style-src 'self' 'unsafe-inline'", "font-src 'self'", "connect-src 'self'"])
+            assert.ok(csp.split(';').includes(directive), directive);
+    });
 });

@@ -97,6 +97,11 @@ export function createApp(): Express {
                     'avatars.githubusercontent.com',
                     '*.googleusercontent.com',
                 ],
+                // helmet also allows any https: source for styles and fonts. Everything is self-hosted, so the
+                // gateway in front does not have to override this policy to keep it tight.
+                'style-src': ["'self'", "'unsafe-inline'"],
+                'font-src': ["'self'"],
+                'connect-src': ["'self'"],
                 // helmet defaults this to 'self', which still lets a page on
                 // this origin frame another page on it. Nothing here is ever
                 // legitimately framed, by anyone.
