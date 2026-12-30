@@ -8,6 +8,8 @@ first release is cut.
 
 ## [Unreleased]
 
+- Limited styles, fonts and requests to the app's own origin ([#375](https://github.com/Wolfi-OwO/nutrilens/pull/375))
+
 - Fixed the meal photo preview on the live site ([#373](https://github.com/Wolfi-OwO/nutrilens/pull/373))
 
 - Fixed problems found by persona testing and made the app installable ([#371](https://github.com/Wolfi-OwO/nutrilens/pull/371))
