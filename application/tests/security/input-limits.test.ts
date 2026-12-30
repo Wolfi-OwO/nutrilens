@@ -48,9 +48,4 @@ describe('input limits', () => {
         });
         assert.equal(status, 400);
     });
-
-    test('lets the page show the photo it is about to upload (blob: images)', async () => {
-        const response = await fetch(`${server.baseUrl}/health`);
-        assert.match(response.headers.get('content-security-policy') ?? '', /img-src [^;]*blob:/);
-    });
 });

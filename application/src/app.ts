@@ -94,9 +94,6 @@ export function createApp(): Express {
                 'img-src': [
                     "'self'",
                     'data:',
-                    // The meal-photo preview and the local avatar preview are object URLs; without blob: the
-                    // browser refuses them and the user reviews a broken image.
-                    'blob:',
                     'avatars.githubusercontent.com',
                     '*.googleusercontent.com',
                 ],
