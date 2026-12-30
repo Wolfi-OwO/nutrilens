@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
 import { Link } from 'react-router';
 import { Button } from '@/components/ui/button';
-import { getAnalyticsConsent, setAnalyticsConsent } from '@/lib/consent';
+import { getAnalyticsConsent, onAnalyticsConsentReset, setAnalyticsConsent } from '@/lib/consent';
 
 // Preventive: nutrilens loads no analytics or tracking script today. This
 // exists so that whenever one is added, it has a consent decision to check
@@ -13,6 +13,7 @@ export function ConsentBanner() {
 
     useEffect(() => {
         setVisible(getAnalyticsConsent() === null);
+        return onAnalyticsConsentReset(() => setVisible(true));
     }, []);
 
     if (!visible) return null;

@@ -1,5 +1,7 @@
 import { Link } from 'react-router';
 import { LegalList, LegalPage, LegalSection } from '@/components/layout/legal-page';
+import { Button } from '@/components/ui/button';
+import { resetAnalyticsConsent } from '@/lib/consent';
 import { IMPRESSUM } from '@/pages/impressum';
 
 export default function DatenschutzPage() {
@@ -221,6 +223,10 @@ export default function DatenschutzPage() {
                         www.dsb.gv.at
                     </a>
                 </p>
+                <p>Ihre Entscheidung zu Analyse-Cookies können Sie jederzeit ändern:</p>
+                <Button variant="outline" size="sm" className="self-start" onClick={resetAnalyticsConsent}>
+                    Cookie-Auswahl ändern
+                </Button>
             </LegalSection>
 
             <LegalSection id="ki" heading="8. Automatisierte Verarbeitung und KI">
