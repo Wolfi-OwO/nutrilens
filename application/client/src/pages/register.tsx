@@ -183,6 +183,7 @@ export default function RegisterPage() {
                                     </Label>
                                     <Input
                                         id="displayName"
+                                        maxLength={100}
                                         autoComplete="name"
                                         placeholder={intl.formatMessage({
                                             id: 'auth.namePlaceholder',

@@ -5,6 +5,7 @@ import { AdminLayout } from '@/components/layout/admin-layout';
 import { AppLayout } from '@/components/layout/app-layout';
 import { ProtectedRoute } from '@/components/protected-route';
 import { RouteSeo } from '@/components/route-seo';
+import { LoadErrorBoundary } from '@/components/load-error-boundary';
 
 const LoginPage = lazy(() => import('@/pages/login'));
 const RegisterPage = lazy(() => import('@/pages/register'));
@@ -34,6 +35,7 @@ function PageFallback() {
 
 function App() {
     return (
+        <LoadErrorBoundary>
         <Suspense fallback={<PageFallback />}>
             <RouteSeo />
             <Routes>
@@ -82,6 +84,7 @@ function App() {
                 <Route path="*" element={<NotFoundPage />} />
             </Routes>
         </Suspense>
+        </LoadErrorBoundary>
     );
 }
 

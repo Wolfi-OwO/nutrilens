@@ -95,6 +95,9 @@ export function CaptureStage({
                     </span>
                 </span>
             </button>
+            <p className="-mt-2 text-center text-xs text-muted-foreground">
+                <FormattedMessage id="logMeal.photoPrivacy" />
+            </p>
 
             <div className="flex items-center gap-3 text-xs font-medium text-muted-foreground">
                 <span className="h-px flex-1 bg-border" />

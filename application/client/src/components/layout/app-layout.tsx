@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useState } from 'react';
 import {
     BookOpen,
@@ -51,6 +52,12 @@ const MOBILE_NAV: { to: string; labelId: string; icon: LucideIcon; primary?: boo
 
 export function AppLayout() {
     const { user, logout } = useAuth();
+    useEffect(() => {
+        document.body.dataset.tabBar = '';
+        return () => {
+            delete document.body.dataset.tabBar;
+        };
+    }, []);
     const [guideOpen, setGuideOpen] = useState(false);
     const intl = useIntl();
 

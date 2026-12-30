@@ -1,3 +1,4 @@
+import { assertPlausibleDate } from '../lib/input-limits.ts';
 import { BadRequestError, ConflictError, ForbiddenError, NotFoundError } from '../lib/errors.ts';
 import type { WeightEntry } from '../models/weight-entry.model.ts';
 import type { UpdateWeightEntryInput } from '../repository/weight-entry.repository.ts';
@@ -28,6 +29,7 @@ function parseDate(field: string, value: string): Date {
     if (Number.isNaN(date.getTime())) {
         throw new BadRequestError(`${field} must be a valid date.`);
     }
+    assertPlausibleDate(field, date);
     return date;
 }
 

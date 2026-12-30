@@ -921,3 +921,12 @@ button:not(:disabled):not([aria-disabled='true']):active {
     .auth-screen .auth-form > button,
     .auth-screen .auth-providers > button { height: 36px; min-height: 36px; }
 }
+
+/* The mobile tab bar (with its raised camera button) owns the bottom edge inside the app; the consent banner
+   sits above it instead of covering it. */
+@media (max-width: 63.999rem) {
+  body[data-tab-bar] [data-testid='consent-banner'] {
+    bottom: calc(5.75rem + env(safe-area-inset-bottom));
+    border-bottom-width: 1px;
+  }
+}

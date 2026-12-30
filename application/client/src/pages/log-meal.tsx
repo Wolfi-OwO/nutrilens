@@ -1,6 +1,8 @@
+import { useAuth } from '@/hooks/use-auth';
+import { clearMealDraft, readMealDraft, writeMealDraft } from '@/lib/meal-draft';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useFieldArray, useForm } from 'react-hook-form';
+import { useFieldArray, useForm, useWatch } from 'react-hook-form';
 import { FormattedMessage, useIntl } from 'react-intl';
 import { Link, useNavigate } from 'react-router';
 import { Aperture, ArrowLeft, Check, Loader2 } from 'lucide-react';
@@ -37,8 +39,11 @@ export default function LogMealPage() {
     const navigate = useNavigate();
     const fileInputRef = useRef<HTMLInputElement>(null);
     const cameraInputRef = useRef<HTMLInputElement>(null);
-    const [stage, setStage] = useState<Stage>('idle');
-    const [source, setSource] = useState<MealLogSource>('manual_search');
+    // This page sits behind the route guard, so the user is there on first render.
+    const { user } = useAuth();
+    const [draft] = useState(() => (user ? readMealDraft<FormInputs['items']>(user.id) : null));
+    const [stage, setStage] = useState<Stage>(draft ? 'reviewing' : 'idle');
+    const [source, setSource] = useState<MealLogSource>((draft?.source as MealLogSource | undefined) ?? 'manual_search');
     // Which food row the open barcode dialog fills; null while it is closed.
     const [scanTarget, setScanTarget] = useState<{ index: number; fieldId: string } | null>(null);
     const [predictions, setPredictions] = useState<PhotoPrediction[] | null>(null);
@@ -97,7 +102,7 @@ export default function LogMealPage() {
         // FormInputs is what HTML sends (strings), FormValues is what zod outputs (numbers).
         // The resolver handles the transformation during validation.
         resolver: zodResolver(buildFormSchema(intl)),
-        defaultValues: { items: [EMPTY_ITEM] },
+        defaultValues: { items: draft?.items ?? [EMPTY_ITEM] },
         // Validate when a field is left, not on every keystroke: a portion box
         // is invalid ("") the moment it is focused, and onChange validation
         // shouts at the user mid-typing. Re-validated on submit either way.
@@ -122,6 +127,27 @@ export default function LogMealPage() {
             pendingLinkRef.current = null;
         }
     }, [fields]);
+
+    // Runs before the persist effect below, which would otherwise write the draft back without its links.
+    const formRef = useRef<HTMLFormElement>(null);
+    const restoredLinksRef = useRef(draft?.links);
+    useEffect(() => {
+        restoredLinksRef.current?.forEach((link, index) => {
+            if (link && fields[index]) catalogLinkRef.current[fields[index].id] = link;
+        });
+        restoredLinksRef.current = undefined;
+    }, [fields]);
+
+    const watchedItems = useWatch({ control, name: 'items' });
+    useEffect(() => {
+        if (stage !== 'reviewing' || !user) return;
+        // An untouched form is not worth restoring.
+        if (!watchedItems.some((item) => Object.values(item).some(Boolean))) return;
+        const links = fields.map((field) =>
+            macrosLockedRef.current[field.id] ? null : (catalogLinkRef.current[field.id] ?? null),
+        );
+        writeMealDraft({ userId: user.id, source, items: watchedItems, links });
+    }, [watchedItems, fields, stage, source, user]);
 
     const setMacroField = (
         index: number,
@@ -190,6 +216,7 @@ export default function LogMealPage() {
     };
 
     const startManualEntry = () => {
+        clearMealDraft();
         setSource('manual_search');
         setPredictions(null);
         setPredictionsLowConfidence(false);
@@ -197,6 +224,10 @@ export default function LogMealPage() {
         setPhotoPreviewUrl(null);
         reset({ items: [EMPTY_ITEM] });
         setStage('reviewing');
+        // The button that was pressed is gone now; without this, keyboard focus falls back to <body>. The form, not
+        // its first field: a focused empty field validates on the next click, the error shifts the layout and the
+        // click is lost.
+        requestAnimationFrame(() => formRef.current?.focus({ preventScroll: true }));
     };
 
     const handlePhotoSelected = async (file: File) => {
@@ -243,7 +274,14 @@ export default function LogMealPage() {
                 reset({ items: [EMPTY_ITEM] });
             }
             setStage('reviewing');
-        } catch {
+        } catch (error) {
+            // A 400 means this file is the problem, not the AI service: say so where a new one can be picked.
+            if (error instanceof ApiError && error.status === 400) {
+                setSubmitError(intl.formatMessage({ id: 'logMeal.error.invalidImage' }));
+                setPhotoPreviewUrl(null);
+                setStage('idle');
+                return;
+            }
             setPredictions(null);
             setPredictionsLowConfidence(false);
             setAiFallbackReason('unreachable');
@@ -258,6 +296,8 @@ export default function LogMealPage() {
     };
 
     const handleDiscard = () => {
+        clearMealDraft();
+        setSubmitError(null);
         setStage('idle');
         setPredictions(null);
         setPredictionsLowConfidence(false);
@@ -294,6 +334,7 @@ export default function LogMealPage() {
             // (createMealLogBodySchema is a plain z.object). Sending it would
             // look saved and be lost.
             rememberShop(shop);
+            clearMealDraft();
             void navigate('/');
         } catch (error) {
             if (error instanceof ApiError && error.status === 409) {
@@ -365,6 +406,12 @@ export default function LogMealPage() {
 
             <StageIndicator stage={stage} />
 
+            {stage === 'idle' && submitError && (
+                <p role="alert" className="rounded-lg bg-destructive/10 px-3 py-2 text-sm text-destructive-strong">
+                    {submitError}
+                </p>
+            )}
+
             {stage === 'idle' && (
                 <CaptureStage
                     cameraInputRef={cameraInputRef}
@@ -386,8 +433,11 @@ export default function LogMealPage() {
                 // purpose — the items are what takes reading and editing, the
                 // total is a number to glance at while doing that, not a peer.
                 <form
+                    ref={formRef}
+                    tabIndex={-1}
+                    aria-label={intl.formatMessage({ id: 'logMeal.title' })}
                     onSubmit={handleSubmit(onSubmit)}
-                    className="page-enter grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-6"
+                    className="page-enter grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-6 outline-none"
                     noValidate
                 >
                     <div className="flex flex-col gap-4 lg:col-span-8">

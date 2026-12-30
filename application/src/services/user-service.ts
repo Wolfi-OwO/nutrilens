@@ -1,3 +1,4 @@
+import { MAX_DISPLAY_NAME_LENGTH } from '../lib/input-limits.ts';
 import argon2 from 'argon2';
 
 import type { DatabaseConnectionPool } from '../database/connection.ts';
@@ -28,6 +29,12 @@ const schemeOf = (password: string): 'legacy' | 'v1' =>
 
 const MAX_EMAIL_LENGTH = 254;
 const MIN_PASSWORD_LENGTH = 8;
+
+function assertDisplayNameLength(name: string): void {
+    if (name.length > MAX_DISPLAY_NAME_LENGTH) {
+        throw new BadRequestError(`displayName must be at most ${MAX_DISPLAY_NAME_LENGTH} characters.`);
+    }
+}
 
 /**
  * Deliberately not a regex. `^[^\s@]+@[^\s@]+\.[^\s@]+$`-style patterns let
@@ -134,6 +141,7 @@ export class UserService {
         if (displayName.length === 0) {
             throw new BadRequestError('displayName must not be empty.');
         }
+        assertDisplayNameLength(displayName);
 
         const passwordHash = await argon2.hash(input.password);
         const passwordScheme = schemeOf(input.password);
@@ -314,6 +322,7 @@ export class UserService {
         if (trimmed.length === 0) {
             throw new BadRequestError('displayName must not be empty.');
         }
+        assertDisplayNameLength(trimmed);
 
         const user = await this.#repository.updateDisplayName(userId, trimmed);
         if (!user) {

@@ -6,6 +6,7 @@ import './index.css'
 import App from './App.tsx'
 import { ConsentBanner } from './components/layout/consent-banner.tsx'
 import { AuthProvider } from './context/auth-provider.tsx'
+import { UpdatePrompt } from './components/update-prompt.tsx'
 import { LocaleProvider, applyDocumentLocale, resolveLocale } from './i18n/locale-context.tsx'
 import { initTheme } from './lib/theme.ts'
 import { installTooltips } from './lib/tooltip.ts'
@@ -35,6 +36,7 @@ createRoot(document.getElementById('root')!).render(
           <AuthProvider>
             <App />
             <ConsentBanner />
+            <UpdatePrompt />
           </AuthProvider>
         </BrowserRouter>
       </QueryClientProvider>
