@@ -146,7 +146,7 @@ export default function LogMealPage() {
         const links = fields.map((field) =>
             macrosLockedRef.current[field.id] ? null : (catalogLinkRef.current[field.id] ?? null),
         );
-        writeMealDraft({ userId: user.id, source, items: watchedItems, links });
+        writeMealDraft(user.id, { source, items: watchedItems, links });
     }, [watchedItems, fields, stage, source, user]);
 
     const setMacroField = (

@@ -6,25 +6,25 @@ import type { PerHundredGramMacros } from '@/types/api'
 const KEY = 'nutrilens:meal-draft'
 
 export interface MealDraft<Items> {
-  userId: string
   source: string
   items: Items
   // Per-100 g values behind each row, so changing the grams still rescales after a reload.
   links?: (PerHundredGramMacros | null)[]
 }
 
+// One key per account, so a second person in the same tab never sees the first one's meal.
 export function readMealDraft<Items>(userId: string): MealDraft<Items> | null {
   try {
-    const draft = JSON.parse(sessionStorage.getItem(KEY) ?? 'null') as MealDraft<Items> | null
-    return draft && draft.userId === userId && Array.isArray(draft.items) && draft.items.length > 0 ? draft : null
+    const draft = JSON.parse(sessionStorage.getItem(`${KEY}:${userId}`) ?? 'null') as MealDraft<Items> | null
+    return draft && Array.isArray(draft.items) && draft.items.length > 0 ? draft : null
   } catch {
     return null
   }
 }
 
-export function writeMealDraft<Items>(draft: MealDraft<Items>): void {
+export function writeMealDraft<Items>(userId: string, draft: MealDraft<Items>): void {
   try {
-    sessionStorage.setItem(KEY, JSON.stringify(draft))
+    sessionStorage.setItem(`${KEY}:${userId}`, JSON.stringify(draft))
   } catch {
     /* storage blocked or full: the form still works, it just is not kept */
   }
@@ -32,7 +32,7 @@ export function writeMealDraft<Items>(draft: MealDraft<Items>): void {
 
 export function clearMealDraft(): void {
   try {
-    sessionStorage.removeItem(KEY)
+    for (const key of Object.keys(sessionStorage)) if (key.startsWith(KEY)) sessionStorage.removeItem(key)
   } catch {
     /* see writeMealDraft */
   }
