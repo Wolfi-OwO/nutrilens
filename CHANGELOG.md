@@ -8,6 +8,8 @@ first release is cut.
 
 ## [Unreleased]
 
+- Rendered the use case diagram to an image ([#377](https://github.com/Wolfi-OwO/nutrilens/pull/377))
+
 - Limited styles, fonts and requests to the app's own origin ([#375](https://github.com/Wolfi-OwO/nutrilens/pull/375))
 
 - Fixed the meal photo preview on the live site ([#373](https://github.com/Wolfi-OwO/nutrilens/pull/373))
