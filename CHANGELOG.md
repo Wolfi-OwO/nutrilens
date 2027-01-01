@@ -8,6 +8,8 @@ first release is cut.
 
 ## [Unreleased]
 
+- Added nutrition values for more dishes and stopped saving empty calories as zero ([#378](https://github.com/Wolfi-OwO/nutrilens/pull/378))
+
 - Rendered the use case diagram to an image ([#377](https://github.com/Wolfi-OwO/nutrilens/pull/377))
 
 - Limited styles, fonts and requests to the app's own origin ([#375](https://github.com/Wolfi-OwO/nutrilens/pull/375))
