@@ -169,11 +169,50 @@ function labelToQuery(label: string): string {
 // Added only where the automatic algorithm cannot find an acceptable match
 // but a good match is known to exist in the catalog.
 const MANUAL_OVERRIDES: Record<string, { fdcId: number }> = {
-	// "donuts" → the word_similarity algorithm cannot match "donuts" to "Doughnut, NFS"
-	// because the similarity score is too low (~0.29, below the 0.5 threshold).
-	// However, "Doughnut, NFS" (2708062) is the best generic doughnut match.
-	// Manual override to ensure correct nutrition data and prevent false negative.
+	apple_pie: { fdcId: 2707995 },
+	baby_back_ribs: { fdcId: 2705894 },
+	beef_tartare: { fdcId: 2706394 },
+	beet_salad: { fdcId: 2710071 },
+	bread_pudding: { fdcId: 2705680 },
+	caprese_salad: { fdcId: 2705818 },
+	carrot_cake: { fdcId: 2707859 },
+	cheese_plate: { fdcId: 2705704 },
+	chicken_quesadilla: { fdcId: 2708593 },
+	chicken_wings: { fdcId: 2706068 },
+	chocolate_cake: { fdcId: 2707866 },
+	chocolate_mousse: { fdcId: 168777 },
+	cup_cakes: { fdcId: 2707853 },
+	deviled_eggs: { fdcId: 2707181 },
 	donuts: { fdcId: 2708062 },
+	eggs_benedict: { fdcId: 2707180 },
+	filet_mignon: { fdcId: 2705841 },
+	fish_and_chips: { fdcId: 2706244 },
+	french_onion_soup: { fdcId: 2710108 },
+	fried_calamari: { fdcId: 2706334 },
+	gnocchi: { fdcId: 2708722 },
+	grilled_salmon: { fdcId: 2706287 },
+	gyoza: { fdcId: 2708708 },
+	hot_and_sour_soup: { fdcId: 2707136 },
+	lasagna: { fdcId: 2708750 },
+	lobster_bisque: { fdcId: 2707140 },
+	lobster_roll_sandwich: { fdcId: 2706825 },
+	macaroni_and_cheese: { fdcId: 2708811 },
+	macarons: { fdcId: 2707936 },
+	miso_soup: { fdcId: 2707455 },
+	omelette: { fdcId: 2707198 },
+	peking_duck: { fdcId: 2706141 },
+	pizza: { fdcId: 2708614 },
+	pork_chop: { fdcId: 2705866 },
+	poutine: { fdcId: 2709470 },
+	prime_rib: { fdcId: 2705828 },
+	pulled_pork_sandwich: { fdcId: 2706975 },
+	red_velvet_cake: { fdcId: 2707884 },
+	sashimi: { fdcId: 2706308 },
+	seaweed_salad: { fdcId: 2709805 },
+	spaghetti_bolognese: { fdcId: 2708841 },
+	spaghetti_carbonara: { fdcId: 2708862 },
+	spring_rolls: { fdcId: 2708702 },
+	tuna_tartare: { fdcId: 2706308 },
 };
 
 // Get a food by fdcId from the database

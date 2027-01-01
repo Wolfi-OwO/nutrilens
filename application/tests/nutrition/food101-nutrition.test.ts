@@ -27,6 +27,19 @@ describe('food101-nutrition.json', () => {
         assert.equal(data.length, 101, 'must have exactly 101 entries');
     });
 
+    test('only dishes without a fair USDA match lack values', () => {
+        const unmapped = data.filter((e) => e.calories === null).map((e) => e.label);
+        assert.deepEqual(unmapped, [
+            'beef_carpaccio',
+            'cannoli',
+            'croque_madame',
+            'panna_cotta',
+            'risotto',
+            'shrimp_and_grits',
+            'takoyaki',
+        ]);
+    });
+
     test('every entry has required structure', () => {
         for (const entry of data) {
             assert.ok(entry.label, `entry missing label: ${JSON.stringify(entry)}`);

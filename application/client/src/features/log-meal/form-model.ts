@@ -27,8 +27,12 @@ export function buildFormSchema(intl: IntlShape) {
                     .positive(intl.formatMessage({ id: 'logMeal.validation.portion' }))
                     .max(20_000, intl.formatMessage({ id: 'logMeal.validation.tooManyGrams' })),
             ),
+        // Number('') is 0, so without this a dish with no nutrition data was
+        // saved as a 0 kcal meal.
         calories: z
             .string()
+            .trim()
+            .min(1, intl.formatMessage({ id: 'logMeal.validation.caloriesMissing' }))
             .pipe(z.coerce.number())
             .pipe(
                 z

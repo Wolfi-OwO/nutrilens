@@ -385,6 +385,7 @@ export default {
     'logMeal.error.saveFailed': 'Something went wrong saving this meal. Please try again.',
     'logMeal.validation.foodName': 'Enter what you ate',
     'logMeal.validation.portion': 'Enter a portion above 0 g',
+    'logMeal.validation.caloriesMissing': 'Enter the calories',
     'logMeal.validation.calories': 'Enter 0 or more kcal',
     'logMeal.validation.proteinNegative': 'Protein cannot be negative',
     'logMeal.validation.carbsNegative': 'Carbs cannot be negative',

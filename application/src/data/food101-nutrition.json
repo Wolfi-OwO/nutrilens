@@ -1,21 +1,21 @@
 [
   {
     "label": "apple_pie",
-    "description": "Apple pie filling",
-    "fdcId": 2709219,
-    "calories": 100,
-    "proteinGrams": 0.1,
-    "carbGrams": 26.1,
-    "fatGrams": 0.1
+    "description": "Pie, apple",
+    "fdcId": 2707995,
+    "calories": 296,
+    "proteinGrams": 2.7,
+    "carbGrams": 37.6,
+    "fatGrams": 15.3
   },
   {
     "label": "baby_back_ribs",
-    "description": "(no match found)",
-    "fdcId": "",
-    "calories": null,
-    "proteinGrams": null,
-    "carbGrams": null,
-    "fatGrams": null
+    "description": "Pork, ribs",
+    "fdcId": 2705894,
+    "calories": 254,
+    "proteinGrams": 16.2,
+    "carbGrams": 12.1,
+    "fatGrams": 15.1
   },
   {
     "label": "baklava",
@@ -37,21 +37,21 @@
   },
   {
     "label": "beef_tartare",
-    "description": "(no match found)",
-    "fdcId": "",
-    "calories": null,
-    "proteinGrams": null,
-    "carbGrams": null,
-    "fatGrams": null
+    "description": "Steak tartare",
+    "fdcId": 2706394,
+    "calories": 216,
+    "proteinGrams": 17.4,
+    "carbGrams": 0.34,
+    "fatGrams": 15.6
   },
   {
     "label": "beet_salad",
-    "description": "(no match found)",
-    "fdcId": "",
-    "calories": null,
-    "proteinGrams": null,
-    "carbGrams": null,
-    "fatGrams": null
+    "description": "Beets, pickled",
+    "fdcId": 2710071,
+    "calories": 65,
+    "proteinGrams": 0.8,
+    "carbGrams": 16.3,
+    "fatGrams": 0.08
   },
   {
     "label": "beignets",
@@ -73,12 +73,12 @@
   },
   {
     "label": "bread_pudding",
-    "description": "(no match found)",
-    "fdcId": "",
-    "calories": null,
-    "proteinGrams": null,
-    "carbGrams": null,
-    "fatGrams": null
+    "description": "Pudding, bread",
+    "fdcId": 2705680,
+    "calories": 156,
+    "proteinGrams": 5.6,
+    "carbGrams": 23.5,
+    "fatGrams": 4.86
   },
   {
     "label": "breakfast_burrito",
@@ -118,21 +118,21 @@
   },
   {
     "label": "caprese_salad",
-    "description": "(no match found)",
-    "fdcId": "",
-    "calories": null,
-    "proteinGrams": null,
-    "carbGrams": null,
-    "fatGrams": null
+    "description": "Mozzarella cheese, tomato, and basil, with oil and vinegar dressing",
+    "fdcId": 2705818,
+    "calories": 139,
+    "proteinGrams": 7.17,
+    "carbGrams": 3.86,
+    "fatGrams": 10.9
   },
   {
     "label": "carrot_cake",
-    "description": "(no match found)",
-    "fdcId": "",
-    "calories": null,
-    "proteinGrams": null,
-    "carbGrams": null,
-    "fatGrams": null
+    "description": "Cake or cupcake, carrot",
+    "fdcId": 2707859,
+    "calories": 374,
+    "proteinGrams": 2.49,
+    "carbGrams": 51.8,
+    "fatGrams": 17.5
   },
   {
     "label": "ceviche",
@@ -154,12 +154,12 @@
   },
   {
     "label": "cheese_plate",
-    "description": "CRACKER BARREL, macaroni n' cheese plate, from kid's menu",
-    "fdcId": 167671,
-    "calories": 192,
-    "proteinGrams": 6.46,
-    "carbGrams": 15.6,
-    "fatGrams": 11.5
+    "description": "Cheese, NFS",
+    "fdcId": 2705704,
+    "calories": 381,
+    "proteinGrams": 20.7,
+    "carbGrams": 4.33,
+    "fatGrams": 31.3
   },
   {
     "label": "chicken_curry",
@@ -172,39 +172,39 @@
   },
   {
     "label": "chicken_quesadilla",
-    "description": "(no match found)",
-    "fdcId": "",
-    "calories": null,
-    "proteinGrams": null,
-    "carbGrams": null,
-    "fatGrams": null
+    "description": "Quesadilla, chicken",
+    "fdcId": 2708593,
+    "calories": 287,
+    "proteinGrams": 14.4,
+    "carbGrams": 27.3,
+    "fatGrams": 13
   },
   {
     "label": "chicken_wings",
-    "description": "(no match found)",
-    "fdcId": "",
-    "calories": null,
-    "proteinGrams": null,
-    "carbGrams": null,
-    "fatGrams": null
+    "description": "Chicken wing, fried, coated, from restaurant",
+    "fdcId": 2706068,
+    "calories": 323,
+    "proteinGrams": 17.8,
+    "carbGrams": 15,
+    "fatGrams": 21.3
   },
   {
     "label": "chocolate_cake",
-    "description": "(no match found)",
-    "fdcId": "",
-    "calories": null,
-    "proteinGrams": null,
-    "carbGrams": null,
-    "fatGrams": null
+    "description": "Cake or cupcake, chocolate with chocolate icing, bakery",
+    "fdcId": 2707866,
+    "calories": 345,
+    "proteinGrams": 3.29,
+    "carbGrams": 52.2,
+    "fatGrams": 15.2
   },
   {
     "label": "chocolate_mousse",
-    "description": "Pie, chocolate mousse, prepared from mix, no-bake type",
-    "fdcId": 175015,
-    "calories": 260,
-    "proteinGrams": 3.5,
-    "carbGrams": 29.6,
-    "fatGrams": 15.4
+    "description": "Desserts, mousse, chocolate, prepared-from-recipe",
+    "fdcId": 168777,
+    "calories": 225,
+    "proteinGrams": 4.14,
+    "carbGrams": 16.1,
+    "fatGrams": 16
   },
   {
     "label": "churros",
@@ -262,21 +262,21 @@
   },
   {
     "label": "cup_cakes",
-    "description": "(no match found)",
-    "fdcId": "",
-    "calories": null,
-    "proteinGrams": null,
-    "carbGrams": null,
-    "fatGrams": null
+    "description": "Cake or cupcake, NFS",
+    "fdcId": 2707853,
+    "calories": 352,
+    "proteinGrams": 2.84,
+    "carbGrams": 53.6,
+    "fatGrams": 14.8
   },
   {
     "label": "deviled_eggs",
-    "description": "(no match found)",
-    "fdcId": "",
-    "calories": null,
-    "proteinGrams": null,
-    "carbGrams": null,
-    "fatGrams": null
+    "description": "Egg, deviled",
+    "fdcId": 2707181,
+    "calories": 198,
+    "proteinGrams": 11.5,
+    "carbGrams": 1.07,
+    "fatGrams": 15.9
   },
   {
     "label": "donuts",
@@ -307,12 +307,12 @@
   },
   {
     "label": "eggs_benedict",
-    "description": "(no match found)",
-    "fdcId": "",
-    "calories": null,
-    "proteinGrams": null,
-    "carbGrams": null,
-    "fatGrams": null
+    "description": "Egg, Benedict",
+    "fdcId": 2707180,
+    "calories": 288,
+    "proteinGrams": 13.8,
+    "carbGrams": 8.48,
+    "fatGrams": 22.1
   },
   {
     "label": "escargots",
@@ -334,21 +334,21 @@
   },
   {
     "label": "filet_mignon",
-    "description": "(no match found)",
-    "fdcId": "",
-    "calories": null,
-    "proteinGrams": null,
-    "carbGrams": null,
-    "fatGrams": null
+    "description": "Beef, steak, tenderloin",
+    "fdcId": 2705841,
+    "calories": 196,
+    "proteinGrams": 30.5,
+    "carbGrams": 0,
+    "fatGrams": 8.25
   },
   {
     "label": "fish_and_chips",
-    "description": "(no match found)",
-    "fdcId": "",
-    "calories": null,
-    "proteinGrams": null,
-    "carbGrams": null,
-    "fatGrams": null
+    "description": "Fish, cod, fried",
+    "fdcId": 2706244,
+    "calories": 217,
+    "proteinGrams": 13.5,
+    "carbGrams": 11.7,
+    "fatGrams": 12.5
   },
   {
     "label": "foie_gras",
@@ -370,12 +370,12 @@
   },
   {
     "label": "french_onion_soup",
-    "description": "(no match found)",
-    "fdcId": "",
-    "calories": null,
-    "proteinGrams": null,
-    "carbGrams": null,
-    "fatGrams": null
+    "description": "Soup, French onion",
+    "fdcId": 2710108,
+    "calories": 108,
+    "proteinGrams": 5.45,
+    "carbGrams": 11.8,
+    "fatGrams": 4.47
   },
   {
     "label": "french_toast",
@@ -388,12 +388,12 @@
   },
   {
     "label": "fried_calamari",
-    "description": "(no match found)",
-    "fdcId": "",
-    "calories": null,
-    "proteinGrams": null,
-    "carbGrams": null,
-    "fatGrams": null
+    "description": "Calamari, fried",
+    "fdcId": 2706334,
+    "calories": 234,
+    "proteinGrams": 13.8,
+    "carbGrams": 14.1,
+    "fatGrams": 13.2
   },
   {
     "label": "fried_rice",
@@ -424,12 +424,12 @@
   },
   {
     "label": "gnocchi",
-    "description": "Gnocchi, cheese",
-    "fdcId": 2708721,
-    "calories": 178,
-    "proteinGrams": 8.51,
-    "carbGrams": 9.38,
-    "fatGrams": 12
+    "description": "Gnocchi, potato",
+    "fdcId": 2708722,
+    "calories": 135,
+    "proteinGrams": 2.44,
+    "carbGrams": 17.2,
+    "fatGrams": 6.33
   },
   {
     "label": "greek_salad",
@@ -451,12 +451,12 @@
   },
   {
     "label": "grilled_salmon",
-    "description": "(no match found)",
-    "fdcId": "",
-    "calories": null,
-    "proteinGrams": null,
-    "carbGrams": null,
-    "fatGrams": null
+    "description": "Fish, salmon, grilled",
+    "fdcId": 2706287,
+    "calories": 259,
+    "proteinGrams": 25.9,
+    "carbGrams": 0,
+    "fatGrams": 16.5
   },
   {
     "label": "guacamole",
@@ -469,12 +469,12 @@
   },
   {
     "label": "gyoza",
-    "description": "(no match found)",
-    "fdcId": "",
-    "calories": null,
-    "proteinGrams": null,
-    "carbGrams": null,
-    "fatGrams": null
+    "description": "Wonton, dumpling or pot sticker, steamed",
+    "fdcId": 2708708,
+    "calories": 113,
+    "proteinGrams": 6.9,
+    "carbGrams": 11.1,
+    "fatGrams": 4.6
   },
   {
     "label": "hamburger",
@@ -487,12 +487,12 @@
   },
   {
     "label": "hot_and_sour_soup",
-    "description": "(no match found)",
-    "fdcId": "",
-    "calories": null,
-    "proteinGrams": null,
-    "carbGrams": null,
-    "fatGrams": null
+    "description": "Soup, hot and sour",
+    "fdcId": 2707136,
+    "calories": 39,
+    "proteinGrams": 2.58,
+    "carbGrams": 4.35,
+    "fatGrams": 1.21
   },
   {
     "label": "hot_dog",
@@ -541,48 +541,48 @@
   },
   {
     "label": "lobster_bisque",
-    "description": "(no match found)",
-    "fdcId": "",
-    "calories": null,
-    "proteinGrams": null,
-    "carbGrams": null,
-    "fatGrams": null
+    "description": "Soup, bisque",
+    "fdcId": 2707140,
+    "calories": 75,
+    "proteinGrams": 2.28,
+    "carbGrams": 5.9,
+    "fatGrams": 4.81
   },
   {
     "label": "lobster_roll_sandwich",
-    "description": "(no match found)",
-    "fdcId": "",
-    "calories": null,
-    "proteinGrams": null,
-    "carbGrams": null,
-    "fatGrams": null
+    "description": "Lobster salad",
+    "fdcId": 2706825,
+    "calories": 187,
+    "proteinGrams": 10.3,
+    "carbGrams": 1.22,
+    "fatGrams": 15.4
   },
   {
     "label": "macaroni_and_cheese",
-    "description": "Salisbury steak with gravy, macaroni and cheese, frozen meal",
-    "fdcId": 2707101,
-    "calories": 202,
-    "proteinGrams": 10.4,
-    "carbGrams": 20.4,
-    "fatGrams": 8.51
+    "description": "Macaroni or noodles with cheese",
+    "fdcId": 2708811,
+    "calories": 223,
+    "proteinGrams": 8.68,
+    "carbGrams": 23.1,
+    "fatGrams": 10.5
   },
   {
     "label": "macarons",
-    "description": "Chili with macaroni",
-    "fdcId": 2706483,
-    "calories": 126,
-    "proteinGrams": 8.99,
-    "carbGrams": 14.4,
-    "fatGrams": 3.65
+    "description": "Cookie, macaroon",
+    "fdcId": 2707936,
+    "calories": 460,
+    "proteinGrams": 3.02,
+    "carbGrams": 61.2,
+    "fatGrams": 22.6
   },
   {
     "label": "miso_soup",
-    "description": "(no match found)",
-    "fdcId": "",
-    "calories": null,
-    "proteinGrams": null,
-    "carbGrams": null,
-    "fatGrams": null
+    "description": "Soup, miso or tofu",
+    "fdcId": 2707455,
+    "calories": 24,
+    "proteinGrams": 2.21,
+    "carbGrams": 2.3,
+    "fatGrams": 0.85
   },
   {
     "label": "mussels",
@@ -604,12 +604,12 @@
   },
   {
     "label": "omelette",
-    "description": "(no match found)",
-    "fdcId": "",
-    "calories": null,
-    "proteinGrams": null,
-    "carbGrams": null,
-    "fatGrams": null
+    "description": "Egg omelet or scrambled egg, NS as to fat",
+    "fdcId": 2707198,
+    "calories": 185,
+    "proteinGrams": 11.6,
+    "carbGrams": 0.91,
+    "fatGrams": 15
   },
   {
     "label": "onion_rings",
@@ -667,12 +667,12 @@
   },
   {
     "label": "peking_duck",
-    "description": "(no match found)",
-    "fdcId": "",
-    "calories": null,
-    "proteinGrams": null,
-    "carbGrams": null,
-    "fatGrams": null
+    "description": "Duck, Peking",
+    "fdcId": 2706141,
+    "calories": 154,
+    "proteinGrams": 5.32,
+    "carbGrams": 6.47,
+    "fatGrams": 11.8
   },
   {
     "label": "pho",
@@ -685,48 +685,48 @@
   },
   {
     "label": "pizza",
-    "description": "Pizza rolls",
-    "fdcId": 2708686,
-    "calories": 345,
-    "proteinGrams": 9.19,
-    "carbGrams": 53.4,
-    "fatGrams": 10.5
+    "description": "Pizza, cheese, from restaurant or fast food, NS as to type of crust",
+    "fdcId": 2708614,
+    "calories": 266,
+    "proteinGrams": 11.4,
+    "carbGrams": 33.3,
+    "fatGrams": 9.69
   },
   {
     "label": "pork_chop",
-    "description": "(no match found)",
-    "fdcId": "",
-    "calories": null,
-    "proteinGrams": null,
-    "carbGrams": null,
-    "fatGrams": null
+    "description": "Pork, chop, NS as to fat eaten",
+    "fdcId": 2705866,
+    "calories": 183,
+    "proteinGrams": 27.5,
+    "carbGrams": 0,
+    "fatGrams": 7.55
   },
   {
     "label": "poutine",
-    "description": "(no match found)",
-    "fdcId": "",
-    "calories": null,
-    "proteinGrams": null,
-    "carbGrams": null,
-    "fatGrams": null
+    "description": "Potato, french fries, with chili and cheese",
+    "fdcId": 2709470,
+    "calories": 221,
+    "proteinGrams": 4.66,
+    "carbGrams": 24.9,
+    "fatGrams": 11.4
   },
   {
     "label": "prime_rib",
-    "description": "(no match found)",
-    "fdcId": "",
-    "calories": null,
-    "proteinGrams": null,
-    "carbGrams": null,
-    "fatGrams": null
+    "description": "Beef, steak, ribeye, NS as to fat eaten",
+    "fdcId": 2705828,
+    "calories": 260,
+    "proteinGrams": 25,
+    "carbGrams": 0,
+    "fatGrams": 17.7
   },
   {
     "label": "pulled_pork_sandwich",
-    "description": "(no match found)",
-    "fdcId": "",
-    "calories": null,
-    "proteinGrams": null,
-    "carbGrams": null,
-    "fatGrams": null
+    "description": "Barbecue pork sandwich, on white bun",
+    "fdcId": 2706975,
+    "calories": 243,
+    "proteinGrams": 15,
+    "carbGrams": 24.9,
+    "fatGrams": 8.83
   },
   {
     "label": "ramen",
@@ -748,12 +748,12 @@
   },
   {
     "label": "red_velvet_cake",
-    "description": "(no match found)",
-    "fdcId": "",
-    "calories": null,
-    "proteinGrams": null,
-    "carbGrams": null,
-    "fatGrams": null
+    "description": "Cake or cupcake, red velvet",
+    "fdcId": 2707884,
+    "calories": 355,
+    "proteinGrams": 2.79,
+    "carbGrams": 54.4,
+    "fatGrams": 14.6
   },
   {
     "label": "risotto",
@@ -775,12 +775,12 @@
   },
   {
     "label": "sashimi",
-    "description": "(no match found)",
-    "fdcId": "",
-    "calories": null,
-    "proteinGrams": null,
-    "carbGrams": null,
-    "fatGrams": null
+    "description": "Fish, tuna, raw",
+    "fdcId": 2706308,
+    "calories": 109,
+    "proteinGrams": 24.4,
+    "carbGrams": 0,
+    "fatGrams": 0.49
   },
   {
     "label": "scallops",
@@ -793,12 +793,12 @@
   },
   {
     "label": "seaweed_salad",
-    "description": "(no match found)",
-    "fdcId": "",
-    "calories": null,
-    "proteinGrams": null,
-    "carbGrams": null,
-    "fatGrams": null
+    "description": "Seaweed, raw",
+    "fdcId": 2709805,
+    "calories": 41,
+    "proteinGrams": 3.51,
+    "carbGrams": 7.94,
+    "fatGrams": 0.49
   },
   {
     "label": "shrimp_and_grits",
@@ -811,30 +811,30 @@
   },
   {
     "label": "spaghetti_bolognese",
-    "description": "(no match found)",
-    "fdcId": "",
-    "calories": null,
-    "proteinGrams": null,
-    "carbGrams": null,
-    "fatGrams": null
+    "description": "Pasta with tomato-based sauce, meat, and added vegetables, home recipe",
+    "fdcId": 2708841,
+    "calories": 123,
+    "proteinGrams": 5.91,
+    "carbGrams": 18.9,
+    "fatGrams": 2.47
   },
   {
     "label": "spaghetti_carbonara",
-    "description": "(no match found)",
-    "fdcId": "",
-    "calories": null,
-    "proteinGrams": null,
-    "carbGrams": null,
-    "fatGrams": null
+    "description": "Pasta with cream sauce and meat, home recipe",
+    "fdcId": 2708862,
+    "calories": 164,
+    "proteinGrams": 6.14,
+    "carbGrams": 16.7,
+    "fatGrams": 7.87
   },
   {
     "label": "spring_rolls",
-    "description": "(no match found)",
-    "fdcId": "",
-    "calories": null,
-    "proteinGrams": null,
-    "carbGrams": null,
-    "fatGrams": null
+    "description": "Egg roll, with beef and/or pork",
+    "fdcId": 2708702,
+    "calories": 272,
+    "proteinGrams": 7.58,
+    "carbGrams": 27,
+    "fatGrams": 14.7
   },
   {
     "label": "steak",
@@ -892,12 +892,12 @@
   },
   {
     "label": "tuna_tartare",
-    "description": "(no match found)",
-    "fdcId": "",
-    "calories": null,
-    "proteinGrams": null,
-    "carbGrams": null,
-    "fatGrams": null
+    "description": "Fish, tuna, raw",
+    "fdcId": 2706308,
+    "calories": 109,
+    "proteinGrams": 24.4,
+    "carbGrams": 0,
+    "fatGrams": 0.49
   },
   {
     "label": "waffles",

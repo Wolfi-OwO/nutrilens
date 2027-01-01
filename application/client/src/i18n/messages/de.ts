@@ -388,6 +388,7 @@ const de: Record<MessageKey, string> = {
         'Beim Speichern dieser Mahlzeit ist etwas schiefgelaufen. Bitte versuchen Sie es erneut.',
     'logMeal.validation.foodName': 'Geben Sie an, was Sie gegessen haben',
     'logMeal.validation.portion': 'Geben Sie eine Portion über 0 g an',
+    'logMeal.validation.caloriesMissing': 'Geben Sie die Kalorien an',
     'logMeal.validation.calories': 'Geben Sie 0 oder mehr kcal an',
     'logMeal.validation.proteinNegative': 'Eiweiß darf nicht negativ sein',
     'logMeal.validation.carbsNegative': 'Kohlenhydrate dürfen nicht negativ sein',
