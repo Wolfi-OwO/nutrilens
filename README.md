@@ -6,12 +6,12 @@
 
 AI-assisted nutrition tracking. Point a phone camera at a meal, get a
 food-recognition prediction back in seconds, and track it against a
-personal diet plan — without typing a food diary by hand. Live end to end:
-register/login, photo-based meal logging with a manual-entry fallback,
+personal diet plan — without typing a food diary by hand. It worked end to end:
+register and login, photo-based meal logging with a manual-entry fallback,
 diet-plan setup, and a weight/calorie progress view, all backed by a real
 database.
 
-**[Live — nutrilens.woofi-developments.at](https://nutrilens.woofi-developments.at)**
+**Discontinued in January 2027.** There is no live version any more. The code stays here to read.
 
 [![CI](https://github.com/Wolfi-OwO/nutrilens/actions/workflows/ci.yml/badge.svg)](https://github.com/Wolfi-OwO/nutrilens/actions/workflows/ci.yml)
 [![Security](https://github.com/Wolfi-OwO/nutrilens/actions/workflows/security.yml/badge.svg)](https://github.com/Wolfi-OwO/nutrilens/actions/workflows/security.yml)
@@ -20,11 +20,8 @@ database.
 [![Release](https://img.shields.io/github/v/release/Wolfi-OwO/nutrilens?label=release&color=blue)](https://github.com/Wolfi-OwO/nutrilens/releases/latest)
 [![Contributors](https://img.shields.io/github/contributors/Wolfi-OwO/nutrilens)](https://github.com/Wolfi-OwO/nutrilens/graphs/contributors)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
-![Visitors](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Wolfi-OwO/Wolfi-OwO/main/traffic/badges/nutrilens.json)
 
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg)](CODE_OF_CONDUCT.md)
-[![Open issues](https://img.shields.io/github/issues/Wolfi-OwO/nutrilens)](https://github.com/Wolfi-OwO/nutrilens/issues)
 [![Last commit](https://img.shields.io/github/last-commit/Wolfi-OwO/nutrilens)](https://github.com/Wolfi-OwO/nutrilens/commits/main)
 
 [![application coverage](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Wolfi-OwO/nutrilens/main/.github/badges/api-coverage.json)](./application)
@@ -41,7 +38,7 @@ database.
 
 ![A walk through the public pages: landing page, how it works, the about page, sign-up and sign-in](organizational/screenshots/nutrilens-demo.gif)
 
-<sub>A 25-second walk through the public pages of the live site. Full resolution: <a href="organizational/screenshots/nutrilens-demo.mp4">MP4</a>. The signed-in app (meal log, diet plan, progress) needs an account, so it is not shown here.</sub>
+<sub>A 25-second walk through the public pages, recorded while the site was live. Full resolution: <a href="organizational/screenshots/nutrilens-demo.mp4">MP4</a>. The signed-in app (meal log, diet plan, progress) needs an account, so it is not shown here.</sub>
 
 </div>
 

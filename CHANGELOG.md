@@ -8,6 +8,8 @@ first release is cut.
 
 ## [Unreleased]
 
+- Noted that NutriLens is discontinued ([#379](https://github.com/Wolfi-OwO/nutrilens/pull/379))
+
 - Rendered the use case diagram to an image ([#377](https://github.com/Wolfi-OwO/nutrilens/pull/377))
 
 - Limited styles, fonts and requests to the app's own origin ([#375](https://github.com/Wolfi-OwO/nutrilens/pull/375))
